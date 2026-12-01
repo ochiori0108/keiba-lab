@@ -1237,6 +1237,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   margin-left: 3px;
 }
 /* === TYCHE JP VERDICT CSS END === */
+
 /* === TYCHE ANTI-SHAKE MARK BTN START === */
 html, body {
   overflow-x: hidden;
