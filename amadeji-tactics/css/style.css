@@ -676,6 +676,35 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .bet-type-control { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; margin-bottom: 6px; }
 .bet-type-control .group-lbl, .bet-type-control .type-bar { margin: 0; }
 .bet-pools { margin-bottom: 6px; }
+.bet-pools .group-lbl { color: #43536c; }
+.bet-pools .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #d4dbe6 !important;
+  border-radius: 9px !important;
+  background: #fbfcfe !important;
+  color: #34435b;
+  box-shadow: none !important;
+}
+.bet-pools .chip::before {
+  content: "";
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 12px;
+  flex: none;
+  border: 1px solid #69778d;
+  border-radius: 3px;
+}
+.bet-pools .chip.active {
+  border-color: #9c94b8 !important;
+  background: #eeeaf6 !important;
+  color: #362d50;
+}
+.bet-pools .chip.active::before {
+  border: 0;
+  background: no-repeat center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.6 8.7 10 3.3' fill='none' stroke='%2359507D' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
 .bet-pools > summary {
   padding: 5px 8px;
   color: var(--accent-deep);
@@ -787,11 +816,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   z-index: 40;
   margin-bottom: 10px;
   padding: 9px clamp(9px, 2vw, 15px) 10px;
-  border: 1px solid rgba(255, 255, 255, .48);
+  border: 1px solid #d8dce9;
   border-radius: 16px;
-  background: radial-gradient(ellipse at 100% 0%, rgba(220, 202, 255, .22), transparent 60%), var(--hero-gradient);
-  box-shadow: 0 8px 20px rgba(53, 34, 150, .26), inset 0 1px 0 rgba(255, 255, 255, .25);
-  color: #fff;
+  background: linear-gradient(180deg, #ede7f8 0%, #edf3fc 55%, #fafbfd 100%);
+  box-shadow: 0 5px 15px rgba(45, 35, 90, .10), inset 0 1px 0 #fff;
+  color: #17233d;
 }
 .bet-sticky .bet-heading {
   display: grid;
@@ -800,24 +829,24 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   align-items: center;
   margin-bottom: 7px;
 }
-.bet-sticky .bet-heading h2 { margin: 0; color: #fff; font-size: clamp(15px, 3.6vw, 20px); line-height: 1.26; overflow-wrap: anywhere; }
-.bet-sticky .bet-heading .sub-txt { display: block; margin-top: 2px; color: var(--hero-label); font-size: 12px !important; line-height: 1.3 !important; }
-.bet-sticky .bet-budget { color: #fff; font-weight: 750; }
+.bet-sticky .bet-heading h2 { margin: 0; color: inherit; font-size: clamp(15px, 3.6vw, 20px); line-height: 1.26; overflow-wrap: anywhere; }
+.bet-sticky .bet-heading .sub-txt { display: block; margin-top: 2px; color: #43536c; font-size: 12px !important; line-height: 1.3 !important; }
+.bet-sticky .bet-budget { color: inherit; font-weight: 750; }
 .bet-sticky .bet-budget .num-in { max-width: 5.5rem !important; text-align: right; font-variant-numeric: tabular-nums; }
-.bet-sticky input:focus-visible { outline-color: #fff; }
+.bet-sticky input:focus-visible { outline-color: #59508b; }
 .bet-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 .bet-kpis > div {
   min-width: 0;
   padding: 4px 5px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, .20);
-  background: rgba(255, 255, 255, .14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .19);
+  border: 1px solid #dce1ed;
+  background: rgba(255, 255, 255, .66);
+  box-shadow: inset 0 1px 0 #fff;
   text-align: center;
 }
-.bet-kpis span { display: block; color: #f5efff; font-size: 11px; line-height: 1.3; }
+.bet-kpis span { display: block; color: #43536c; font-size: 11px; line-height: 1.3; }
 .bet-kpis b { display: block; font-size: clamp(14px, 3.7vw, 19px); line-height: 1.25; font-weight: 850; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.bet-kpis .bet-kpi-warning { color: #ffe0e9; }
+.bet-kpis .bet-kpi-warning { color: #9f1239; }
 .bet-view :is(.mk-btn, .rank-control, .value-check-open, summary) { scroll-margin-top: 145px; }
 
 .allocation-list { display: grid; gap: 7px; margin: 8px 0; padding: 0; list-style: none; }
