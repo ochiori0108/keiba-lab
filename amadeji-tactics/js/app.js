@@ -999,9 +999,20 @@ function closeBadgeHelpModal() {
   }
 
   function enhanceHorseCards() {
-    const root = document.getElementById("horseRankingList") || document.querySelector(".ranking-list") || document.body;
-    root.querySelectorAll(".horse-card, .rank-card").forEach(card => {
-      if (card.dataset.jpFormatted === "1") return;
+    // クラス名に頼らず「単勝EV」と「複勝EV」を含み、かつ印ボタン「◎」を持つ個別の馬カードを直接特定
+    const allDivs = Array.from(document.querySelectorAll("div, article, li"));
+    const cards = allDivs.filter(el => {
+      if (el.dataset.jpFormatted === "1") return false;
+      const t = el.textContent || "";
+      if (!t.includes("単勝EV") || !t.includes("複勝EV") || !t.includes("◎")) return false;
+      // 子要素に同じ条件を満たすカードを含まない最内ブロックだけを対象にする
+      return !Array.from(el.querySelectorAll("div, article, li")).some(child => {
+        const ct = child.textContent || "";
+        return ct.includes("単勝EV") && ct.includes("複勝EV") && ct.includes("◎");
+      });
+    });
+
+    cards.forEach(card => {
       const text = card.textContent || "";
       const mWinOdds   = text.match(/単勝オッズ\s*([0-9.]+)\s*倍/);
       const mWinEv     = text.match(/単勝EV\s*([0-9.]+)/);
@@ -1028,7 +1039,7 @@ function closeBadgeHelpModal() {
       // 中段の4マスグリッド（単勝オッズ / 単勝EV / 複勝オッズ / 複勝EV）を日本語判定＋シンプルオッズへ差し替え
       const grid = Array.from(card.querySelectorAll("div")).find(el => {
         const t = el.textContent || "";
-        return t.includes("単勝オッズ") && t.includes("単勝EV") && t.includes("複勝EV") && el.children.length >= 2 && el.children.length <= 6;
+        return t.includes("単勝オッズ") && t.includes("単勝EV") && t.includes("複勝EV") && !t.includes("◎");
       });
       if (grid) {
         grid.innerHTML =
@@ -1042,7 +1053,7 @@ function closeBadgeHelpModal() {
           '</div>';
       }
 
-      // 重複する下の小タグ（「特注穴サイン」「危険な人気馬」）は非表示にしてスッキリさせる
+      // 重複する下の小タグ（「特注穴サイン」「危険な人気馬」）を非表示
       Array.from(card.querySelectorAll("span, div")).forEach(el => {
         if (el.children.length === 0) {
           const s = (el.textContent || "").trim();
@@ -1054,10 +1065,12 @@ function closeBadgeHelpModal() {
     });
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", enhanceHorseCards);
+  } else {
     enhanceHorseCards();
-    const obs = new MutationObserver(() => enhanceHorseCards());
-    obs.observe(document.body, { childList: true, subtree: true });
-  });
+  }
+  const obs = new MutationObserver(() => enhanceHorseCards());
+  obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 /* === TYCHE JP VERDICT CARD END === */
