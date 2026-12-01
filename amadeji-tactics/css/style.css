@@ -883,30 +883,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .rank-actions { gap: 4px; }
 }
 
-/* Keep the race and candidate sections distinct in the betting workspace. */
-.bet-sticky {
-  border-color: #e3def0;
-  background: #f7f6fc;
-  box-shadow: 0 6px 18px rgba(31, 27, 58, .09);
-  color: #1f1b3a;
-  padding: 5px;
-}
-.bet-sticky .bet-heading {
-  padding: 7px 9px;
-  margin: 0 0 5px;
-  border-radius: 11px;
-  background: linear-gradient(125deg, #504077 0%, #69548f 100%);
-}
-.bet-sticky .bet-heading .sub-txt { color: #f1ecfa; }
-.bet-kpis > div {
-  border-color: #e4e0ef;
-  background: #fff;
-  box-shadow: none;
-}
-.bet-kpis span { color: #554d68; }
-.bet-kpis .bet-kpi-qualifier { display: inline; white-space: nowrap; }
-.bet-kpis .bet-kpi-warning { color: #9f1239; }
-
+/* Candidate cards and compact betting controls. */
 .bet-workspace :is(.t-btn, .type-btn).active {
   color: #3c305e;
   background: #eeeafa !important;
