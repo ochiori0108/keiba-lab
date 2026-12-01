@@ -209,14 +209,14 @@ function updateSim() {
   const mktPct = Math.round(marketRate * 10) / 10;
   const diffPct = Math.round((probPct - mktPct) * 10) / 10;
   const expYen = Math.round((probPct / 100) * odds * 100);
-  const isPlus = expYen >= 100;
+  const isPlus = expYen >= 120;
   document.getElementById("simProbVal").textContent = Math.round(probPct) + "%";
   document.getElementById("simOddsVal").textContent = odds.toFixed(1) + "倍";
   const gapEl = document.getElementById("simGapLine");
   if (gapEl) {
     const sign = diffPct >= 0 ? "+" : "";
-    const gapTag = diffPct >= 5 ? "（妙味あり）" : (diffPct <= -5 ? "（過剰人気）" : "");
-    gapEl.innerHTML = `世間の目安 <b>${mktPct.toFixed(1)}%</b> 自分との差 <b style="color:${diffPct >= 0 ? "#2563eb" : "#be123c"};">${sign}${diffPct.toFixed(1)}%</b>${gapTag}`;
+    const gapTag = diffPct >= 5 ? "（目標ライン突破）" : (diffPct <= -5 ? "（目標未達）" : "");
+    gapEl.innerHTML = `目標勝率 <b>${mktPct.toFixed(1)}%</b> 自分との差 <b style="color:${diffPct >= 0 ? "#2563eb" : "#be123c"};">${sign}${diffPct.toFixed(1)}%</b>${gapTag}`;
   }
   const bar = document.getElementById("simBarMy");
   const barVal = document.getElementById("simBarMyVal");
