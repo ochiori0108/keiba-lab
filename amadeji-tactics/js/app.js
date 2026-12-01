@@ -962,3 +962,29 @@ function closeBadgeHelpModal() {
   setTimeout(sweepBadges, 200);
   setTimeout(sweepBadges, 800);
 })();
+
+/* === TYCHE NUM UNIT FORMATTER START === */
+(function () {
+  function splitMetricUnits() {
+    const selectors = [
+      '.bet-kpi b', '.bet-kpi strong', '.bet-kpi .val', '.bet-kpi-val',
+      '.kpi-card b', '.kpi-card strong', '.kpi-val', '.stat-val',
+      '.sim-val', '.sim-card strong', '.sim-card b',
+      '.alloc-yen', '.alloc-payout'
+    ];
+    document.querySelectorAll(selectors.join(',')).forEach(el => {
+      if (el.children.length > 0) return;
+      const t = (el.textContent || '').trim();
+      const m = t.match(/^([+\-−→\s]*[0-9,]+(?:\.[0-9]+)?)\s*(倍|%|円)$/);
+      if (m) {
+        el.innerHTML = '<span class="num-big">' + m[1] + '</span><span class="num-unit">' + m[2] + '</span>';
+      }
+    });
+  }
+  const obs = new MutationObserver(() => splitMetricUnits());
+  window.addEventListener('DOMContentLoaded', () => {
+    splitMetricUnits();
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+})();
+/* === TYCHE NUM UNIT FORMATTER END === */

@@ -1162,3 +1162,26 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   text-shadow: none !important;
 }
 /* === TYCHE GLASS BUTTON OVERRIDE END === */
+/* === TYCHE COMPACT METRIC NUM START === */
+.bet-kpis > div,
+.bet-kpi,
+.kpi-card {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  min-height: 0 !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+.num-big {
+  font-size: 1.32em !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.num-unit {
+  font-size: 0.72em !important;
+  font-weight: 700 !important;
+  margin-left: 2px;
+  opacity: 0.85;
+}
+/* === TYCHE COMPACT METRIC NUM END === */
