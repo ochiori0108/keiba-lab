@@ -882,3 +882,135 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .rank-toolbar h2 { font-size: 14px; }
   .rank-actions { gap: 4px; }
 }
+
+/* Keep the race and candidate sections distinct in the betting workspace. */
+.bet-sticky {
+  border-color: #e3def0;
+  background: #f7f6fc;
+  box-shadow: 0 6px 18px rgba(31, 27, 58, .09);
+  color: #1f1b3a;
+  padding: 5px;
+}
+.bet-sticky .bet-heading {
+  padding: 7px 9px;
+  margin: 0 0 5px;
+  border-radius: 11px;
+  background: linear-gradient(125deg, #504077 0%, #69548f 100%);
+}
+.bet-sticky .bet-heading .sub-txt { color: #f1ecfa; }
+.bet-kpis > div {
+  border-color: #e4e0ef;
+  background: #fff;
+  box-shadow: none;
+}
+.bet-kpis span { color: #554d68; }
+.bet-kpis .bet-kpi-qualifier { display: inline; white-space: nowrap; }
+.bet-kpis .bet-kpi-warning { color: #9f1239; }
+
+.bet-workspace :is(.t-btn, .type-btn).active {
+  color: #3c305e;
+  background: #eeeafa !important;
+  border-color: #cbc0e3 !important;
+  box-shadow: none !important;
+}
+.bet-pools {
+  overflow: hidden;
+  border: 1px solid #e3deee;
+  border-radius: 13px;
+  background: #f8f9ff;
+}
+.bet-pools > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 30px 8px 10px;
+  list-style: none;
+  background: #f8f9ff;
+  color: #33284f;
+}
+.bet-pools > summary::-webkit-details-marker { display: none; }
+.bet-pools > summary::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border: solid #665784;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.bet-pools[open] > summary::after { transform: rotate(225deg); }
+.bet-pools > summary:focus-visible { outline: 2px solid #665784; outline-offset: -3px; }
+#betPoolSummary { margin-inline-start: auto; color: #554d68; text-align: right; }
+#dynamicPools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 7px;
+  padding: 0 7px 7px;
+  align-items: start;
+}
+.candidate-card {
+  min-width: 0;
+  border: 1px solid #e4e0ef;
+  border-radius: 10px;
+  background: #fff;
+}
+.candidate-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 6px;
+  padding: 6px 8px;
+  color: #554d68;
+}
+.candidate-card-heading h3 { margin: 0; color: #1f1b3a; font-size: 13px; }
+.candidate-card-heading > span, .candidate-empty { font-size: 11px; }
+.candidate-empty { margin: 0; padding: 3px 8px 8px; color: #554d68; }
+.candidate-list { margin: 0; padding: 0 5px 5px; list-style: none; }
+.candidate-list li + li { margin-top: 2px; }
+.candidate-ticket {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #fff;
+  color: #1f1b3a;
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+.candidate-ticket strong { overflow-wrap: anywhere; }
+.candidate-ticket:hover { background: #f8f7fc; }
+.candidate-ticket[aria-pressed="true"] {
+  border-color: #c8dece;
+  background: #eef7f1;
+}
+.candidate-check {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #7a718d;
+  border-radius: 4px;
+}
+.candidate-ticket[aria-pressed="true"] .candidate-check {
+  border-color: #397250;
+  background: #397250;
+}
+.candidate-ticket[aria-pressed="true"] .candidate-check::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 7px;
+  margin: 1px auto 0;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.candidate-odds { color: #554d68; white-space: nowrap; }

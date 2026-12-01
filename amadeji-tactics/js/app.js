@@ -650,12 +650,27 @@ function renderAll() {
   if (!selTickets.size) {
     orderedTypes.forEach(t => (allPools[t] || []).slice(0, 2).forEach(c => selTickets.add(c.key)));
   }
-  document.getElementById("dynamicPools").innerHTML = orderedTypes.map((t, idx) => {
-    const list = allPools[t] || [];
-    const roleLbl = (idx === 0 && orderedTypes.length >= 2) ? "【防衛枠：元本回収ライン】" : "【上振れ枠：目標回収ライン】";
-    const chips = list.slice(0, 8).map(c => `<span class="chip ${selTickets.has(c.key) ? "active" : ""}" onclick="togTicket('${c.key}')">${c.label} (${c.odds.toFixed(1)}倍)</span>`).join("") || `<span class="sub-txt">印を選択すると候補表示</span>`;
-    return `<div class="pool-sec"><div class="group-lbl ${idx === 0 ? "good-txt" : "accent-txt"}">▼ ${t} ${roleLbl}</div><div class="chip-wrap">${chips}</div></div>`;
+  const pools = document.getElementById("dynamicPools");
+  const focusedKey = pools.contains(document.activeElement) ? document.activeElement.dataset.ticketKey : null;
+  pools.innerHTML = orderedTypes.map((type, index) => {
+    const role = index === 0 && orderedTypes.length >= 2 ? "防衛枠・元本回収ライン" : "上振れ枠・目標回収ライン";
+    const tickets = (allPools[type] || []).slice(0, 8);
+    const rows = tickets.map(ticket => {
+      const selected = selTickets.has(ticket.key);
+      return `<li><button type="button" class="candidate-ticket" data-ticket-key="${ticket.key}" aria-pressed="${selected}" onclick="togTicket('${ticket.key}')">
+        <span class="candidate-check" aria-hidden="true"></span>
+        <strong>${ticket.label}</strong><span class="candidate-odds">${ticket.odds.toFixed(1)}倍</span>
+      </button></li>`;
+    }).join("");
+    return `<section class="candidate-card" aria-labelledby="candidateType${index}">
+      <div class="candidate-card-heading"><h3 id="candidateType${index}">${type}</h3><span>${role}</span></div>
+      ${rows ? `<ul class="candidate-list">${rows}</ul>` : '<p class="candidate-empty">印を選ぶと候補が表示されます</p>'}
+    </section>`;
   }).join("");
+  if (focusedKey) {
+    [...pools.querySelectorAll(".candidate-ticket")].find(button => button.dataset.ticketKey === focusedKey)?.focus({ preventScroll: true });
+  }
+
   const flatCandidates = orderedTypes.flatMap(t => allPools[t] || []);
   const candidateCount = orderedTypes.reduce((count, type) => count + Math.min(8, (allPools[type] || []).length), 0);
   document.getElementById("betPoolSummary").textContent = candidateCount ? candidateCount + "件" : "印を選ぶと候補が表示されます";
