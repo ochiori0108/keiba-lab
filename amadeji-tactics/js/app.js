@@ -189,58 +189,6 @@ function safePools(horses, mode) {
     "単勝": src.slice(0, 2).map(h => ({ key: "S_" + h.umaban, type: "単勝", label: "" + h.umaban, odds: h.odds_win, prob: Math.min(0.5, 0.85 / h.odds_win), ev: 1.05 }))
   };
 }
-function setSimPreset(kind, val) {
-  if (kind === "prob") {
-    const el = document.getElementById("simProbRange");
-    if (el) el.value = val;
-  } else {
-    const el = document.getElementById("simOddsRange");
-    if (el) el.value = val;
-  }
-  updateSim();
-}
-function updateSim() {
-  const pEl = document.getElementById("simProbRange");
-  const oEl = document.getElementById("simOddsRange");
-  if (!pEl || !oEl) return;
-  const probPct = parseFloat(pEl.value);
-  const odds = parseFloat(oEl.value);
-  const marketRate = 80 / Math.max(1.1, odds);
-  const mktPct = Math.round(marketRate * 10) / 10;
-  const diffPct = Math.round((probPct - mktPct) * 10) / 10;
-  const expYen = Math.round((probPct / 100) * odds * 100);
-  const isPlus = expYen >= 120;
-  document.getElementById("simProbVal").textContent = Math.round(probPct) + "%";
-  document.getElementById("simOddsVal").textContent = odds.toFixed(1) + "倍";
-  const gapEl = document.getElementById("simGapLine");
-  if (gapEl) {
-    const sign = diffPct >= 0 ? "+" : "";
-    const gapTag = diffPct >= 5 ? "（目標ライン突破）" : (diffPct <= -5 ? "（目標未達）" : "");
-    gapEl.innerHTML = `目標勝率 <b>${mktPct.toFixed(1)}%</b> 自分との差 <b style="color:${diffPct >= 0 ? "#2563eb" : "#be123c"};">${sign}${diffPct.toFixed(1)}%</b>${gapTag}`;
-  }
-  const bar = document.getElementById("simBarMy");
-  const barVal = document.getElementById("simBarMyVal");
-  const marketBar = document.getElementById("simBarMkt");
-  const marketBarVal = document.getElementById("simBarMktVal");
-  const marketYen = 120;
-  const barHeight = yen => Math.min(100, yen / 200 * 100) + "%";
-  if (marketBar) marketBar.style.height = barHeight(marketYen);
-  if (marketBarVal) marketBarVal.textContent = marketYen + "円";
-  if (bar) {
-    bar.style.height = barHeight(expYen);
-    bar.style.background = isPlus ? "#2563eb" : "#db657b";
-  }
-  if (barVal) {
-    barVal.textContent = expYen + "円";
-    barVal.style.color = isPlus ? "#2563eb" : "#be123c";
-  }
-  const vEl = document.getElementById("simVerdict");
-  if (vEl) {
-    vEl.style.background = isPlus ? "#eff6ff" : "#fff1f2";
-    vEl.style.color = isPlus ? "#1d4ed8" : "#be123c";
-    vEl.textContent = isPlus ? `✅ 100円ライン突破（+${expYen - 100}円 / 買い検討OK）` : `⚠️ 100円ライン割れ（${expYen - 100}円 / 見送り推奨）`;
-  }
-}
 function seedInitialSelection() {
   if (!races.length) return;
   curIdx = 0;
@@ -296,7 +244,6 @@ async function init() {
     const nakayamaIdx = races.findIndex(r => r.place === "中山");
     if (nakayamaIdx >= 0) curIdx = nakayamaIdx;
   }
-  updateSim();
   renderAll();
 }
 function autoFixTorigami() {
@@ -427,7 +374,7 @@ function renderAll() {
     if (h.isGem) badges.push(`<span class="tag tag-good">特注穴サイン</span>`);
     (h.tags || []).forEach(t => badges.push(`<span class="tag">${t}</span>`));
     const mks = ["◎", "○", "▲", "△", "☆", "消"].map(m => `<button class="mk-btn ${h.mark === m ? "active" : ""}" onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
-    return `<div class="h-card ${cls}"><div class="h-main"><div class="h-left"><span class="rk-badge ${rkCls}">${h.aiRank}位</span><span class="uma-no">${h.umaban}</span><span class="rank-sq rank-${h.course_rank}">ｺｰｽ<b>${h.course_rank}</b></span><span class="rank-sq rank-${h.jockey_rank}">騎手<b>${h.jockey_rank}</b></span><div><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""} (${h.pop}人気)</div></div></div><div class="h-odds">${h.odds_win.toFixed(1)}倍<small>複 ${h.odds_place.toFixed(1)}倍</small></div></div>${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}<div class="mark-row">${mks}</div>${(["◎","○","▲","△","☆"].includes(h.mark)) ? `<button class="mini-btn" style="width:100%;margin-top:8px;border-color:#0284c7;color:#0284c7;background:#f0f9ff;font-weight:800;font-size:12px;padding:6px 10px;" onclick="openHorseSim(${h.umaban})">🎯 「${h.mark} ${h.name}」の体感・妙味をチェック（${h.odds_win.toFixed(1)}倍）</button>` : ""}</div>`;
+    return `<div class="h-card ${cls}"><div class="h-main"><div class="h-left"><span class="rk-badge ${rkCls}">${h.aiRank}位</span><span class="uma-no">${h.umaban}</span><span class="rank-sq rank-${h.course_rank}">ｺｰｽ<b>${h.course_rank}</b></span><span class="rank-sq rank-${h.jockey_rank}">騎手<b>${h.jockey_rank}</b></span><div><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""} (${h.pop}人気)</div></div></div><div class="h-odds">${h.odds_win.toFixed(1)}倍<small>複 ${h.odds_place.toFixed(1)}倍</small></div></div>${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}<div class="mark-row">${mks}</div></div>`;
   }).join("");
   document.getElementById("betTypeBar").innerHTML = betTypes.map(t => `<button class="type-btn ${activeTypes.includes(t) ? "active" : ""}" onclick="toggleBetType('${t}')">${t}</button>`).join("");
   const allPools = safePools(horses, axisMode);
@@ -787,26 +734,3 @@ function closeBadgeHelpModal() {
   setTimeout(sweepBadges, 200);
   setTimeout(sweepBadges, 800);
 })();
-
-
-
-
-function openHorseSim(uma) {
-  const r = races[curIdx];
-  if (!r) return;
-  const h = r.horses.find(x => x.umaban === uma);
-  if (!h) return;
-  const odds = parseFloat(h.odds_win) || 4.0;
-  const titleEl = document.getElementById("simModalTitle");
-  if (titleEl) titleEl.textContent = h.umaban + ". " + h.name + "（単勝 " + odds.toFixed(1) + "倍）";
-  const modal = document.getElementById("simModal");
-  if (modal) {
-    const ranges = modal.querySelectorAll('input[type="range"]');
-    if (ranges.length >= 2) {
-      const oddsInput = ranges[1];
-      oddsInput.value = Math.min(Math.max(odds, parseFloat(oddsInput.min) || 1.1), parseFloat(oddsInput.max) || 50);
-      oddsInput.dispatchEvent(new Event("input"));
-    }
-  }
-  openModal("simModal");
-}
