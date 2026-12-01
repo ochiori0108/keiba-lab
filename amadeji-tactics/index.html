@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TYCHE // 甘デジ戦術ボード</title>
 <meta name="theme-color" content="#2e1f8f">
-<link rel="manifest" href="./manifest.webmanifest?v=20261201.8">
-<link rel="stylesheet" href="./css/style.css?v=20261201.8">
+<link rel="manifest" href="./manifest.webmanifest?v=20261201.9">
+<link rel="stylesheet" href="./css/style.css?v=20261201.9">
 <style id="tycheHelpModalFixCss">
   #helpModal, [id*="helpModal"], [id*="HelpModal"] {
     align-items: center !important;
@@ -76,7 +76,7 @@
     <div class="card bet-workspace">
       <div class="sec-title bet-heading">
         <div><h2 id="betRaceName">-</h2><span id="betRaceCourse" class="sub-txt"></span></div>
-        <div>予算 <input type="number" id="raceBudgetInput" value="5000" step="500" min="1000" class="num-in" onchange="renderAll()"> 円</div>
+        <label class="bet-budget">予算 <input type="number" id="raceBudgetInput" value="5000" step="500" min="1000" class="num-in" onchange="renderAll()"> 円</label>
       </div>
       <div class="tag-row" id="betRaceTags"></div>
       <div class="ctrl-strip">
@@ -84,11 +84,15 @@
           <button class="t-btn active" id="axSingle" onclick="setAxis('single')">本命1頭から</button>
           <button class="t-btn" id="axDouble" onclick="setAxis('double')">2頭軸で流す</button>
         </div>
-        <div class="sub-txt" style="align-self:center;">複合買い：最大3券種まで</div>
       </div>
-      <div class="group-lbl">▼ 組み合わせる券種をタップ（最大3つまで）</div>
-      <div class="type-bar" id="betTypeBar"></div>
-      <div id="dynamicPools"></div>
+      <div class="bet-type-control">
+        <div class="group-lbl" id="betTypeLabel">券種（最大3つ）</div>
+        <div class="type-bar" id="betTypeBar" role="group" aria-labelledby="betTypeLabel"></div>
+      </div>
+      <details class="bet-pools">
+        <summary>買い目候補 <span id="betPoolSummary">印を選ぶと候補が表示されます</span></summary>
+        <div id="dynamicPools"></div>
+      </details>
       <div id="betJudgeBanner"></div>
       <div class="summary-3">
         <div><span>合成オッズ</span><b id="outSynOdds">-</b></div>
@@ -106,9 +110,8 @@
       <div class="rank-toolbar">
         <h2>🏆 期待値ランキング</h2>
         <div class="rank-actions">
-          <button type="button" class="mini-btn rank-control" id="sortToggleBtn" onclick="toggleSort()" aria-controls="horseCards" aria-label="並び順を切り替え。現在は期待値順">
+          <button type="button" class="mini-btn rank-control" id="sortToggleBtn" onclick="toggleSort()" aria-controls="horseCards" aria-label="並び順を切り替え。現在は期待値順" title="並び順を切り替え。現在は期待値順">
             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h14M3 10h10M3 15h6"/></svg>
-            <span id="sortModeLabel">期待値順</span>
           </button>
           <button type="button" class="mini-btn rank-control" onclick="resetCurrentMarks()" aria-label="印をクリア" title="印をクリア">
             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.4 9a6.7 6.7 0 1 1 1.5 5.6"/></svg>
@@ -182,8 +185,55 @@
   <button class="nav-item" id="navBet" onclick="switchTab('bet')"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14v4a1.5 1.5 0 0 0 0 3v3H3v-3a1.5 1.5 0 0 0 0-3zM11 5v2m0 2v2m0 2v2"/></svg><span>買い目作成</span></button>
   <button class="nav-item" id="navPnl" onclick="switchTab('pnl')"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V9m4 6V5m4 10v-4m4 4V3M3 17h14"/></svg><span>本日の収支</span></button>
 </nav>
-<script src="./js/engine.js?v=20261201.8"></script>
-<script src="./js/app.js?v=20261201.8"></script>
+
+<dialog id="valueCheck" class="value-check" aria-labelledby="valueCheckTitle">
+  <div class="value-check-heading">
+    <h2 id="valueCheckTitle">妙味チェック</h2>
+    <form method="dialog"><button type="submit" class="mini-btn rank-control" aria-label="閉じる" autofocus>×</button></form>
+  </div>
+  <div class="value-check-presets" aria-label="シミュレーションのプリセット">
+    <button type="button" class="mini-btn" data-value-preset="a" aria-pressed="false">パターンA 実力馬×妙味</button>
+    <button type="button" class="mini-btn" data-value-preset="b" aria-pressed="false">パターンB 穴馬×高配当</button>
+    <button type="button" class="mini-btn" data-value-preset="c" aria-pressed="false">パターンC 人気馬×割高</button>
+    <button type="button" class="mini-btn" id="valueCheckReset">この馬の初期値に戻す</button>
+  </div>
+  <div class="value-check-input">
+    <label for="valueCheckRate">想定的中率</label><output id="valueCheckRateText" for="valueCheckRate"></output>
+    <input type="range" id="valueCheckRate" min="0" max="100" step="0.1">
+    <div class="value-check-quick" aria-label="想定的中率を選択">
+      <button type="button" class="mini-btn" data-rate="20">20%</button>
+      <button type="button" class="mini-btn" data-rate="30">30%</button>
+      <button type="button" class="mini-btn" data-rate="40">40%</button>
+      <button type="button" class="mini-btn" data-rate="50">50%</button>
+    </div>
+  </div>
+  <div class="value-check-input">
+    <label for="valueCheckOdds">想定オッズ</label><output id="valueCheckOddsText" for="valueCheckOdds"></output>
+    <input type="range" id="valueCheckOdds" min="1" max="100" step="0.1">
+    <div class="value-check-quick" aria-label="想定オッズを選択">
+      <button type="button" class="mini-btn" data-odds="2.5">2.5倍</button>
+      <button type="button" class="mini-btn" data-odds="4">4.0倍</button>
+      <button type="button" class="mini-btn" data-odds="6">6.0倍</button>
+      <button type="button" class="mini-btn" data-odds="10">10倍</button>
+    </div>
+  </div>
+  <dl class="value-check-summary">
+    <div><dt>100円あたりの期待値</dt><dd id="valueCheckReturn"></dd></div>
+    <div><dt>損益分岐勝率</dt><dd id="valueCheckBreakEven"></dd><small id="valueCheckGap"></small></div>
+    <div><dt>市場の歪み判定</dt><dd id="valueCheckVerdict"></dd></div>
+  </dl>
+  <figure class="value-check-figure">
+    <figcaption>この馬の期待リターン <strong id="valueCheckChartLabel"></strong></figcaption>
+    <div id="valueCheckChart" class="value-check-chart" aria-hidden="true">
+      <div class="value-check-bar"></div>
+      <div class="value-check-line"><span>損益分岐 100円（100%）</span></div>
+    </div>
+  </figure>
+  <p id="valueCheckStatus" class="value-check-status" role="status"></p>
+</dialog>
+
+<script src="./js/engine.js?v=20261201.9"></script>
+<script src="./js/app.js?v=20261201.9"></script>
 
 <!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
 <div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">

@@ -419,7 +419,7 @@ function renderHorseRanking(horses) {
   const sortButton = document.getElementById("sortToggleBtn");
   sortButton.dataset.order = sortByRank ? "ev" : "number";
   sortButton.setAttribute("aria-label", "並び順を切り替え。現在は" + label);
-  document.getElementById("sortModeLabel").textContent = label;
+  sortButton.title = sortButton.getAttribute("aria-label");
   const list = document.getElementById("horseCards");
   const highEv = value => Number.isFinite(value) && value >= 1.20;
   list.innerHTML = shown.map(h => {
@@ -436,7 +436,10 @@ function renderHorseRanking(horses) {
       <div class="h-main">
         <span class="uma-no" aria-label="${h.umaban}番">${h.umaban}</span>
         <div class="h-identity"><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""}（${h.pop}人気）</div></div>
-        <span class="rk-badge ${rank <= 3 ? "rk-" + rank : ""}">${rank}位</span>
+        <div class="horse-value-actions">
+          <span class="rk-badge ${rank <= 3 ? "rk-" + rank : ""}">${rank}位</span>
+          <button type="button" class="mini-btn value-check-open" data-value-check="${h.umaban}">妙味チェック</button>
+        </div>
       </div>
       <div class="metric-grid">
         <div class="metric"><span>単勝オッズ</span><b>${h.odds_win.toFixed(1)}倍</b></div>
@@ -450,6 +453,81 @@ function renderHorseRanking(horses) {
   }).join("");
   revealBoardList(list, [races[curIdx]?.race_id, ...shown.map(h => [h.umaban, highEv(winEv(h)), highEv(h.evPlace)])].join("|"));
 }
+const valueCheck = document.getElementById("valueCheck");
+const valueCheckRate = document.getElementById("valueCheckRate");
+const valueCheckOdds = document.getElementById("valueCheckOdds");
+const valueCheckPresets = {
+  a: [35, 4],
+  b: [15, 10],
+  c: [30, 2.5]
+};
+const valueCheckNumber = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
+let valueCheckInitial = null;
+
+function updateValueCheck(activePreset) {
+  const rate = valueCheckRate.valueAsNumber;
+  const odds = valueCheckOdds.valueAsNumber;
+  const expectedReturn = Math.round(rate * odds * 100) / 100;
+  const breakEven = 100 / odds;
+  const gap = rate - breakEven;
+  const difference = expectedReturn - 100;
+  const signed = (value, digits) => (value >= 0 ? "+" : "") + (digits === undefined ? valueCheckNumber.format(value) : value.toFixed(digits));
+  const qualifies = expectedReturn >= 100;
+  const returnText = valueCheckNumber.format(expectedReturn) + "円";
+  const write = (key, text) => { document.getElementById("valueCheck" + key).textContent = text; };
+
+  write("RateText", rate.toFixed(1) + "%");
+  write("OddsText", odds.toFixed(1) + "倍");
+  write("Return", returnText + "（" + valueCheckNumber.format(expectedReturn) + "%）");
+  write("BreakEven", breakEven.toFixed(1) + "%");
+  write("Gap", "想定との差 " + signed(gap, 1) + "pt");
+  write("Verdict", qualifies ? "お買い得 / 買い" : "割高 / 見送り");
+  write("ChartLabel", returnText);
+  const judgement = expectedReturn === 100 ? "損益分岐ライン到達" : qualifies ? "損益分岐ライン突破" : "損益分岐ライン未達";
+  write("Status", judgement + "（" + signed(difference) + "円 / 必要勝率 " + breakEven.toFixed(1) + "%）");
+  valueCheck.dataset.tone = qualifies ? "good" : "low";
+
+  const chart = document.getElementById("valueCheckChart");
+  const scale = Math.ceil(Math.max(125, expectedReturn * 1.15) / 25) * 25;
+  chart.style.setProperty("--expected-height", expectedReturn / scale * 100 + "%");
+  chart.style.setProperty("--break-even-height", 100 / scale * 100 + "%");
+  valueCheck.querySelectorAll("[data-value-preset]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.valuePreset === activePreset));
+  });
+}
+
+function setValueCheck(rate, odds, activePreset) {
+  valueCheckRate.value = rate;
+  valueCheckOdds.value = odds;
+  updateValueCheck(activePreset);
+}
+
+document.getElementById("horseCards").addEventListener("click", event => {
+  const trigger = event.target.closest("[data-value-check]");
+  if (!trigger) return;
+  const race = races[curIdx] || races[0];
+  const horse = safeEvaluate(race).find(item => item.umaban === Number(trigger.dataset.valueCheck));
+  if (!horse) return;
+  valueCheckInitial = [horse.p1, horse.odds_win];
+  valueCheckOdds.max = Math.max(100, Math.ceil(horse.odds_win));
+  document.getElementById("valueCheckTitle").textContent = horse.umaban + ". " + horse.name + "（単勝 " + horse.odds_win.toFixed(1) + "倍）";
+  setValueCheck(...valueCheckInitial);
+  valueCheck.showModal();
+});
+valueCheck.addEventListener("input", event => {
+  if (event.target === valueCheckRate || event.target === valueCheckOdds) updateValueCheck();
+});
+valueCheck.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const preset = button.dataset.valuePreset;
+  if (preset) setValueCheck(...valueCheckPresets[preset], preset);
+  else if (button.id === "valueCheckReset" && valueCheckInitial) setValueCheck(...valueCheckInitial);
+  else if (button.dataset.rate) setValueCheck(Number(button.dataset.rate), valueCheckOdds.valueAsNumber);
+  else if (button.dataset.odds) setValueCheck(valueCheckRate.valueAsNumber, Number(button.dataset.odds));
+});
+
+
 function renderSettlementScenarios(rows, used, horses) {
   const panel = document.getElementById("settlementScenarios");
   const previousMetrics = [...panel.querySelectorAll("[data-scenario-amount]")];
@@ -499,7 +577,8 @@ function renderSettlementScenarios(rows, used, horses) {
   panel.innerHTML = `<h3>決着パターン別着地シミュレーション</h3>
     <div class="metric-grid">${scenarios.map(([title, payout, note]) => {
       const net = payout === null ? null : payout - used;
-      return `<article class="scenario-card">
+      const outcome = net === null ? "none" : net < 0 ? "loss" : net > 0 ? "gain" : "even";
+      return `<article class="scenario-card" data-outcome="${outcome}">
         <div class="scenario-heading"><h4>${title}</h4><span class="tag ${net === null ? "" : net < 0 ? "tag-danger" : "tag-good"}">${net === null ? "該当なし" : net < 0 ? "元本割れ" : net === 0 ? "収支均衡" : "プラス"}</span></div>
         <p>${note}</p>
         <div class="metric-grid"><div class="metric"><span>想定払戻</span><b data-scenario-amount></b></div>
@@ -586,6 +665,8 @@ function renderAll() {
     return `<div class="pool-sec"><div class="group-lbl ${idx === 0 ? "good-txt" : "accent-txt"}">▼ ${t} ${roleLbl}</div><div class="chip-wrap">${chips}</div></div>`;
   }).join("");
   const flatCandidates = orderedTypes.flatMap(t => allPools[t] || []);
+  const candidateCount = orderedTypes.reduce((count, type) => count + Math.min(8, (allPools[type] || []).length), 0);
+  document.getElementById("betPoolSummary").textContent = candidateCount ? candidateCount + "件" : "印を選ぶと候補が表示されます";
   const active = flatCandidates.filter(c => selTickets.has(c.key));
   const rBudget = Math.max(1000, parseInt((document.getElementById("raceBudgetInput") || {}).value || "5000", 10));
   if (!active.length) {
