@@ -44,7 +44,14 @@ let races = [];
 let curIdx = 0;
 let axisMode = "single";
 let curPlace = "中山";
-let onlyHot = false;
+let onlyPlay = false;
+const raceDecisionLabels = { play: "やる", skip: "やらない", watch: "様子見" };
+const raceDecisions = new Map();
+try {
+  Object.entries(JSON.parse(localStorage.getItem("tyche_race_decisions") || "{}")).forEach(([id, value]) => {
+    if (Object.hasOwn(raceDecisionLabels, value)) raceDecisions.set(id, value);
+  });
+} catch (_) {}
 let sortByRank = false;
 let activeTypes = ["ワイド", "3連複"];
 let selTickets = new Set();
@@ -566,7 +573,21 @@ function renderSettlementScenarios(rows, used, horses) {
   });
 }
 function setPlace(p) { curPlace = p; renderAll(); }
-function toggleHot() { onlyHot = !onlyHot; renderAll(); }
+function togglePlayFilter() { onlyPlay = !onlyPlay; renderAll(); }
+function changeRaceDecision(index, select) {
+  const decision = select.value;
+  if (!Object.hasOwn(raceDecisionLabels, decision)) return;
+  raceDecisions.set(races[index].race_id, decision);
+  try {
+    localStorage.setItem("tyche_race_decisions", JSON.stringify(Object.fromEntries(raceDecisions)));
+  } catch (_) {}
+  if (onlyPlay && decision !== "play") {
+    renderAll();
+    document.getElementById("racePlayFilter").focus({ preventScroll: true });
+  } else {
+    select.closest(".race-card").dataset.decision = decision;
+  }
+}
 function renderAllocationList(rows, budget, used) {
   document.getElementById("allocationList").innerHTML = rows.map(row => {
     const payout = Math.round(row.stake * row.odds);
@@ -611,35 +632,40 @@ function renderAll(animateRanking = true) {
   if (curPlace !== "ALL" && !sortedPlaces.includes(curPlace) && sortedPlaces.length) curPlace = sortedPlaces[0];
   const placeBtns = sortedPlaces.map(p => `<button class="p-tab ${curPlace === p ? "active" : ""}" onclick="setPlace('${p}')">${p}</button>`).join("");
   const allBtn = `<button class="p-tab ${curPlace === "ALL" ? "active" : ""}" onclick="setPlace('ALL')">全場 (${races.length})</button>`;
-  const hotBtn = `<button class="p-tab ${onlyHot ? "active" : ""}" onclick="toggleHot()">勝負のみ</button>`;
-  document.getElementById("placeTabs").innerHTML = placeBtns + allBtn + hotBtn;
+  const playBtn = `<button id="racePlayFilter" class="p-tab ${onlyPlay ? "active" : ""}" aria-pressed="${onlyPlay}" onclick="togglePlayFilter()">やるのみ</button>`;
+  document.getElementById("placeTabs").innerHTML = placeBtns + allBtn + playBtn;
   const raceList = document.getElementById("raceMatrix");
   raceList.innerHTML = races.map((r, i) => {
     if (curPlace !== "ALL" && r.place !== curPlace) return "";
+    const decision = raceDecisions.get(r.race_id) || "watch";
+    if (onlyPlay && decision !== "play") return "";
     const hs = safeEvaluate(r);
     const top = [...hs].sort((a, b) => (b.p2 * (b.isGem ? 1.2 : 1)) - (a.p2 * (a.isGem ? 1.2 : 1)))[0];
     if (!top) return "";
-    const traps = hs.filter(x => x.isTrap).length;
-    const gems = hs.filter(x => x.isGem).length;
-    if (onlyHot && gems === 0) return "";
     const isSel = i === curIdx;
-    const status = gems >= 2 ? "激アツ" : (gems === 1 ? "妙味あり" : "見送り");
-    return `<button type="button" class="race-card${isSel ? " is-selected" : ""}" data-race-index="${i}" onclick="pickRace(${i})">
-      <span class="race-heading">
-        <span><span class="eyebrow">${r.time || ""}${r.course ? " ・ " + r.course : ""}</span><strong class="race-name">${r.race_name}</strong></span>
-        <span class="tag ${gems ? "tag-good" : "tag-neutral"}">${status}</span>
-      </span>
+    const options = Object.entries(raceDecisionLabels).map(([value, label]) =>
+      `<option value="${value}"${decision === value ? " selected" : ""}>${label}</option>`).join("");
+    return `<article class="race-card${isSel ? " is-selected" : ""}" data-race-index="${i}" data-decision="${decision}">
+      <div class="race-heading">
+        <div>
+          <span class="eyebrow">${r.time || ""}${r.course ? " ・ " + r.course : ""}</span>
+          <button class="race-name race-open" type="button" id="raceOpen${i}" onclick="pickRace(${i})">${r.race_name}</button>
+        </div>
+        <label class="race-decision">
+          <span id="raceDecision${i}">参加判断</span>
+          <select aria-labelledby="raceOpen${i} raceDecision${i}" onchange="changeRaceDecision(${i}, this)">${options}</select>
+        </label>
+      </div>
       <span class="race-pick">
         <span><span class="eyebrow">AI評価 1位</span><strong>${top.umaban}. ${top.name}</strong></span>
         <span class="race-pick-odds"><span class="eyebrow">単勝目安</span><strong>${top.odds_win.toFixed(1)}<small>倍</small></strong></span>
       </span>
-      <span class="race-signals">
-        <span class="tag ${traps ? "tag-danger" : "tag-neutral"}">危険な人気馬 ${traps}頭</span>
-        <span class="tag ${gems ? "tag-good" : "tag-neutral"}">お宝穴サイン ${gems}頭</span>
-      </span>
-    </button>`;
+    </article>`;
   }).join("");
   revealBoardList(raceList, [...raceList.children].map(card => races[card.dataset.raceIndex].race_id).join("|"));
+  if (onlyPlay && !raceList.children.length) {
+    raceList.innerHTML = '<p class="race-empty">「やる」に設定したレースはありません。</p>';
+  }
   const race = races[curIdx] || races[0];
   const horses = safeEvaluate(race);
   document.getElementById("betRaceName").textContent = race.race_name;

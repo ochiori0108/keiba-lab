@@ -8,7 +8,7 @@
 <title>TYCHE // 甘デジ戦術ボード</title>
 <meta name="theme-color" content="#2e1f8f">
 <link rel="manifest" href="./manifest.webmanifest?v=20261201.17">
-<link rel="stylesheet" href="./css/style.css?v=20261201.50">
+<link rel="stylesheet" href="./css/style.css?v=20261201.51">
 <style id="tycheHelpModalFixCss">
   #helpModal, [id*="helpModal"], [id*="HelpModal"] {
     align-items: center !important;
@@ -182,7 +182,7 @@
 <div id="basicHelpModal" class="modal hidden">
   <div class="modal-box">
     <div class="sec-title"><span>📘 TYCHE 基本の使い方（3ステップ）</span><button class="mini-btn" onclick="closeModal('basicHelpModal')">✕</button></div>
-    <div class="sub-txt mt-8"><b>① レース選別：</b>「お宝（穴サイン）」と「危険人気馬」を見て勝負レースをタップ。</div>
+    <div class="sub-txt mt-8"><b>① レース選別：</b>各レースの参加判断で「やる・やらない・様子見」を選択。カードをタップして買い目作成へ。</div>
     <div class="sub-txt mt-8"><b>② 印＆複合配分：</b>馬カードに印（◎○▲△☆）を付けると、防衛枠（元本回収）＋上振れ枠（目標回収）で100円単位に自動配分されるで。</div>
     <div class="sub-txt mt-8"><b>③ トリガミ防止＆勝ち逃げ：</b>合成1.0倍未満や予算割れは赤字警告＋「トリガミ自動調整」で即除外。目標利益に達したら勝ち逃げロック！</div>
   </div>
@@ -255,7 +255,7 @@
 </dialog>
 
 <script src="./js/engine.js?v=20261201.44"></script>
-<script src="./js/app.js?v=20261201.50"></script>
+<script src="./js/app.js?v=20261201.51"></script>
 
 <!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
 <div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
@@ -296,7 +296,7 @@
     </div>
     <div style="background:var(--surface-muted);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.65;color:var(--text-secondary);">
       <div style="font-weight:800;color:var(--text);margin-bottom:6px;">今はここを中心に確認</div>
-      <div>・<b>レース一覧</b>：危険な人気馬の有無や穴サインの件数を確認</div>
+      <div>・<b>レース一覧</b>：レースごとに「やる・やらない・様子見」を選択</div>
       <div>・<b>買い目作成</b>：オッズと印（◎○▲△☆消）を付けて防衛枠・上振れ枠を確認</div>
       <div>・<b>本日の収支</b>：軍資金・収支・結果ログを記録</div>
     </div>
