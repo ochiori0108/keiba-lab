@@ -86,7 +86,6 @@ header { position:sticky; top:0; z-index:30; background:rgba(255,255,255,0.96); 
 .uma-no { font-weight:900; font-size:12px; width:20px; text-align:center; }
 .h-title { font-weight:800; font-size:13px; } .h-jk { font-size:10px; color:var(--muted); }
 .h-odds { font-weight:900; font-size:13px; text-align:right; } .h-odds small { display:block; font-size:10px; color:var(--muted); font-weight:600; }
-.mark-row { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:6px; }
 .mk-btn { padding:5px 0; border-radius:5px; border:1px solid var(--border); background:var(--bg); font-size:11px; font-weight:800; cursor:pointer; }
 .mk-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
 .group-lbl { font-size:11px; font-weight:800; }
@@ -150,7 +149,6 @@ body { font-size: 15px !important; line-height: 1.5 !important; }
 .h-jk { font-size: 13px !important; }
 .h-odds { font-size: 17px !important; }
 .h-odds small { font-size: 12px !important; }
-.mk-btn { font-size: 15px !important; padding: 9px 0 !important; }
 .type-btn { font-size: 14px !important; padding: 9px 12px !important; }
 .chip { font-size: 14px !important; padding: 7px 11px !important; }
 .kpi-val { font-size: 20px !important; line-height: 1.25 !important; }
@@ -244,13 +242,6 @@ button, input, select, textarea {
   padding: 4px 8px !important;
   min-width: 44px !important;
 }
-.mark-row button, .mark-btn, [class*='mark'] button {
-  min-height: 44px !important;
-  min-width: 44px !important;
-  font-size: 16px !important;
-  font-weight: 800 !important;
-  padding: 6px 10px !important;
-}
 .nav-item, .sb-nav-item, .sb-btn {
   font-size: 14px !important;
   min-height: 42px !important;
@@ -282,21 +273,6 @@ button, input, select, textarea {
 [class*='card'] [style*='font-size: 12px'] {
   font-size: 14px !important;
   line-height: 1.5 !important;
-}
-.mark-row {
-  display: grid !important;
-  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-  gap: 6px !important;
-  margin-top: 10px !important;
-}
-.mark-row button, .mark-btn {
-  width: 100% !important;
-  min-height: 46px !important;
-  font-size: 18px !important;
-  font-weight: 900 !important;
-  border-radius: 10px !important;
-  padding: 6px 4px !important;
-  white-space: nowrap !important;
 }
 
 /* === 50代向け ボタン折り返し防止＆カード細部調整 (UTF-8 No-BOM) ===
@@ -429,7 +405,6 @@ body {
 .h-identity { min-width: 0; overflow-wrap: anywhere; }
 .h-card .h-jk { color: var(--muted); font-size: 11px !important; }
 .uma-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-bg); color: var(--accent-deep); }
-.h-card .mark-row button { min-width: 0 !important; }
 .settlement-scenarios { margin-top: 16px; }
 .settlement-scenarios h3 { margin: 0 0 8px; font-size: 16px; }
 .scenario-card { min-width: 0; padding: 10px; }
@@ -545,7 +520,7 @@ body {
   box-shadow: var(--button-primary-shadow) !important;
 }
 .primary-btn:active,
-:is(.p-tab, .type-btn, .t-btn, .chip, .mk-btn, .mini-btn, .sb-btn, .nav-item):active {
+:is(.p-tab, .type-btn, .t-btn, .chip, .mini-btn, .sb-btn, .nav-item):active {
   transform: translateY(1px);
 }
 .place-tabs { margin: 0 -5px 14px; padding: 4px 5px 9px; }
@@ -652,7 +627,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @media (prefers-reduced-motion: reduce) {
   .board-progress { transition: none; }
   .motion-ripple { display: none; }
-  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .chip, .mk-btn, .mini-btn, .sb-btn, .nav-item):active { transform: none; }
+  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .chip, .mini-btn, .sb-btn, .nav-item):active { transform: none; }
 }
 
 /* Compact betting workspace and matching icon controls. */
@@ -1104,16 +1079,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .tag { box-shadow: 0 2px 5px rgba(75,60,140,.10), inset 0 1px 1px rgba(255,255,255,.8); }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .mk-btn, .mini-btn, .sb-btn, .sb-nav-item, .nav-item, .candidate-ticket, .race-card) {
+  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .mini-btn, .sb-btn, .sb-nav-item, .nav-item, .candidate-ticket, .race-card) {
     transition: transform 200ms cubic-bezier(.34, 1.56, .64, 1), filter 180ms ease;
   }
-  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .mk-btn, .mini-btn, .sb-btn, .sb-nav-item, .nav-item, .candidate-ticket, .race-card):active {
+  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .mini-btn, .sb-btn, .sb-nav-item, .nav-item, .candidate-ticket, .race-card):active {
     transform: translateY(2px) scale(.985);
     filter: brightness(.97);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .mk-btn, .mini-btn, .sb-btn, .sb-nav-item, .nav-item, .candidate-ticket, .race-card):hover:not(:active):not(:disabled) {
+  :is(.primary-btn, .p-tab, .type-btn, .t-btn, .mini-btn, .sb-btn, .sb-nav-item, .nav-item, .candidate-ticket, .race-card):hover:not(:active):not(:disabled) {
     transform: translateY(-2px);
   }
 }
@@ -1226,7 +1201,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .jp-odds-strip {
   grid-column: 1 / -1;
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   font-size: 0.84rem;
   color: #495073;
   padding: 2px 4px;
@@ -1238,55 +1214,21 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 }
 /* === TYCHE JP VERDICT CSS END === */
 
-/* === TYCHE ANTI-SHAKE MARK BTN START === */
-html, body {
-  overflow-x: hidden;
-}
-.horse-card, .rank-card, .mark-btn, .mark-group button {
-  -webkit-tap-highlight-color: transparent;
-  backface-visibility: hidden;
-}
-.mark-btn:active, .mark-group button:active {
-  transform: none !important;
-}
-/* === TYCHE ANTI-SHAKE MARK BTN END === */
-
-/* === TYCHE CLEAN CARD FIX START === */
-.tyche-short-verdict {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
-  padding: 6px 10px;
+.mark-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.mark-row .mk-btn {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
   border-radius: 10px;
-  margin: 4px 0;
+  font-size: 18px !important;
+  font-weight: 900;
+  white-space: nowrap;
 }
-.tyche-short-verdict.is-good {
-  background: #e6f0ff;
-  border: 1px solid #b8d3ff;
-  color: #1f3c88;
-}
-.tyche-short-verdict.is-warn {
-  background: #ffe8ee;
-  border: 1px solid #f7b8c8;
-  color: #8f1d3b;
-}
-.tyche-short-verdict.is-muted {
-  background: #eceef4;
-  border: 1px solid #d4d8e5;
-  color: #555b73;
-}
-.tyche-short-verdict.is-hot {
-  background: #ffe6f4;
-  border: 1px solid #f5b3d8;
-  color: #8a1556;
-}
-.mark-btn, .mark-group button, [class*='mark'] button, .horse-card button {
-  flex: 1 1 0;
-  min-width: 38px;
-  min-height: 38px;
-  font-size: 1rem;
-}
-/* === TYCHE CLEAN CARD FIX END === */
+.mark-row .mk-btn:active { filter: brightness(.95); }
+.h-card .h-main { align-items: start; }
+.tyche-ev-pink-pill { position: relative; white-space: nowrap; line-height: 1.3; }
+.jp-odds-strip > span { white-space: nowrap; }
+@media (max-width: 360px) { .mark-row { gap: 4px; } }

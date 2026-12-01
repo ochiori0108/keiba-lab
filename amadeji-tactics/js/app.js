@@ -345,13 +345,13 @@ function revealBoardCards(cards) {
   });
 }
 
-function revealBoardList(list, signature) {
+function revealBoardList(list, signature, animate = true) {
   const changed = listSignatures.get(list) !== signature;
   listSignatures.set(list, signature);
-  if (changed) revealBoardCards(list.children);
+  if (changed && animate) revealBoardCards(list.children);
 }
 
-const pressSelector = "button:is(.mk-btn, .primary-btn, .p-tab, .type-btn, .t-btn, .nav-item, .sb-nav-item, .mini-btn, .sb-btn, .candidate-ticket, .race-card)";
+const pressSelector = "button:is(.primary-btn, .p-tab, .type-btn, .t-btn, .nav-item, .sb-nav-item, .mini-btn, .sb-btn, .candidate-ticket, .race-card)";
 document.addEventListener("click", event => {
   const button = event.target.closest(pressSelector);
   if (reducedMotion.matches || !button || button.disabled) return;
@@ -409,11 +409,10 @@ reducedMotion.addEventListener("change", () => {
   document.querySelectorAll(".motion-ripple").forEach(el => el.remove());
 });
 
-function renderHorseRanking(horses) {
+function renderHorseRanking(horses, animate = true) {
   const winEv = horse => horse.evWin ?? horse.p1 / 100 * horse.odds_win;
   const byNumber = (a, b) => a.umaban - b.umaban;
   const ranked = [...horses].sort((a, b) => (winEv(b) || 0) - (winEv(a) || 0) || byNumber(a, b));
-  const rankByNumber = new Map(ranked.map((horse, index) => [horse.umaban, index + 1]));
   const shown = sortByRank ? ranked : [...horses].sort(byNumber);
   const label = sortByRank ? "期待値順" : "馬番順";
   const sortButton = document.getElementById("sortToggleBtn");
@@ -425,30 +424,39 @@ function renderHorseRanking(horses) {
   list.innerHTML = shown.map(h => {
     const win = winEv(h);
     const highlight = highEv(win) || highEv(h.evPlace);
-    const rank = rankByNumber.get(h.umaban);
     const cls = h.isTrap ? "is-trap" : (h.isGem ? "is-gem" : "");
-    const badges = [];
-    if (h.isTrap) badges.push('<span class="tag tag-danger">危険な人気馬</span>');
-    if (h.isGem) badges.push('<span class="tag tag-good">特注穴サイン</span>');
-    (h.tags || []).forEach(t => badges.push(`<span class="tag">${t}</span>`));
+    const [tone, label, description] = win >= 2
+      ? ["gold", "🔥 超お宝・期待値◎", "オッズに対して勝率期待値が大幅に上振れ"]
+      : win >= 1.2
+        ? ["good", "✨ 妙味あり（狙い目）", "回収期待値がプラス圏の美味しいオッズ"]
+        : win >= .85 || h.evPlace >= 1.15
+          ? ["fair", "⚖️ 適正・相手候補", "極端な割高感なし・ヒモや軸の相手向き"]
+          : h.pop <= 3
+            ? ["warn", "⚠️ 危険な人気馬（妙味薄）", "人気先行でオッズと期待値が見合わない"]
+            : ["low", "💤 妙味薄・見送り圏", "期待値不足のため積極的には狙いづらい"];
+    const badges = (h.tags || []).map(tag => '<span class="tag">' + tag + '</span>');
     const marks = ["◎", "○", "▲", "△", "☆", "消"].map(m => `<button type="button" class="mk-btn ${h.mark === m ? "active" : ""}" aria-pressed="${h.mark === m}" onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
     return `<article class="h-card ${cls}${highlight ? " is-high-ev" : ""}" data-horse-number="${h.umaban}">
       <div class="h-main">
         <span class="uma-no" aria-label="${h.umaban}番">${h.umaban}</span>
         <div class="h-identity"><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""}（${h.pop}人気）</div></div>
         <div class="horse-value-actions">
-          <span class="rk-badge ${rank <= 3 ? "rk-" + rank : ""}">${rank}位</span>
+          <span class="tyche-ev-pink-pill${win < 1 ? " is-low" : ""}${highEv(win) ? " ev-high" : ""}">EV ${Number.isFinite(win) ? win.toFixed(2) : "—"}</span>
           <button type="button" class="mini-btn value-check-open" data-value-check="${h.umaban}">妙味チェック</button>
         </div>
       </div>
-      <div class="metric-grid">
-        <div class="metric"><span>単勝オッズ</span><b>${h.odds_win.toFixed(1)}倍</b></div>
-        <div class="tyche-short-verdict"><span class="tyche-short-tag">${win >= 2.0 ? "🔥 激アツ" : win >= 1.2 ? "👍 狙い目" : (win >= 0.85 || h.evPlace >= 1.15) ? "✦ 相手候補" : (h.ninki <= 3 ? "💀 危険" : "・ 見送り")}</span><span class="tyche-short-odds">単 <b>${Number(h.odds_win || 0).toFixed(1)}</b>倍 ／ 複 <b>${Number(h.odds_place || 0).toFixed(1)}</b>倍</span></div>
+      <div class="jp-verdict-box verdict-${tone}">
+        <div class="jp-verdict-main">${label}</div><div class="jp-verdict-sub">${description}</div>
+      </div>
+      <div class="jp-odds-strip">
+        <span>単勝 <b>${h.odds_win.toFixed(1)}</b><small>倍</small></span>
+        <span>複勝 <b>${h.odds_place.toFixed(1)}</b><small>倍</small></span>
+      </div>
       ${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}
       <div class="mark-row">${marks}</div>
     </article>`;
   }).join("");
-  revealBoardList(list, [races[curIdx]?.race_id, ...shown.map(h => [h.umaban, highEv(winEv(h)), highEv(h.evPlace)])].join("|"));
+  revealBoardList(list, [races[curIdx]?.race_id, ...shown.map(h => [h.umaban, highEv(winEv(h)), highEv(h.evPlace)])].join("|"), animate);
 }
 const valueCheck = document.getElementById("valueCheck");
 const valueCheckRate = document.getElementById("valueCheckRate");
@@ -581,7 +589,7 @@ function renderAllocationList(rows, budget, used) {
   document.getElementById("allocationUsed").textContent = yen(used);
 }
 
-function renderAll() {
+function renderAll(animateRanking = true) {
   if (!races.length) return;
   const betTypes = (typeof ALL_BET_TYPES !== "undefined" && Array.isArray(ALL_BET_TYPES)) ? ALL_BET_TYPES : ["ワイド", "3連複", "馬連", "単勝"];
   const netPnl = pnlLogs.reduce((a, b) => a + b.diff, 0);
@@ -640,7 +648,7 @@ function renderAll() {
   const byOdds = [...horses].sort((a, b) => a.odds_win - b.odds_win);
   const cw = document.getElementById("chaosWarn");
   if (cw) cw.classList.toggle("hidden", !(byOdds.filter(x => x.odds_win <= 5.0).length >= 3 && byOdds.slice(0, 3).every(x => x.mark === "消")));
-  renderHorseRanking(horses);
+  renderHorseRanking(horses, animateRanking);
   document.getElementById("betTypeBar").innerHTML = betTypes.map(t => `<button class="type-btn ${activeTypes.includes(t) ? "active" : ""}" onclick="toggleBetType('${t}')">${t}</button>`).join("");
   const allPools = safePools(horses, axisMode);
   const orderedTypes = betTypes.filter(t => activeTypes.includes(t));
@@ -767,12 +775,23 @@ function tapMark(uma, mk) {
   const r = races[curIdx];
   const h = r.horses.find(x => x.umaban === uma);
   if (!h) return;
+  const getMarkButton = () => [...document.querySelectorAll(`[data-horse-number="${uma}"] .mk-btn`)]
+    .find(button => button.textContent === mk);
+  const previous = getMarkButton();
+  const top = previous?.getBoundingClientRect().top;
+  const wasFocused = previous === document.activeElement;
   h.mark = (h.mark === mk) ? "" : mk;
   const m = {};
   r.horses.forEach(x => { if (x.mark) m[x.umaban] = x.mark; });
   localStorage.setItem("tyche_mk_" + r.race_id, JSON.stringify(m));
   selTickets.clear();
-  renderAll();
+  renderAll(false);
+  const current = getMarkButton();
+  if (wasFocused) current?.focus({ preventScroll: true });
+  if (current && top >= 0 && top < window.innerHeight) {
+    const delta = current.getBoundingClientRect().top - top;
+    if (Math.abs(delta) > 0.5) window.scrollBy({ top: delta, behavior: "instant" });
+  }
 }
 function resetCurrentMarks() {
   const r = races[curIdx];
