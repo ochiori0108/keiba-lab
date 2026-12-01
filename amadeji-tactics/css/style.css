@@ -1276,3 +1276,24 @@ html, body {
   color: #1c2242;
 }
 /* === TYCHE SHORT VERDICT CSS END === */
+/* === TYCHE MARK SIZE & BALANCE FIX START === */
+.tyche-short-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  width: 100%;
+}
+.tyche-short-tag {
+  white-space: nowrap;
+}
+.tyche-short-odds {
+  white-space: nowrap;
+}
+.mark-btn, .mark-group button, [class*='mark'] button {
+  min-width: 34px;
+  min-height: 34px;
+  font-size: 0.95rem;
+}
+/* === TYCHE MARK SIZE & BALANCE FIX END === */
