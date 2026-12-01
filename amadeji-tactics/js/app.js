@@ -499,10 +499,31 @@ function renderAll() {
       tblEl.insertAdjacentElement("afterend", simPanel);
     }
   }
-  if (simPanel && used > 0) {
-    const wRets = rows.filter(x => x.type === "ワイド").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
-    const uRets = rows.filter(x => x.type === "馬連").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
-    const tRets = rows.filter(x => x.type === "3連複").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
+  if (simPanel && used > 0 && rows.length > 0) {
+    const byType = (t) => rows.filter(x => x.type === t).map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
+    const tTan = byType("単勝"), tFuku = byType("複勝"), tWide = byType("ワイド");
+    const tUmaren = byType("馬連"), tUmatan = byType("馬単"), tSanfuku = byType("3連複"), tSantan = byType("3連単");
+    const allRets = rows.map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
+
+    // ① 最小ヒット（全買い目のうち一番低い1点が当たった場合）
+    const p1 = allRets[0] || 0;
+
+    // ② 中間・本線着地（3連系を除く1-2着系の合算：単勝/複勝最大2点/ワイド1点/馬連/馬単）
+    const p2 = (tTan[0] || 0)
+             + tFuku.slice(0, 2).reduce((s, v) => s + v, 0)
+             + (tWide[0] || 0)
+             + (tUmaren[0] || 0)
+             + (tUmatan[0] || 0);
+
+    // ③ 全券種総取り（1-2-3着パーフェクト決着時の全券種合算）
+    const p3 = (tTan[0] || 0)
+             + tFuku.slice(0, 3).reduce((s, v) => s + v, 0)
+             + tWide.slice(0, 3).reduce((s, v) => s + v, 0)
+             + (tUmaren[0] || 0)
+             + (tUmatan[0] || 0)
+             + (tSanfuku[0] || 0)
+             + (tSantan[0] || 0);
+
     const card = (step, title, sub, val) => {
       if (val <= 0) {
         return `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
@@ -527,15 +548,13 @@ function renderAll() {
         </div>
       </div>`;
     };
-    const p1 = wRets.length ? wRets[0] : 0;
-    const p2 = (uRets.length && wRets.length) ? (uRets[0] + wRets[0]) : (uRets.length ? uRets[0] : 0);
-    const p3 = (tRets.length ? tRets[0] : 0) + (uRets.length ? uRets[0] : 0) + wRets.slice(0, 3).reduce((s, v) => s + v, 0);
+
     simPanel.innerHTML = `
       <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">📊 決着パターン別 着地シミュレーション（投資 ${used.toLocaleString()}円）</div>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        ${card("①", "ワイドのみ的中", "下限目安（クッション枠）", p1)}
-        ${card("②", "馬連＋ワイド的中", "1-2着決着（防衛ライン）", p2)}
-        ${card("③", "3連複まで総取り", "1-2-3着完全決着（上振れ）", p3)}
+        ${card("①", "最小1点的中時", "下限目安（クッション枠）", p1)}
+        ${card("②", "1-2着系 本線着地", "単・複・ワイド・連系の合算", p2)}
+        ${card("③", "全券種パーフェクト総取り", "1-2-3着完全決着（最大上振れ）", p3)}
       </div>
     `;
   }
