@@ -988,6 +988,7 @@ function closeBadgeHelpModal() {
   });
 })();
 /* === TYCHE NUM UNIT FORMATTER END === */
+
 /* === TYCHE JP VERDICT CARD START === */
 (function () {
   function getJpVerdict(winEv, placeEv, ninki) {
@@ -998,27 +999,23 @@ function closeBadgeHelpModal() {
     return { label: "💤 妙味薄・見送り圏", cls: "verdict-low", desc: "期待値不足のため積極的には狙いづらい" };
   }
 
-  function enhanceHorseCards() {
-    // クラス名に頼らず「単勝EV」と「複勝EV」を含み、かつ印ボタン「◎」を持つ個別の馬カードを直接特定
-    const allDivs = Array.from(document.querySelectorAll("div, article, li"));
-    const cards = allDivs.filter(el => {
-      if (el.dataset.jpFormatted === "1") return false;
-      const t = el.textContent || "";
-      if (!t.includes("単勝EV") || !t.includes("複勝EV") || !t.includes("◎")) return false;
-      // 子要素に同じ条件を満たすカードを含まない最内ブロックだけを対象にする
-      return !Array.from(el.querySelectorAll("div, article, li")).some(child => {
-        const ct = child.textContent || "";
-        return ct.includes("単勝EV") && ct.includes("複勝EV") && ct.includes("◎");
-      });
-    });
+  function applyVerdictCards() {
+    // 「単勝EV」というラベルを持つ最小要素を起点に親カードを確実に取得
+    const labels = Array.from(document.querySelectorAll("*")).filter(el => el.children.length === 0 && (el.textContent || "").trim() === "単勝EV");
+    labels.forEach(lbl => {
+      // ◎ボタンを含む親（＝1頭分の馬カード全体）まで遡る
+      let card = lbl.parentElement;
+      while (card && card !== document.body && !(card.textContent || "").includes("◎")) {
+        card = card.parentElement;
+      }
+      if (!card || card === document.body || card.dataset.jpDone === "1") return;
 
-    cards.forEach(card => {
-      const text = card.textContent || "";
-      const mWinOdds   = text.match(/単勝オッズ\s*([0-9.]+)\s*倍/);
-      const mWinEv     = text.match(/単勝EV\s*([0-9.]+)/);
-      const mPlaceOdds = text.match(/複勝オッズ\s*([0-9.]+)\s*倍/);
-      const mPlaceEv   = text.match(/複勝EV\s*([0-9.]+)/);
-      const mNinki     = text.match(/\((\d+)人気\)/);
+      const raw = (card.textContent || "").replace(/\s+/g, " ");
+      const mWinOdds   = raw.match(/単勝オッズ\s*([0-9.]+)\s*倍/);
+      const mWinEv     = raw.match(/単勝EV\s*([0-9.]+)/);
+      const mPlaceOdds = raw.match(/複勝オッズ\s*([0-9.]+)\s*倍/);
+      const mPlaceEv   = raw.match(/複勝EV\s*([0-9.]+)/);
+      const mNinki     = raw.match(/\((\d+)人気\)/);
       if (!mWinEv) return;
 
       const winEv     = parseFloat(mWinEv[1]);
@@ -1028,19 +1025,18 @@ function closeBadgeHelpModal() {
       const ninki     = mNinki ? parseInt(mNinki[1], 10) : 99;
       const v         = getJpVerdict(winEv, placeEv, ninki);
 
-      // 右上の順位バッジ（「11位」など）をピンク枠の EV バッジへ差し替え
-      const rankBadge = Array.from(card.querySelectorAll("span, div")).find(el => el.children.length === 0 && /^\d+位$/.test((el.textContent || "").trim()));
-      if (rankBadge) {
-        rankBadge.textContent = "EV " + winEv.toFixed(2);
-        rankBadge.classList.add("tyche-ev-pink-pill");
-        if (winEv < 1.0) rankBadge.classList.add("is-low");
+      // 右上の「〇位」をピンク枠「EV 〇.〇〇」へ変更
+      const rankEl = Array.from(card.querySelectorAll("*")).find(el => el.children.length === 0 && /^\d+位$/.test((el.textContent || "").trim()));
+      if (rankEl) {
+        rankEl.textContent = "EV " + winEv.toFixed(2);
+        rankEl.className = "tyche-ev-pink-pill" + (winEv < 1.0 ? " is-low" : "");
       }
 
-      // 中段の4マスグリッド（単勝オッズ / 単勝EV / 複勝オッズ / 複勝EV）を日本語判定＋シンプルオッズへ差し替え
-      const grid = Array.from(card.querySelectorAll("div")).find(el => {
-        const t = el.textContent || "";
-        return t.includes("単勝オッズ") && t.includes("単勝EV") && t.includes("複勝EV") && !t.includes("◎");
-      });
+      // 4マス入っている親コンテナ（単勝オッズ・単勝EV・複勝オッズ・複勝EVを全部含み、◎を含まない最外コンテナ）を置換
+      let grid = lbl.parentElement;
+      while (grid && grid.parentElement && !(grid.parentElement.textContent || "").includes("◎")) {
+        grid = grid.parentElement;
+      }
       if (grid) {
         grid.innerHTML =
           '<div class="jp-verdict-box ' + v.cls + '">' +
@@ -1053,24 +1049,18 @@ function closeBadgeHelpModal() {
           '</div>';
       }
 
-      // 重複する下の小タグ（「特注穴サイン」「危険な人気馬」）を非表示
-      Array.from(card.querySelectorAll("span, div")).forEach(el => {
+      // 下の重複バッジ（「特注穴サイン」「危険な人気馬」）を消す
+      Array.from(card.querySelectorAll("*")).forEach(el => {
         if (el.children.length === 0) {
           const s = (el.textContent || "").trim();
           if (s === "特注穴サイン" || s === "危険な人気馬") el.style.display = "none";
         }
       });
 
-      card.dataset.jpFormatted = "1";
+      card.dataset.jpDone = "1";
     });
   }
 
-  if (document.readyState === "loading") {
-    window.addEventListener("DOMContentLoaded", enhanceHorseCards);
-  } else {
-    enhanceHorseCards();
-  }
-  const obs = new MutationObserver(() => enhanceHorseCards());
-  obs.observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(applyVerdictCards, 300);
 })();
 /* === TYCHE JP VERDICT CARD END === */
