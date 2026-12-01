@@ -1237,3 +1237,15 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   margin-left: 3px;
 }
 /* === TYCHE JP VERDICT CSS END === */
+/* === TYCHE ANTI-SHAKE MARK BTN START === */
+html, body {
+  overflow-x: hidden;
+}
+.horse-card, .rank-card, .mark-btn, .mark-group button {
+  -webkit-tap-highlight-color: transparent;
+  backface-visibility: hidden;
+}
+.mark-btn:active, .mark-group button:active {
+  transform: none !important;
+}
+/* === TYCHE ANTI-SHAKE MARK BTN END === */
