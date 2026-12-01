@@ -574,9 +574,37 @@ function renderSettlementScenarios(rows, used, horses) {
 }
 function setPlace(p) { curPlace = p; renderAll(); }
 function togglePlayFilter() { onlyPlay = !onlyPlay; renderAll(); }
-function changeRaceDecision(index, select) {
-  const decision = select.value;
+function positionRaceDecision(menu) {
+  const { top, right, bottom } = menu.parentElement.querySelector(".race-decision-trigger").getBoundingClientRect();
+  const viewHeight = document.documentElement.clientHeight;
+  const gap = 6;
+  const edge = 8;
+  const below = viewHeight - bottom - gap - edge;
+  const above = top - gap - edge;
+  const opensBelow = below >= 146 || below >= above;
+  menu.style.right = `${Math.max(edge, document.documentElement.clientWidth - right)}px`;
+  menu.style.top = opensBelow ? `${bottom + gap}px` : "auto";
+  menu.style.bottom = opensBelow ? "auto" : `${viewHeight - top + gap}px`;
+  menu.style.maxHeight = `${Math.max(0, opensBelow ? below : above)}px`;
+}
+document.addEventListener("beforetoggle", event => {
+  if (event.target.matches?.(".race-decision-menu") && event.newState === "open") {
+    positionRaceDecision(event.target);
+  }
+}, true);
+function repositionOpenRaceDecision(event) {
+  const menu = document.querySelector(".race-decision-menu:popover-open");
+  if (menu && (!(event.target instanceof Node) || !menu.contains(event.target))) positionRaceDecision(menu);
+}
+window.addEventListener("scroll", repositionOpenRaceDecision, { capture: true, passive: true });
+window.addEventListener("resize", repositionOpenRaceDecision);
+
+function changeRaceDecision(index, option) {
+  const decision = option.value;
   if (!Object.hasOwn(raceDecisionLabels, decision)) return;
+  const menu = option.closest(".race-decision-menu");
+  const trigger = menu.parentElement.querySelector(".race-decision-trigger");
+  menu.hidePopover();
   raceDecisions.set(races[index].race_id, decision);
   try {
     localStorage.setItem("tyche_race_decisions", JSON.stringify(Object.fromEntries(raceDecisions)));
@@ -585,7 +613,14 @@ function changeRaceDecision(index, select) {
     renderAll();
     document.getElementById("racePlayFilter").focus({ preventScroll: true });
   } else {
-    select.closest(".race-card").dataset.decision = decision;
+    option.closest(".race-card").dataset.decision = decision;
+    trigger.querySelector(".race-decision-value").textContent = raceDecisionLabels[decision];
+    const previousOption = menu.querySelector('[aria-pressed="true"]');
+    previousOption.setAttribute("aria-pressed", "false");
+    previousOption.removeAttribute("autofocus");
+    option.setAttribute("autofocus", "");
+    option.setAttribute("aria-pressed", "true");
+    trigger.focus({ preventScroll: true });
   }
 }
 function renderAllocationList(rows, budget, used) {
@@ -644,17 +679,23 @@ function renderAll(animateRanking = true) {
     if (!top) return "";
     const isSel = i === curIdx;
     const options = Object.entries(raceDecisionLabels).map(([value, label]) =>
-      `<option value="${value}"${decision === value ? " selected" : ""}>${label}</option>`).join("");
+      `<button type="button" class="race-decision-option" value="${value}" aria-pressed="${decision === value}"${decision === value ? " autofocus" : ""}
+        onclick="changeRaceDecision(${i}, this)">${label}<span aria-hidden="true">✓</span></button>`).join("");
     return `<article class="race-card${isSel ? " is-selected" : ""}" data-race-index="${i}" data-decision="${decision}">
       <div class="race-heading">
         <div>
           <span class="eyebrow">${r.time || ""}${r.course ? " ・ " + r.course : ""}</span>
           <button class="race-name race-open" type="button" id="raceOpen${i}" onclick="pickRace(${i})">${r.race_name}</button>
         </div>
-        <label class="race-decision">
+        <div class="race-decision">
           <span id="raceDecision${i}">参加判断</span>
-          <select aria-labelledby="raceOpen${i} raceDecision${i}" onchange="changeRaceDecision(${i}, this)">${options}</select>
-        </label>
+          <button class="race-decision-trigger" type="button" popovertarget="raceDecisionMenu${i}"
+            aria-labelledby="raceOpen${i} raceDecision${i} raceDecisionValue${i}">
+            <span class="race-decision-value" id="raceDecisionValue${i}">${raceDecisionLabels[decision]}</span>
+          </button>
+          <div id="raceDecisionMenu${i}" class="race-decision-menu" popover role="group"
+            aria-labelledby="raceOpen${i} raceDecision${i}">${options}</div>
+        </div>
       </div>
       <span class="race-pick">
         <span><span class="eyebrow">AI評価 1位</span><strong>${top.umaban}. ${top.name}</strong></span>
