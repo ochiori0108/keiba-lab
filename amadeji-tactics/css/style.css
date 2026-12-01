@@ -1,0 +1,340 @@
+:root { --bg:#f4f8fb; --panel:#ffffff; --sub:#eef6fc; --border:#d5e3f0; --text:#0f172a; --muted:#64748b; --accent:#0284c7; --accent-bg:#e0f2fe; --good:#059669; --good-bg:#d1fae5; --warn:#d97706; --warn-bg:#fef3c7; --danger:#dc2626; --danger-bg:#fee2e2; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI",sans-serif; background:var(--bg); color:var(--text); padding-bottom:74px; }
+header { position:sticky; top:0; z-index:30; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 12px; }
+.top-row { display:flex; justify-content:space-between; align-items:center; }
+.brand { font-size:12px; font-weight:900; color:var(--accent); letter-spacing:0.06em; }
+.util-btns { display:flex; gap:5px; }
+.mini-btn { background:var(--sub); border:1px solid var(--border); color:var(--accent); font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer; }
+.primary-btn { background:var(--accent); border:none; color:#fff; font-size:12px; font-weight:800; padding:10px; border-radius:8px; cursor:pointer; }
+.full-btn { width:100%; } .mt-8 { margin-top:8px; } .mt-10 { margin-top:10px; }
+.bankroll-bar { display:flex; justify-content:space-between; align-items:center; background:var(--sub); border-radius:8px; padding:6px 10px; margin-top:6px; font-size:11px; }
+.pnl-plus { color:var(--good); } .pnl-minus { color:var(--danger); } .pnl-zero { color:var(--text); }
+.lock-pill { font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; background:var(--accent-bg); color:var(--accent); }
+.lock-pill.stopped { background:var(--warn-bg); color:var(--warn); }
+.container { max-width:760px; margin:0 auto; padding:10px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+.sec-title { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; color:var(--accent); margin-bottom:8px; }
+.sub-txt { font-size:10px; color:var(--muted); font-weight:600; } .accent-txt { color:var(--accent); } .good-txt { color:var(--good); }
+.place-tabs { display:flex; gap:6px; margin-bottom:8px; overflow-x:auto; }
+.p-tab { flex:1; padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:var(--sub); color:var(--muted); font-size:12px; font-weight:800; text-align:center; cursor:pointer; white-space:nowrap; }
+.p-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.matrix-row { display:grid; grid-template-columns:86px 1fr 78px; align-items:center; gap:8px; padding:9px 8px; border:1px solid var(--border); border-radius:9px; margin-bottom:6px; background:var(--panel); cursor:pointer; }
+.matrix-row.active { border-color:var(--accent); background:var(--accent-bg); }
+.m-time { font-size:10px; color:var(--muted); } .m-rname { font-size:12px; font-weight:800; }
+.m-top-horse { font-size:12px; font-weight:800; display:flex; align-items:center; gap:4px; }
+.m-sub-info { font-size:10px; color:var(--muted); margin-top:2px; }
+.judge-pill { text-align:center; font-size:10px; font-weight:800; padding:4px 6px; border-radius:6px; }
+.j-hot { background:var(--good-bg); color:var(--good); } .j-ok { background:var(--accent-bg); color:var(--accent); } .j-skip { background:#f1f5f9; color:var(--muted); }
+.rank-sq { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:26px; height:26px; border-radius:5px; font-size:8px; line-height:1.1; font-weight:800; border:1px solid var(--border); background:var(--sub); color:var(--text); }
+.rank-sq b { font-size:11px; } .rank-S { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); } .rank-A { background:var(--good-bg); border-color:var(--good); color:var(--good); } .rank-E { background:var(--danger-bg); border-color:var(--danger); color:var(--danger); }
+.tag-row { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px; }
+.tag { font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; background:var(--accent-bg); color:var(--accent); }
+.tag-danger { background:var(--danger-bg); color:var(--danger); } .tag-good { background:var(--good-bg); color:var(--good); }
+.ctrl-strip { display:flex; justify-content:space-between; gap:6px; margin-bottom:8px; }
+.toggle-group { display:inline-flex; border:1px solid var(--border); border-radius:7px; overflow:hidden; }
+.t-btn { padding:5px 10px; font-size:11px; font-weight:800; border:none; background:var(--panel); color:var(--muted); cursor:pointer; }
+.t-btn.active { background:var(--accent); color:#fff; }
+.type-bar { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 10px; }
+.type-btn { padding:6px 10px; border-radius:7px; border:1px solid var(--border); background:var(--sub); color:var(--muted); font-size:11px; font-weight:800; cursor:pointer; }
+.type-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pool-sec { margin-top:8px; padding-top:6px; border-top:1px dashed var(--border); }
+.banner { padding:9px 10px; border-radius:8px; font-size:11px; font-weight:800; margin:6px 0; }
+.banner-warn { background:var(--warn-bg); color:var(--warn); } .banner-danger { background:var(--danger-bg); color:var(--danger); } .banner-ok { background:var(--good-bg); color:var(--good); }
+.h-card { border:1px solid var(--border); border-radius:9px; padding:8px 10px; margin-bottom:6px; background:var(--panel); }
+.h-card.is-gem { border-color:var(--good); box-shadow:0 0 0 1px var(--good); } .h-card.is-trap { border-color:#fca5a5; background:#fffafa; }
+.h-main { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.h-left { display:flex; align-items:center; gap:5px; }
+.uma-no { font-weight:900; font-size:12px; width:20px; text-align:center; }
+.h-title { font-weight:800; font-size:13px; } .h-jk { font-size:10px; color:var(--muted); }
+.h-odds { font-weight:900; font-size:13px; text-align:right; } .h-odds small { display:block; font-size:10px; color:var(--muted); font-weight:600; }
+.mark-row { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:6px; }
+.mk-btn { padding:5px 0; border-radius:5px; border:1px solid var(--border); background:var(--bg); font-size:11px; font-weight:800; cursor:pointer; }
+.mk-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.summary-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; background:var(--sub); padding:8px; border-radius:8px; margin:8px 0; }
+.summary-3 span { display:block; font-size:10px; color:var(--muted); } .summary-3 b { font-size:14px; }
+.group-lbl { font-size:11px; font-weight:800; }
+.chip-wrap { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+.chip { padding:5px 8px; border-radius:6px; border:1px solid var(--border); background:var(--panel); font-size:11px; font-weight:700; cursor:pointer; }
+.chip.active { background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
+table { width:100%; border-collapse:collapse; font-size:11px; margin-top:8px; }
+th, td { padding:6px 4px; border-bottom:1px solid var(--border); text-align:right; } th:first-child, td:first-child { text-align:left; }
+.num-in { border:1px solid var(--border); border-radius:6px; padding:4px 6px; font-size:12px; font-weight:800; width:76px; text-align:right; }
+.full-in { border:1px solid var(--border); border-radius:6px; padding:8px; font-size:12px; width:100%; margin:8px 0; }
+.pnl-ctrl { display:flex; justify-content:space-between; gap:6px; font-size:11px; font-weight:700; margin-bottom:8px; }
+.res-row { display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:11px; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--border); display:flex; z-index:40; }
+.nav-item { flex:1; padding:12px 0; border:none; background:none; color:var(--muted); font-size:12px; font-weight:800; cursor:pointer; }
+.nav-item.active { color:var(--accent); background:var(--sub); box-shadow:inset 0 2px 0 var(--accent); }
+.modal { position:fixed; inset:0; background:rgba(15,23,42,0.5); z-index:50; display:flex; align-items:center; justify-content:center; padding:14px; }
+.modal-box { background:#fff; border-radius:12px; padding:14px; width:100%; max-width:480px; }
+textarea { width:100%; height:120px; border:1px solid var(--border); border-radius:8px; padding:8px; font-size:12px; margin:8px 0; }
+.hidden { display:none !important; }
+
+.rk-badge { font-size:10px; font-weight:900; padding:2px 6px; border-radius:5px; background:var(--sub); color:var(--muted); min-width:32px; text-align:center; }
+.rk-1 { background:#fef3c7; color:#b45309; border:1px solid #f59e0b; }
+.rk-2 { background:#f1f5f9; color:#334155; border:1px solid #94a3b8; }
+.rk-3 { background:#ffedd5; color:#9a3412; border:1px solid #fb923c; }
+
+/* === TYCHE iPad & Desktop Layout (Bottom Nav Always Visible) === */
+.tyche-sidebar { display: none; }
+.tyche-guide-box { margin: 16px 12px 84px; padding: 14px; background: #fff; border: 1px solid var(--line, #e2e8f0); border-radius: 14px; }
+.sb-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; margin-bottom: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; color: #1e293b; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; text-decoration: none; box-sizing: border-box; }
+.sb-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+.sb-btn-center { justify-content: center; text-align: center; }
+.sb-ver { font-size: 12px; font-weight: 800; color: #334155; margin: 10px 2px 8px; }
+.new-pill { background: linear-gradient(135deg, #3b82f6 0%, #d946ef 100%); color: #fff; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(168,85,247,0.35); flex-shrink: 0; }
+.sb-nav-item { width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 6px; border: none; border-radius: 10px; background: transparent; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
+.sb-nav-item.active { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; box-shadow: 0 3px 10px rgba(37,99,235,0.25); }
+@media (min-width: 768px) {
+  body { padding-left: 248px; }
+  .tyche-guide-box { display: none; }
+  .tyche-sidebar { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 58px; width: 248px; background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 16px 14px; overflow-y: auto; z-index: 90; box-sizing: border-box; }
+  .sb-brand { font-size: 15px; font-weight: 900; color: #0f172a; margin-bottom: 2px; }
+  .sb-sub { font-size: 11px; color: #64748b; margin-bottom: 14px; }
+  .sb-sep { height: 1px; background: #e2e8f0; margin: 10px 0; }
+  .container, main, .wrap, .app-shell { max-width: 1040px !important; margin-left: auto; margin-right: auto; }
+  .bottom-nav { display: flex !important; }
+}
+/* === TYCHE High-Legibility 40-50s Scale === */
+body { font-size: 15px !important; line-height: 1.5 !important; }
+.sec-title { font-size: 16px !important; gap: 8px; }
+.sec-title .sub-txt { font-size: 12px !important; white-space: nowrap; flex-shrink: 0; }
+.hdr-top b, .brand-title { font-size: 18px !important; }
+.hdr-sub, .bank-bar { font-size: 14px !important; }
+.mini-btn { font-size: 13px !important; padding: 7px 12px !important; }
+.p-tab { font-size: 14px !important; padding: 9px 10px !important; }
+.matrix-row { grid-template-columns: 112px 1fr auto !important; gap: 10px !important; padding: 13px 12px !important; }
+.m-time { font-size: 12px !important; }
+.m-rname { font-size: 14px !important; line-height: 1.35 !important; }
+.m-top-horse { font-size: 14px !important; line-height: 1.35 !important; flex-wrap: wrap; }
+.m-sub-info { font-size: 12px !important; margin-top: 3px; }
+.judge-pill { font-size: 12px !important; padding: 5px 10px !important; white-space: nowrap; }
+.h-title { font-size: 16px !important; }
+.h-jk { font-size: 13px !important; }
+.h-odds { font-size: 17px !important; }
+.h-odds small { font-size: 12px !important; }
+.mk-btn { font-size: 15px !important; padding: 9px 0 !important; }
+.type-btn { font-size: 14px !important; padding: 9px 12px !important; }
+.chip { font-size: 14px !important; padding: 7px 11px !important; }
+.kpi-val, #outSynOdds, #outHitProb, #outTargetRet { font-size: 20px !important; line-height: 1.25 !important; }
+.kpi-lbl { font-size: 12px !important; }
+#allocTable th, #allocTable td { font-size: 14px !important; padding: 9px 6px !important; }
+.banner { font-size: 14px !important; line-height: 1.45 !important; padding: 11px 12px !important; }
+.bottom-nav button { font-size: 14px !important; padding: 11px 4px !important; }
+/* === Compact Icon Judge Badge === */
+.judge-pill { width: 32px !important; height: 32px !important; padding: 0 !important; border-radius: 999px !important; display: inline-flex !important; align-items: center; justify-content: center; font-size: 15px !important; font-weight: 900 !important; flex-shrink: 0; }
+.judge-pill.j-hot { background: #ffe4e6 !important; color: #e11d48 !important; border: 1px solid #fecdd3; }
+.judge-pill.j-ok { background: #e0f2fe !important; color: #0284c7 !important; border: 1px solid #bae6fd; }
+.judge-pill.j-skip { background: #f1f5f9 !important; color: #94a3b8 !important; border: 1px solid #e2e8f0; }
+/* === PnL Card Layout (40-50s High Legibility) === */
+#totalBankrollInput, #winStopInput { font-size: 17px !important; font-weight: 800 !important; padding: 8px 10px !important; }
+.pnl-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+.pnl-card.is-win { background: #f0f9ff; border-color: #7dd3fc; }
+.pnl-card.is-lose { background: #fff1f2; border-color: #fecdd3; }
+.pnl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.pnl-rname { font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.35; }
+.pnl-badge { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #64748b; white-space: nowrap; flex-shrink: 0; }
+.pnl-badge.win { background: #0284c7; color: #fff; }
+.pnl-badge.lose { background: #e11d48; color: #fff; }
+.pnl-card-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pnl-act-btn { font-size: 15px; font-weight: 800; padding: 10px 8px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; cursor: pointer; }
+.pnl-act-btn.win:hover, .pnl-act-btn.win:active { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+.pnl-act-btn.lose:hover, .pnl-act-btn.lose:active { background: #ffe4e6; border-color: #fda4af; color: #be123c; }
+/* === 50代向け 視認性・操作性改善パッチ === */
+body {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+.sub-txt {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+.sec-title {
+  font-size: 17px !important;
+}
+.rk-badge {
+  font-size: 13px !important;
+  padding: 4px 8px !important;
+  min-width: 42px !important;
+}
+.num-in {
+  min-width: 96px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  padding: 6px 8px !important;
+}
+.modal-box {
+  max-width: 540px !important;
+  padding: 18px !important;
+  font-size: 15px !important;
+}
+.modal-box button,
+.res-row button,
+.pnl-ctrl button {
+  min-height: 40px;
+  font-size: 14px !important;
+}
+
+/* === 50代向け 視認性・操作性改善パッチ (BOM-less UTF-8) ===
+body { font-size: 15px !important; line-height: 1.55 !important; }
+.sub-txt { font-size: 14px !important; line-height: 1.55 !important; }
+.sec-title { font-size: 17px !important; }
+.rk-badge { font-size: 13px !important; padding: 4px 8px !important; min-width: 42px !important; }
+.num-in { min-width: 96px !important; font-size: 16px !important; font-weight: 800 !important; padding: 6px 8px !important; }
+.modal-box { max-width: 540px !important; padding: 18px !important; font-size: 15px !important; }
+.modal-box button, .res-row button, .pnl-ctrl button { min-height: 40px; font-size: 14px !important; }
+
+/* === 50代向け 見た目・文字サイズ 統合調整 (UTF-8 No-BOM) ===
+html, body {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+button, input, select, textarea {
+  font-size: 15px !important;
+}
+.num-in, input[type='number'], #winStopInput, #bankrollInput {
+  min-width: 112px !important;
+  width: auto !important;
+  max-width: 160px !important;
+  min-height: 40px !important;
+  padding: 6px 10px !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  box-sizing: border-box !important;
+}
+.rk-badge {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  padding: 4px 8px !important;
+  min-width: 44px !important;
+}
+.mark-row button, .mark-btn, [class*='mark'] button {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  padding: 6px 10px !important;
+}
+.nav-item, .sb-nav-item, .sb-btn {
+  font-size: 14px !important;
+  min-height: 42px !important;
+}
+.sub-txt, .pnl-ctrl, .res-row {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+.sec-title {
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+}
+.modal-box {
+  max-width: 560px !important;
+  padding: 20px !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+/* === 50代向け 馬カード・ランキング視認性アップ (UTF-8 No-BOM) ===
+.pnl-ctrl button, .sec-title button {
+  white-space: nowrap !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+}
+[class*='horse'] [style*='font-size:12px'],
+[class*='horse'] [style*='font-size: 12px'],
+[class*='card'] [style*='font-size:12px'],
+[class*='card'] [style*='font-size: 12px'] {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+.mark-row {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+}
+.mark-row button, .mark-btn {
+  width: 100% !important;
+  min-height: 46px !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  border-radius: 10px !important;
+  padding: 6px 4px !important;
+  white-space: nowrap !important;
+}
+
+/* === 50代向け ボタン折り返し防止＆カード細部調整 (UTF-8 No-BOM) ===
+.pnl-ctrl {
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.pnl-ctrl button {
+  white-space: nowrap !important;
+  font-size: 13px !important;
+  padding: 6px 10px !important;
+  min-height: 38px !important;
+}
+.rk-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  padding: 4px 7px !important;
+  white-space: nowrap !important;
+}
+
+/* === 50代向け 予算「円」＆ボタン折り返し防止 (UTF-8 No-BOM) ===
+#raceBudgetInput {
+  min-width: 96px !important;
+  max-width: 120px !important;
+  display: inline-block !important;
+}
+label:has(#raceBudgetInput), .budget-row, .budget-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+}
+.seg-btn, .mode-btn, .flow-btn, [class*='seg'] button, [class*='flow'] button {
+  white-space: nowrap !important;
+  padding: 8px 12px !important;
+  min-height: 40px !important;
+}
+.sub-txt {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+}
+
+/* === 50代向け 最終仕上げ：切替ボタン＆バッジ折り返し防止 (UTF-8 No-BOM) ===
+.pnl-ctrl {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.pnl-ctrl button, .sec-head button, [class*='sort'] button, [class*='clear'] button {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  font-size: 13px !important;
+  padding: 7px 11px !important;
+  min-height: 36px !important;
+  line-height: 1.2 !important;
+}
+.rk-badge, .badge, [class*='badge'], [class*='tag'] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  line-height: 1.2 !important;
+  padding: 3px 7px !important;
+  font-size: 12px !important;
+}
+
+/* === 50代向け：未確定のコース/騎手バッジを非表示 (UTF-8 No-BOM) ===
+.hide-unverified-badge {
+  display: none !important;
+}

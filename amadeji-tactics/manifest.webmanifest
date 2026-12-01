@@ -1,0 +1,8 @@
+{
+  "name": "TYCHE TACTICS",
+  "short_name": "TYCHE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#0284c7"
+}

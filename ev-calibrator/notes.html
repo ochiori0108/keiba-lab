@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRICK LOGIC // リリースノート</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Meiryo", sans-serif; background: #F5F8FC; color: #0F172A; margin: 0; padding: 14px; line-height: 1.65; font-size: 14.5px; }
+  .wrap { max-width: 800px; margin: 0 auto; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 14px; padding: 18px 20px; overflow-wrap: anywhere; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid #E2E8F0; }
+  .btn { background: #3E93FE; color: #FFF; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; }
+  .tag { background: #EDE9FE; color: #5B21B6; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: bold; }
+  h1 { font-size: 19px; margin: 0 0 12px; border-bottom: 2px solid #7C3AED; padding-bottom: 6px; }
+  details { border: 1px solid #E2E8F0; border-radius: 10px; margin-bottom: 12px; background: #FFF; }
+  summary { cursor: pointer; padding: 12px 14px; background: #F8FAFC; font-weight: bold; border-radius: 10px; }
+  details[open] summary { border-bottom: 1px solid #E2E8F0; border-radius: 10px 10px 0 0; }
+  .body { padding: 12px 16px; }
+  h3 { font-size: 14.5px; color: #1D4ED8; margin: 14px 0 6px; border-left: 3px solid #3E93FE; padding-left: 8px; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  li { margin-bottom: 5px; }
+  code { background: #F1F5F9; padding: 2px 5px; border-radius: 4px; color: #5B21B6; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="./index.html" class="btn">← EV Calibrator に戻る</a>
+    <span class="tag">✦ RELEASE NOTES</span>
+  </div>
+  <h1>TRICK LOGIC // EV Calibrator リリースノート</h1>
+
+  <details open>
+    <summary>NEW!! v2.3.1（2026年11月26日）— 操作ガイド独立移設・配信スキーマ＆履歴刷新</summary>
+    <div class="body">
+      <ul><li><strong>リリース日</strong>：2026年11月26日 / <strong>バージョン</strong>：v2.3.1</li></ul>
+      <h3>概要</h3>
+      <p>操作マニュアルの独立ページ化（<code>/guide/</code>）、最新レースJSON（<code>latest.json</code>）の配信精度向上、および軽量・高速化した時系列リリースノートを整備しました。</p>
+      <h3>リリース内容</h3>
+      <ul>
+        <li>操作ガイドの独立ディレクトリ化（<code>app/guide/index.html</code> 移設・旧URLリダイレクト対応）</li>
+        <li>最新レース配信（<code>app/races/latest.json</code>）の UTF-8（BOMなし）・<code>yyyy-MM-dd HH:mm</code> 形式標準化</li>
+        <li>リリースノートの軽量HTML化および過去バージョン時系列アーカイブ対応</li>
+      </ul>
+      <h3>不具合修正</h3>
+      <ul>
+        <li><code>latest.json</code> 読込時の文字コード・日付区切りエラーおよびレイアウトはみ出し・描画負荷を修正しました。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>v2.3.0（2026年11月26日）— 連対率・複勝率分離 ＆ スナップショット・ロマン枠実装</summary>
+    <div class="body">
+      <ul><li><strong>リリース日</strong>：2026年11月26日 / <strong>バージョン</strong>：v2.3.0</li></ul>
+      <h3>リリース内容</h3>
+      <ul>
+        <li>連対率（2着内）・複勝率（3着内）の分離調整および連系EV計算連動</li>
+        <li>時点別スナップショット比較ビュー＆時系列オッズ推移グラフ実装</li>
+        <li>ロマン枠タグ（✨）およびスカイブルー（<code>#3E93FE</code>）基調の高視認UI刷新</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>v2.2.0（2026年11月24日）— 連系EV（割引ハービル法）＆ 歪みレーダー・資金配分導入</summary>
+    <div class="body">
+      <ul><li><strong>リリース日</strong>：2026年11月24日 / <strong>バージョン</strong>：v2.2.0</li></ul>
+      <h3>リリース内容</h3>
+      <ul>
+        <li>割引ハービル法による連系EV（馬連・馬単・ワイド・3連複）自動抽出＆GO（EV 1.20以上）フィルター</li>
+        <li>歪みレーダー＆レース性格3分類（chaos / speed / tough）実装</li>
+        <li>検証ログ（Result Log）保存・JSONバックアップ・共有URL発行機能追加</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>v2.1.0（2026年11月21日）— AIテーブル9列TSV一括貼付 ＆ 10%下限ロック実装</summary>
+    <div class="body">
+      <ul><li><strong>リリース日</strong>：2026年11月21日 / <strong>バージョン</strong>：v2.1.0</li></ul>
+      <p>9列TSVデータの一括インポート機能と、4〜6番人気帯の実力馬を守る10.0%下限フロアガードを実装しました。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>v2.0.0（2026年11月15日）— 初回リリース（市場基準勝率100%正規化エンジン）</summary>
+    <div class="body">
+      <ul><li><strong>リリース日</strong>：2026年11月15日 / <strong>バージョン</strong>：v2.0.0</li></ul>
+      <p><code>80 ÷ 単勝オッズ</code> の100.00%正規化計算と単勝期待値（EV）算出エンジンの初回公開版です。</p>
+    </div>
+  </details>
+
+  <h3>免責事項</h3>
+  <ul>
+    <li>本ツールは期待値（EV）の計算・分析を支援するものであり、将来のレース結果や利益を保証するものではありません。馬券購入の最終判断はご自身の責任で行ってください。</li>
+  </ul>
+</div>
+</body>
+</html>

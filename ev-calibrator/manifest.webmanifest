@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "TRICK LOGIC // EV Calibrator",
+  "short_name": "EV Calibrator",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F8FC",
+  "theme_color": "#F5F8FC",
+  "icons": [
+    { "src": "./public/assets/favicon.png", "type": "image/png", "purpose": "any" }
+  ]
+}

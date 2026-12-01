@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRICK LOGIC // EV Calibrator 公式コンセプト＆操作ガイド</title>
+  <meta name="description" content="市場勝率と独自勝率のギャップから、期待値(EV)1.20以上の買い目だけを抽出する競馬期待値分析ツール『TRICK LOGIC // EV Calibrator』のコンセプトと操作ガイド。">
+  <meta name="theme-color" content="#F4F8FB">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="TRICK LOGIC トップへ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        </span>
+        <span class="brand-text"><strong>TRICK LOGIC</strong><small>EV Calibrator</small></span>
+      </a>
+      <nav class="site-nav" aria-label="ページ内ナビゲーション">
+        <a href="#concept">コンセプト</a>
+        <a href="#guide">操作ガイド</a>
+        <a href="#features">最新機能</a>
+        <a href="#install">ホーム画面追加</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://ev-calibrator.vercel.app/" target="_blank" rel="noopener">アプリを開く</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. First view -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Ver.2.3 · 競馬期待値分析ツール</p>
+        <h1 id="hero-title">感覚の予想を終わらせ、<br><span class="grad">オッズの「歪み」</span>だけを拾う。</h1>
+        <p class="lead">市場勝率と独自勝率のギャップから、期待値（EV）<b>1.20以上</b>の買い目だけを抽出する意思決定エンジン『TRICK LOGIC // EV Calibrator』。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://ev-calibrator.vercel.app/" target="_blank" rel="noopener">▶ アプリを開く</a>
+          <a class="btn btn-ghost" href="#guide">3ステップで使い方を見る</a>
+        </div>
+        <ul class="chips" aria-label="特長">
+          <li>市場勝率を100%に正規化</li>
+          <li>EV 1.20ライン可視化</li>
+          <li>連系EVもGO/見送り即判定</li>
+        </ul>
+      </div>
+      <figure class="phone hero-phone reveal">
+        <img src="./images/01_dashboard.jpg" width="502" height="1024" alt="トップ画面：勝率配分・単勝EVのダッシュボード。市場勝率の正規化、独自勝率合計100.00%、単勝EV1.20以上の頭数、レース判定ゲートが表示されている">
+        <figcaption>トップ画面：全体像がひと目でわかる</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. Concept -->
+    <section class="section" id="concept" aria-labelledby="concept-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Concept</p>
+          <h2 id="concept-title">なぜこのアプリを作ったのか</h2>
+          <p class="section-lead">3つのコア思想が、買い目の迷いとムダを減らします。</p>
+        </header>
+        <div class="cards3">
+          <article class="glass card reveal">
+            <span class="num">01</span>
+            <h3>「的中したのに赤字（トリガミ）」の撲滅</h3>
+            <p>JRA控除率（20%）を基準とした市場勝率を<b>100.00%へ自動正規化</b>し、損益分岐ラインを可視化します。</p>
+          </article>
+          <article class="glass card reveal">
+            <span class="num">02</span>
+            <h3>「1着は厳しいが2〜3着には来る馬」のヒモ抜け防止</h3>
+            <p>単勝勝率だけでなく<b>「2着以内率（連対）」「3着以内率（複勝）」を個別に調整</b>でき、4〜6番人気帯の<b>「10%下限ロック」</b>で連系のヒモ抜けを防ぎます。</p>
+          </article>
+          <article class="glass card reveal">
+            <span class="num">03</span>
+            <h3>発走直前10分の迷いをゼロに</h3>
+            <p>必要オッズボーダー（EV 1.20ライン）と実オッズを比較し、<b>「買う（GO）・見送る（ケン）」</b>を数秒で即断できます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Guide -->
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Quick Guide</p>
+          <h2 id="guide-title">かんたん操作ガイド<span class="sub">基本の3ステップ</span></h2>
+        </header>
+
+        <article class="step reveal" id="step1">
+          <div class="step-text">
+            <span class="step-badge">STEP 1</span>
+            <h3>最新レースデータを取り込む</h3>
+            <p>青い <code>レース読込</code> ボタンから <code>📥 最新レース読込</code>（または <code>AIテーブル一括貼付</code>）をタップ。最新の出走馬・オッズ・開催条件を一発でセットできます。</p>
+            <ul class="check">
+              <li>「表を貼り付け」「共有コード」「カンタン手入力」にも対応</li>
+              <li>自分でデータを作る場合は、AI用プロンプトやサンプルTSVを利用可能</li>
+            </ul>
+          </div>
+          <figure class="phone">
+            <img src="./images/02_race_import.png" width="512" height="1024" alt="レース読込モーダル：最新レース読込ボタン、表を貼り付け・共有コード・カンタン手入力のタブ、AIデータ作成用の各ボタン">
+            <figcaption>レース読込モーダル画面</figcaption>
+          </figure>
+        </article>
+
+        <article class="step reverse reveal" id="step2">
+          <div class="step-text">
+            <span class="step-badge">STEP 2</span>
+            <h3>勝率・連対率・複勝率を調整して<br>「ピンクのEVバッジ」を探す</h3>
+            <p>印（<code>◎ ○ ▲ △ ☆</code>）や根拠タグ（<code>有利枠</code> 等）で評価を調整し、<code>100%に揃える</code> をタップ。期待値1.20以上の馬には<b>鮮やかなピンクのカプセルバッジ</b>が点灯します。</p>
+            <ul class="check">
+              <li>1着は厳しいヒモ候補は「2着・3着以内率」の数値や「10%ロック」で調整</li>
+              <li>大穴の遊び枠は「✨ ロマン枠」タグで切り分け</li>
+            </ul>
+            <p class="badge-demo" aria-hidden="true"><span class="ev-pill">EV 1.30 割安</span></p>
+          </div>
+          <figure class="phone">
+            <img src="./images/03_horse_card.png" width="512" height="1024" alt="馬カード画面：3番ミニーホーク、印の選択、市場基準・増減調整・勝率配分案、EV 1.30割安のバッジ、連対％と複勝％の入力欄">
+            <figcaption>馬カード・勝率配分・EVバッジ画面</figcaption>
+          </figure>
+        </article>
+
+        <article class="step reveal" id="step3">
+          <div class="step-text">
+            <span class="step-badge hot">STEP 3 ・ 注目機能</span>
+            <h3>「連系EV」で必要オッズと実オッズを比較</h3>
+            <p>下部タブ（またはボタン）から <code>連系EV</code> へ移動し、割引ハービル法で算出された馬連・ワイド・3連複の「EV 1.20達成に必要なオッズ」を確認します。</p>
+            <p>「実オッズ」を入力すると <code>EV 1.20達成（GO）</code> が自動判定。<code>EV 1.20達成（GO）のみ</code> フィルターで、期待値プラスの買い目だけを抽出できます。</p>
+            <p class="note">※画像は機能説明用のサンプル数値例です。</p>
+          </div>
+          <figure class="phone">
+            <img src="./images/04_exotic_ev.png" width="512" height="1024" alt="連系EV画面：ワイドの組み合わせごとに独自的中確率、フェアオッズ、EV1.20に必要なオッズ、実オッズ入力欄、実測EVとGO判定が表示されている">
+            <figcaption>連系EV・GO判定画面（サンプル数値）</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Ver.2.3 Features</p>
+          <h2 id="features-title">さらに使いこなす便利な最新機能</h2>
+        </header>
+
+        <article class="step reveal">
+          <div class="step-text">
+            <span class="step-badge cyan">条件・展開</span>
+            <h3>条件・展開シナリオ ＆ レース判定ゲート</h3>
+            <p>コース・距離・馬場条件から、レース性格（<b>高分散・能力収束・消耗戦</b>）と展開曲線を可視化します。</p>
+            <p>妙味がないレースは<b>「見送り推奨（ケン）」</b>で、資金をしっかり保護します。</p>
+          </div>
+          <figure class="phone">
+            <img src="./images/05_conditions.png" width="512" height="1024" alt="条件・展開タブ：能力・時計収束型のカード（選択中）と、消耗戦をイメージした翼のある馬のイラストカード">
+            <figcaption>条件・展開タブ画面</figcaption>
+          </figure>
+        </article>
+
+        <div class="glass wide reveal">
+          <div class="wide-icon" aria-hidden="true">🕒</div>
+          <div>
+            <h3>時点別スナップショット比較 ＆ 盤面URL保存</h3>
+            <p>「枠順確定後」「前日夜」「発走15分前」など複数時点の盤面を保存して、自分の考えの変化とオッズの揺り戻しを比較できます。</p>
+            <p><code>盤面URLをコピー</code> してLINEのKeepメモ等に貼っておけば、現在の盤面を無期限で保存・再開できます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Install -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Add to Home Screen</p>
+          <h2 id="install-title">スマホのホーム画面にアプリとして追加</h2>
+          <p class="section-lead">1タップで、普通のアプリと同じように起動できます。</p>
+        </header>
+        <div class="cards2">
+          <article class="glass card reveal">
+            <h3><span class="os">iPhone</span>（Safari）</h3>
+            <ol class="steps-list">
+              <li>画面下の<b>共有アイコン</b>（四角に↑）をタップ</li>
+              <li><b>「ホーム画面に追加」</b>を選択</li>
+              <li>右上の「追加」で完了</li>
+            </ol>
+          </article>
+          <article class="glass card reveal">
+            <h3><span class="os">Android</span>（Chrome）</h3>
+            <ol class="steps-list">
+              <li>右上の<b>「︙」メニュー</b>をタップ</li>
+              <li><b>「ホーム画面に追加」</b>を選択</li>
+              <li>「追加」で完了</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <h2>オッズの「歪み」を、数秒で見極める。</h2>
+          <p>さっそく『TRICK LOGIC // EV Calibrator』を開いてみましょう。</p>
+          <a class="btn btn-light btn-lg" href="https://ev-calibrator.vercel.app/" target="_blank" rel="noopener">▶ TRICK LOGIC // EV Calibrator を開く</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="ver">Ver.2.3（2026/11/26 リリース）</p>
+      <p class="disclaimer">本ツールは期待値の計算・整理を補助するものであり、的中や収益を保証するものではありません。馬券の購入は自己責任で、無理のない範囲でお楽しみください。</p>
+      <p class="copy">© TRICK LOGIC // EV Calibrator</p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F5F8FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070B14" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TRICK LOGIC // EV Calibrator">
+  <meta name="application-name" content="TRICK LOGIC // EV Calibrator">
+  <link rel="icon" type="image/png" href="./public/assets/favicon.png">
+  <link rel="apple-touch-icon" href="./public/assets/favicon.png">
+  <meta property="og:image" content="./public/assets/favicon.png">
+  <meta property="og:title" content="TRICK LOGIC // EV Calibrator">
+  <meta property="og:description" content="市場と独自の勝率を比較し、期待値とレース結果を検証する競馬観測ツール。">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>TRICK LOGIC // EV Calibrator</title>
+  <link rel="stylesheet" href="./css/style.css?v=2.3.15">
+</head>
+<body>
+<svg class="icon-library" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7 16H6a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 2 9h-2m-4-4-3 5h4l-3 5"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 19 8-14 5 9 2-4 5 9ZM7 10l3 2 2-2"/></symbol>
+  <symbol id="i-late" viewBox="0 0 24 24"><path d="M3 20h18M3 20V4m3 12c8 0 11-4 14-10"/></symbol>
+  <symbol id="i-steady" viewBox="0 0 24 24"><path d="M3 20h18M3 20V4m3 5c5-1 8 1 14 0"/></symbol>
+  <symbol id="i-early" viewBox="0 0 24 24"><path d="M3 20h18M3 20V4m3 2c7 1 8 8 14 10"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0Zm8-3 4-4"/><circle cx="12" cy="15" r="1"/></symbol>
+  <symbol id="i-barrier" viewBox="0 0 24 24"><path d="M5 15v5m14-5v5M3 6h18v9H3Zm4 9 4-9m2 9 4-9"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 2 9ZM8 17l-1 3m6-3-1 3m6-3-1 3"/></symbol>
+  <symbol id="i-switch" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6Zm-3 9 2 2 4-4"/></symbol>
+  <symbol id="i-odds" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4m5 4V8m5 8v-6m5 6V4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16m-12-14v4m8 2v4m-6 2v4"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 1 0 0 4v4H3v-4a2 2 0 1 0 0-4Zm12 2v2m0 4v2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h14v18H7a2 2 0 1 1 0-4h12M5 3v16m4-11h6m-6 4h4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 14h4l2 3h4l2-3h4v6H4Zm0 0 2-5h2m12 5-2-5h-2m-4-6v9m-3-3 3 3 3-3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 11l8-5m-8 7 8 5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="m12 3 10 17H2Zm0 6v4m0 3h.01"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V3Zm3 0v6h8V3m-8 18v-7h8v7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 7 2-2a4.5 4.5 0 0 1 6.4 6.4l-2 2m-2 3-2 2A4.5 4.5 0 0 1 6 12l2-2m1 5 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.9 2H21l-6.8 7.8L22 22h-6.3l-5-7.6L4.1 22H1l7.3-8.4L1 2h6.5l4.5 7Zm-1.1 18h1.7L6.3 4H4.5Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#mainContent">メインへ移動</a>
+<aside class="sidebar" id="sidebar" aria-label="ナビゲーションと共有設定">
+  <div class="sidebar-heading">
+    <div class="brand-lockup">
+      <span class="brand-image">
+        <span class="brand-fallback" aria-hidden="true">TL</span>
+        <img id="brandIcon" src="./public/assets/icon_pegasus.png" alt="TRICK LOGIC" width="36" height="36">
+      </span>
+      <span class="brand-label"><strong>TRICK LOGIC</strong><span>EV Calibrator</span></span>
+    </div>
+    <button type="button" class="nav-more" id="btnNavMore" aria-expanded="false" aria-controls="navOther">
+      <svg class="ui-icon" aria-hidden="true"><use href="#i-more"></use></svg> メニュー
+    </button>
+  </div>
+  <div class="sidebar-menu" id="navOther">
+    <nav class="sidebar-nav" aria-label="メインナビゲーション">
+      <button type="button" class="nav-btn active" data-tab="horses" aria-controls="panel-horses" aria-current="page">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-odds"></use></svg><span><strong>Dashboard</strong><small>勝率配分・単勝EV</small></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="bets" aria-controls="panel-bets">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-ticket"></use></svg><span><strong>Combination EV</strong><small>連系EV・買い目配分</small></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="race" aria-controls="panel-race">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-target"></use></svg><span><strong>Race Audit</strong><small>レース性格・展開</small></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="audit" aria-controls="panel-audit">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-book"></use></svg><span><strong>Result Log</strong><small>検証ログ・回収分析</small></span>
+      </button>
+    </nav>
+    <nav class="sidebar-tools" aria-label="オッズ観測と設定">
+      <button type="button" class="nav-btn is-secondary" data-tab="radar" aria-controls="panel-radar">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-late"></use></svg> 時系列オッズ・歪み図
+      </button>
+      <button type="button" class="nav-btn is-secondary" data-tab="settings" aria-controls="panel-settings">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-sliders"></use></svg> マイ印配分・設定
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" class="btn-secondary" id="btnOpenShare"><svg class="ui-icon" aria-hidden="true"><use href="#i-share"></use></svg> 共有コード（従来）</button>
+      <button type="button" class="btn-secondary" id="btnGuide">基本の使い方</button>
+      <div class="sidebar-release">
+        <p class="guide-version">Ver.2.3 <time datetime="2026-11-26">2026/11/26</time> update</p>
+        <button type="button" class="btn-secondary neumorphism" data-release aria-haspopup="dialog" aria-controls="releaseDialog">📖 使い方・データ作成ガイド <span class="release-badge">NEW!!</span></button>
+        <a class="action-link btn-secondary neumorphism" href="./notes.html">リリースノートはコチラ</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main-container" id="mainContent" tabindex="-1">
+  <header class="workspace-header">
+    <div class="view-heading">
+      <p class="view-section" id="viewSection">Dashboard</p>
+      <h1 id="viewTitle" tabindex="-1">勝率配分・単勝EV</h1>
+      <p class="race-meta" id="raceMetaLabel">ジャパンカップ（東京芝2400m・サンプル）</p>
+      <p class="board-updated">🕒 <time id="boardUpdatedAt">未記録</time> 最終更新</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-outline neumorphism" id="btnShareX" aria-label="Xでシェア"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg> でシェア</button>
+      <button type="button" class="btn-outline neumorphism" id="btnShareBoard"><svg class="ui-icon" aria-hidden="true"><use href="#i-link"></use></svg> 盤面URLをコピー</button>
+      <button type="button" class="btn-primary" id="btnOpenImport"><svg class="ui-icon" aria-hidden="true"><use href="#i-inbox"></use></svg> レース読込</button>
+    </div>
+  </header>
+  <p class="board-status" id="sharedBoardStatus" role="status" hidden></p>
+
+  <section class="tab-panel active" id="panel-horses" aria-label="勝率配分と単勝期待値">
+    <section class="kpi-grid" aria-label="レースのサマリー">
+      <article class="kpi-card">
+        <h2><span class="kpi-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-odds"></use></svg></span> 市場勝率の正規化</h2>
+        <div class="kpi-market"><strong id="marketRawSum">—</strong><span aria-hidden="true">→</span><strong id="marketNormalizedSum">—</strong></div>
+        <p>正規化前 → 市場基準</p>
+      </article>
+      <article class="kpi-card">
+        <h2><span class="kpi-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-sliders"></use></svg></span> 独自勝率合計</h2>
+        <div class="kpi-total"><strong class="sum-value" id="totalWinDisplay">—</strong><span class="sum-badge" id="totalStatusBadge" role="status"></span></div>
+        <div class="sum-gauge" id="winGauge" role="meter" aria-label="勝率配分案の合計" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      </article>
+      <article class="kpi-card">
+        <h2><span class="kpi-icon"><svg class="ui-icon" aria-hidden="true"><use href="#i-target"></use></svg></span> 単勝EV 1.20以上</h2>
+        <strong class="kpi-value" id="evTargetCount">—</strong>
+        <p id="evTargetDetail">配分を入力すると集計</p>
+      </article>
+      <article class="kpi-card">
+        <h2><span class="kpi-icon" aria-hidden="true"><svg class="ui-icon"><use href="#i-shield"></use></svg></span> レース判定ゲート</h2>
+        <strong class="gate-badge" id="raceGateBadge" data-tone="unknown">未判定</strong>
+        <p id="raceGateDetail"></p>
+        <p id="kenStatus" class="ken-status" role="status" hidden></p>
+      </article>
+    </section>
+    <div class="card workspace-actions">
+      <div class="sum-controls">
+        <button type="button" class="btn-primary" id="btnNormalize">100%に揃える</button>
+        <button type="button" class="btn-secondary" id="btnApplyMarks">印で自動配分</button>
+        <button type="button" class="btn-help" id="btnHelpTotal" aria-label="合計100%の説明">？</button>
+      </div>
+      <div class="workflow-controls analysis-actions">
+        <p class="combo-cta-hint" id="comboCtaHint"><span class="combo-cta-new">New!</span> 馬連・ワイド・3連複はこちら</p>
+        <button type="button" id="btnOpenComboAnalysis" class="btn-primary" data-open-tab="bets" data-open-combo aria-describedby="comboCtaHint">連系EVを見る</button>
+        <button type="button" class="btn-secondary" id="btnSavePrediction" data-save-prediction="predictionStatus"><svg class="ui-icon" aria-hidden="true"><use href="#i-save"></use></svg> レース前の予測を保存</button>
+      </div>
+      <p id="predictionStatus" class="allocation-feedback" role="status"></p>
+    </div>
+    <div class="allocation-sticky" aria-label="勝率配分の集計">
+      <span>合計勝率 <strong data-total="effective">—</strong></span>
+      <span>単勝EV 1.20以上 <strong id="stickyEvCount">—</strong></span>
+    </div>
+    <section class="card allocation-card" aria-labelledby="allocationTitle">
+      <div class="card-title-row">
+        <h2 class="card-title" id="allocationTitle">勝率配分テーブル</h2>
+        <div class="allocation-controls">
+          <button type="button" class="btn-primary" id="btnOpenAiPaste">AIテーブル一括貼付</button>
+          <button type="button" class="market-help-button" data-help="market" aria-label="市場基準勝率の説明" aria-haspopup="dialog" aria-controls="marketExplanation" aria-expanded="false">?</button>
+        </div>
+      </div>
+      <div class="race-context" id="allocationRaceContext" hidden>
+        <dl id="raceContextValues"></dl>
+        <button type="button" class="btn-secondary" id="btnCopyRaceContext">根拠メモ用に要約をコピー</button>
+      </div>
+      <div class="allocation-controls">
+        <label><input type="checkbox" id="floorLockEnabled"><svg class="ui-icon" aria-hidden="true"><use href="#i-shield"></use></svg> 対象馬を自動で10%ロック</label>
+      </div>
+      <p class="card-desc" id="floorGuardHint">4〜6番人気または実力裏付けありの馬が10%未満なら警告します。同じオッズは馬番の小さい順です。個別ロックは人気順・自動設定が変わっても優先します。</p>
+      <div class="allocation-table-wrap" id="allocationTableWrap" tabindex="0" aria-label="勝率配分テーブル">
+        <table class="allocation-table">
+          <thead>
+            <tr>
+              <th scope="col">馬番</th>
+              <th scope="col">馬名</th>
+              <th scope="col">単勝オッズ</th>
+              <th scope="col" class="numeric">80÷オッズ <button type="button" class="market-help-button" data-help="market" aria-label="80÷オッズの説明" aria-haspopup="dialog" aria-controls="marketExplanation" aria-expanded="false">?</button></th>
+              <th scope="col" class="numeric">市場基準勝率（正規化） <button type="button" class="market-help-button" data-help="market" aria-label="正規化の説明" aria-haspopup="dialog" aria-controls="marketExplanation" aria-expanded="false">?</button></th>
+              <th scope="col">増減調整</th>
+              <th scope="col" class="numeric">勝率配分案</th>
+              <th scope="col" class="numeric">単勝EV</th>
+              <th scope="col">連対率（2着内） <button type="button" class="release-badge" data-release="rates" aria-label="新機能の使い方">NEW!!</button> <button type="button" class="market-help-button" data-help="rates" aria-expanded="false" aria-controls="marketExplanation" aria-haspopup="dialog" aria-label="補足説明">?</button></th>
+              <th scope="col">複勝率（3着内）</th>
+              <th scope="col">ロマン枠 <button type="button" class="release-badge" data-release="romance" aria-label="新機能の使い方">NEW!!</button> <button type="button" class="market-help-button" data-help="romance" aria-expanded="false" aria-controls="marketExplanation" aria-haspopup="dialog" aria-label="補足説明">?</button></th>
+              <th scope="col">第1層根拠（削る・足す理由）</th>
+            </tr>
+          </thead>
+          <tbody id="allocationTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">合計</th>
+              <td class="numeric" data-total="raw"></td>
+              <td class="numeric" data-total="market"></td>
+              <td class="numeric" data-total="delta"></td>
+              <td class="numeric"><strong data-total="effective"></strong></td>
+              <td colspan="5"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <dl class="allocation-totals-mobile" aria-label="合計">
+        <dt>80÷オッズ合計</dt><dd data-total="raw"></dd>
+        <dt>市場基準勝率合計</dt><dd data-total="market"></dd>
+        <dt>増減調整合計</dt><dd data-total="delta"></dd>
+        <dt>勝率配分案合計</dt><dd data-total="effective"></dd>
+      </dl>
+      <p class="allocation-feedback allocation-error" id="allocationError" role="status"></p>
+    </section>
+    <section class="card" id="snapshotSection" aria-labelledby="snapshotHeading">
+      <h2 id="snapshotHeading">時点別スナップショット <button type="button" class="release-badge" data-release="snapshots" aria-label="新機能の使い方">NEW!!</button></h2>
+      <form id="snapshotForm" class="snapshot-controls">
+        <label>時点ラベル <input id="snapshotLabel" required maxlength="60" placeholder="例 木曜枠後"></label>
+        <button type="submit" class="btn-primary">スナップショット保存</button>
+      </form>
+      <div class="snapshot-controls">
+        <label>比較元 <select id="snapshotBefore"></select></label>
+        <label>比較先 <select id="snapshotAfter"></select></label>
+        <button type="button" id="deleteSnapshot" class="btn-secondary">比較先を削除</button>
+      </div>
+      <p id="snapshotStatus" role="status"></p>
+      <div id="snapshotComparison"></div>
+    </section>
+    <div id="horseList"></div>
+  </section>
+
+  <!-- タブ2：歪み図（歪みレーダー＋時系列オッズ推移ダッシュボード） -->
+  <section class="tab-panel" id="panel-radar">
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">歪みレーダー（勝率配分案 × 単勝オッズ）</h2>
+        <button type="button" class="btn-help" id="btnHelpRadar" aria-label="歪みレーダーの説明">？</button>
+      </div>
+      <p class="card-desc">点線の右上エリアは「市場の予想より自前勝率が高く、お得度（EV）が高いゾーン」や。馬番の丸をタップすると詳細が出るで。</p>
+      <div class="chart-wrap" id="radarContainer"></div>
+      <div class="chart-detail-box" id="radarDetailBox">
+        馬番の丸をタップすると、その馬の単勝EV・市場との差・根拠タグを表示するで。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">時系列オッズ推移 ＆ 揺り戻し監視</h2>
+        <button type="button" class="btn-help" id="btnHelpDrift" aria-label="時系列オッズ推移の説明">？</button>
+      </div>
+      <p class="card-desc" id="driftSubtitle">複数時点のオッズ変化（資金流入・直前反発）を追うダッシュボードや。時点別オッズがある馬は折れ線で推移を表示するで。</p>
+
+      <div class="drift-summary-grid" id="driftSummaryCards"></div>
+      <div class="chart-detail-box" id="reboundDashboard"></div>
+
+      <div class="chart-wrap" id="driftChartContainer"></div>
+
+      <div class="chart-detail-box" id="driftDetailBox">
+        グラフ上の点や馬番をタップすると、時点ごとのオッズ変化率（＋15〜30%以上の揺り戻し判定など）を確認できるで。
+      </div>
+    </div>
+  </section>
+
+  <!-- タブ3：買い目配分 -->
+  <section class="tab-panel" id="panel-bets">
+    <div class="segmented" aria-label="買い目の分析方法">
+      <button type="button" class="btn-secondary" data-bet-view="combo" aria-pressed="true" aria-controls="comboAnalysisPanel">連系EV</button>
+      <button type="button" class="btn-secondary" data-bet-view="allocation" aria-pressed="false" aria-controls="betAllocationPanel">資金配分</button>
+    </div>
+    <div class="card" id="betAllocationPanel" hidden>
+      <div class="card-title-row">
+        <h2 class="card-title">期待値（EV）フィルター ＆ 資金配分</h2>
+        <button type="button" class="btn-help" id="btnHelpEv" aria-label="期待値EVの説明">？</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-box">
+          <div class="metric-label">
+            <span>最低期待値（EV）</span>
+            <span id="minEvLabel">1.15 以上</span>
+          </div>
+          <input type="number" id="minEvInput" step="0.05" min="0.5" max="10" value="1.15">
+          <input type="range" id="minEvRange" step="0.05" min="0.5" max="3.0" value="1.15">
+        </div>
+
+        <div class="filter-box">
+          <div class="metric-label">
+            <span>最低的中率足切り</span>
+            <span id="minHitLabel">0.8% 以上</span>
+          </div>
+          <input type="number" id="minHitInput" step="0.1" min="0" max="50" value="0.8">
+          <input type="range" id="minHitRange" step="0.1" min="0" max="20" value="0.8">
+        </div>
+
+        <div class="filter-box">
+          <div class="metric-label">
+            <span>レース総予算（100円単位）</span>
+            <button type="button" class="btn-help" id="btnHelpDutching" aria-label="ダッチング配分の説明">？</button>
+          </div>
+          <input type="number" id="budgetInput" step="100" min="100" max="1000000" value="2000">
+        </div>
+      </div>
+
+      <div class="bet-type-bar" id="betTypeBar">
+        <button type="button" class="bet-type-btn active" data-type="wide">ワイド</button>
+        <button type="button" class="bet-type-btn" data-type="quinella">馬連</button>
+        <button type="button" class="bet-type-btn" data-type="exacta">馬単</button>
+        <button type="button" class="bet-type-btn" data-type="win">単勝</button>
+        <button type="button" class="bet-type-btn" data-type="trio">3連複</button>
+        <button type="button" class="bet-type-btn" data-type="trifecta">3連単</button>
+      </div>
+
+      <div class="bet-summary-row">
+        <div class="card-desc" id="betSummaryLine">抽出買い目：0点 / 配分合計：0円</div>
+        <button type="button" class="btn-secondary" id="btnCopyBets">買い目をコピー</button>
+      </div>
+      <p class="card-desc" id="betModelNote"></p>
+
+      <div id="betEmptyGuide" hidden></div>
+
+      <div class="bet-table-wrap">
+        <table class="bet-table">
+          <thead>
+            <tr>
+              <th>順位</th>
+              <th>買い目</th>
+              <th>独自的中確率</th>
+              <th id="betOddsHeader">推定オッズ</th>
+              <th id="betEvHeader">概算EV</th>
+              <th>推奨投資額</th>
+              <th>的中時払戻</th>
+            </tr>
+          </thead>
+          <tbody id="betTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="bet-cards-mobile" id="betCardsMobile"></div>
+    </div>
+    <div id="comboAnalysisPanel">
+      <section class="card" aria-labelledby="comboTitle">
+        <h2 class="card-title" id="comboTitle" tabindex="-1">連系EV</h2>
+        <p class="card-desc">馬連・馬単・ワイド・3連複</p>
+        <div class="combo-win-panel" id="comboWinPanel" hidden>
+          <div class="combo-win-header">
+            <p id="comboWinSummary" role="status" tabindex="-1" hidden>
+              <span>独自勝率合計</span>
+              <strong id="comboWinTotal">—</strong>
+              <span id="comboWinGap"></span>
+            </p>
+            <button type="button" id="btnComboNormalize" class="btn-primary" aria-describedby="comboModelProblem" hidden>100.00%に揃えて計算</button>
+          </div>
+          <p id="comboModelProblem" class="combo-win-message" role="status" hidden></p>
+          <div class="combo-fix-actions" id="comboFixActions" hidden>
+            <button type="button" id="btnComboFixRates" class="btn-secondary" hidden>該当馬の率を調整</button>
+            <button type="button" id="btnComboFixWins" class="btn-secondary" data-open-tab="horses" hidden>勝率配分を確認</button>
+          </div>
+          <details id="comboWinPreview" hidden>
+            <summary>馬ごとの変更を見る</summary>
+            <p class="audit-caption">ロック中の勝率を保ち、残りの勝率を非ロック馬に配ります。</p>
+            <ul class="combo-win-changes" id="comboWinChanges" tabindex="0" aria-label="補正前後の勝率"></ul>
+          </details>
+        </div>
+        <div class="segmented" aria-label="連系EVの分析方法">
+          <button type="button" class="btn-secondary" data-combo-view="rank" aria-pressed="true" aria-controls="comboRankPanel">ランキング</button>
+          <button type="button" class="btn-secondary" data-combo-view="compare" aria-pressed="false" aria-controls="comboComparePanel">軸馬で比較</button>
+          <button type="button" class="btn-secondary" data-combo-view="batch" aria-pressed="false" aria-controls="comboBatchPanel">一括・配分</button>
+        </div>
+        <label class="combo-toggle"><input id="comboDiscounted" type="checkbox"> 連系補正（割引ハービル法）</label>
+        <p class="card-desc" id="comboModelNote"></p>
+        <div class="combo-controls" id="comboAxisControls">
+          <label class="combo-field">軸馬 <select id="comboAxis"><option value="">全通り</option></select></label>
+        </div>
+        <p class="audit-message" id="comboTypeProblem" role="status" hidden></p>
+        <div id="comboRankPanel">
+          <div class="combo-controls">
+            <label class="combo-field">券種 <select id="comboType"><option value="quinella">馬連</option><option value="exacta">馬単</option><option value="wide">ワイド</option><option value="trio">3連複</option></select></label>
+          </div>
+          <label class="combo-toggle"><input type="checkbox" id="comboGoOnly"> EV 1.20達成（GO）のみ</label>
+          <p class="audit-caption" id="comboRankCount" aria-live="polite"></p>
+          <div class="combo-controls" id="comboRankPages" hidden>
+            <button type="button" class="btn-secondary" id="comboPrevPage">前の50点</button>
+            <button type="button" class="btn-secondary" id="comboNextPage">次の50点</button>
+          </div>
+          <div id="comboRankList" class="combo-list"></div>
+        </div>
+        <div id="comboComparePanel" hidden>
+          <div class="combo-controls">
+            <label class="combo-field">3連複の相手軸 <select id="comboSecondAxis"><option value="">自動（独自勝率順）</option></select></label>
+            <label class="combo-toggle"><input id="comboMuteBelow" type="checkbox"> EV 1.00未満をグレー表示</label>
+          </div>
+          <details class="audit-details combo-rate-details" id="comboRateDetails" hidden>
+            <summary>連対・複勝率を調整</summary>
+            <div class="combo-rate-editor">
+              <label class="combo-field">調整する馬 <select id="comboRateHorse"></select></label>
+              <div class="finish-rate-fields">
+                <label>連対率（%）
+                  <input id="comboPlace2Rate" data-combo-rate="place2Rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" aria-describedby="comboPlace2Source comboRateProblem">
+                  <small id="comboPlace2Source"></small>
+                </label>
+                <label>複勝率（%）
+                  <input id="comboPlace3Rate" data-combo-rate="place3Rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" aria-describedby="comboPlace3Source comboRateProblem">
+                  <small id="comboPlace3Source"></small>
+                </label>
+              </div>
+            </div>
+            <p class="audit-caption">連対率は馬連・馬単、複勝率はワイド・3連複に反映されます。空欄にすると自動値に戻ります。</p>
+            <p class="combo-win-message" id="comboRateProblem" role="status" hidden></p>
+            <p class="audit-caption" id="comboRateBeforeNote" hidden>比較に出る矢印は、調整欄を開いたときの値からの変化です。</p>
+          </details>
+          <details class="audit-details combo-axis-paste">
+            <summary>軸馬流しの実オッズを貼り付け</summary>
+            <div class="combo-controls">
+              <label class="combo-field">券種の指定がない行 <select id="comboAxisPasteType"><option value="quinella">馬連</option><option value="exacta">馬単</option><option value="wide">ワイド</option><option value="trio">3連複</option></select></label>
+            </div>
+            <label class="combo-field">買い目・実オッズ
+              <textarea id="comboAxisOddsText" class="paste-area" rows="3" placeholder="1-5 14.5&#10;5  14.5&#10;3連複 1-5-8 42.0"></textarea>
+            </label>
+            <p class="audit-caption">1行に1点。馬番はハイフン・空白・タブで区切れます。選択中の軸馬は省略できます。ワイドの範囲は下限で試算します。</p>
+            <div class="preview-box" id="comboAxisOddsPreview" aria-live="polite"></div>
+            <button type="button" class="btn-primary combo-apply-odds" id="btnComboAxisOddsApply" disabled>該当する実オッズを反映</button>
+          </details>
+          <p class="audit-caption" id="comboCompareNote" role="status"></p>
+          <div id="comboCompareList"></div>
+        </div>
+        <div id="comboBatchPanel" hidden>
+          <div class="combo-controls">
+            <label class="combo-field">券種の指定がない行 <select id="comboBatchType"><option value="quinella">馬連</option><option value="exacta">馬単</option><option value="wide">ワイド</option><option value="trio">3連複</option></select></label>
+          </div>
+          <label class="combo-field">買い目と実オッズを貼り付け
+            <textarea id="comboBatchText" class="paste-area" rows="3" placeholder="1-5 14.5&#10;3連複 1-5-8 42.0"></textarea>
+          </label>
+          <p class="audit-caption">1行に1点ずつ入力します。実オッズは省略できます。券種を混ぜる場合は行頭に指定してください。</p>
+          <div class="preview-box" id="comboBatchPreview" aria-live="polite">入力するとプレビューが表示されます。</div>
+          <div class="workflow-controls combo-batch-actions">
+            <button type="button" class="btn-primary" id="btnComboBatchApply" disabled>この買い目を反映する</button>
+            <button type="button" class="btn-secondary" id="btnComboStake100" disabled>各100円に設定（仮想）</button>
+          </div>
+          <div id="comboBatchList" class="combo-list"></div>
+          <section class="combo-portfolio" aria-labelledby="comboPortfolioTitle">
+            <h3 class="card-title" id="comboPortfolioTitle">的中時の払戻シミュレーション</h3>
+            <div id="comboPortfolioResults"></div>
+          </section>
+          <section class="combo-portfolio" aria-labelledby="comboAutoTitle">
+            <h3 class="card-title" id="comboAutoTitle">EV 1.20以上の仮想資金配分</h3>
+            <p class="card-desc">検討に追加した買い目から、実オッズでEV 1.20を達成したものを配分します。</p>
+            <div class="combo-controls">
+              <label class="combo-field">総予算（円） <input id="comboBudget" type="number" min="100" max="1000000" inputmode="numeric" value="3000"></label>
+              <label class="combo-field">配分方法 <select id="comboAllocationMethod"><option value="equal">A 均等払戻</option><option value="ev">B EV傾斜</option></select></label>
+            </div>
+            <div id="comboAutoResults" aria-live="polite"></div>
+            <button type="button" class="btn-secondary" id="btnCopyComboAllocation" disabled>買い目と配分結果をコピー</button>
+          </section>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel-race">
+    <section class="card" aria-labelledby="raceCharacterTitle">
+      <div class="card-title-row">
+        <h2 class="card-title" id="raceCharacterTitle">レースの性格</h2>
+        <button type="button" class="btn-secondary" data-clear-race="raceCharacter">選択を解除</button>
+      </div>
+      <p class="card-desc">入力した条件から候補を表示します。確認したいタイプを選んでください。各タイプは研究上の仮説です。</p>
+      <div class="race-form">
+        <label>レース名 <input type="text" id="editRaceTitle" placeholder="例  ジャパンカップ"></label>
+        <label>開催日 <input type="date" data-race-key="date"></label>
+        <label>競馬場 <input type="text" data-race-key="venue" placeholder="例  東京"></label>
+        <label>レース番号 <input type="number" data-race-key="raceNumber" min="1" max="99" step="1" inputmode="numeric" placeholder="例  11"></label>
+        <label>コース
+          <select data-race-key="surface">
+            <option value="">未入力</option><option value="turf">芝</option><option value="dirt">ダート</option><option value="jump">障害</option>
+          </select>
+        </label>
+        <label>距離（m） <input type="number" data-race-key="distance" min="1" max="10000" step="1" inputmode="numeric"></label>
+        <label>馬場状態
+          <select data-race-key="going">
+            <option value="">未入力</option><option value="good">良</option><option value="soft">稍重</option>
+            <option value="heavy">重</option><option value="sloppy">不良</option>
+          </select>
+        </label>
+        <label>年齢条件
+          <select data-race-key="age">
+            <option value="">未入力</option><option value="two">2歳</option><option value="threeSpring">3歳春</option>
+            <option value="threeAutumn">3歳秋以降</option><option value="older">古馬・3歳以上</option>
+          </select>
+        </label>
+        <label>クラス
+          <select data-race-key="raceClass">
+            <option value="">未入力</option><option value="new">新馬</option><option value="maiden">未勝利</option>
+            <option value="oneWin">1勝クラス</option><option value="twoWin">2勝クラス</option><option value="threeWin">3勝クラス</option>
+            <option value="open">オープン・リステッド</option><option value="g1">GⅠ</option><option value="g2">GⅡ</option><option value="g3">GⅢ</option>
+          </select>
+        </label>
+        <label>斤量条件
+          <select data-race-key="weight">
+            <option value="">未入力</option><option value="fixed">定量</option><option value="separate">別定</option><option value="handicap">ハンデ</option>
+          </select>
+        </label>
+        <label>出走頭数 <input type="number" data-race-key="fieldSize" min="1" max="28" step="1" inputmode="numeric"></label>
+        <label>キャリア情報
+          <select data-race-key="career">
+            <option value="">未入力</option><option value="shallow">キャリアの浅い馬が多い</option><option value="other">それ以外</option>
+          </select>
+        </label>
+        <label>タフなコース条件
+          <select data-race-key="toughCourse">
+            <option value="">未確認</option><option value="confirmed">洋芝・急坂などを確認</option><option value="no">該当条件なし</option>
+          </select>
+        </label>
+      </div>
+      <div class="race-suggestions" id="raceCharacterSuggestions" aria-live="polite"></div>
+      <p id="importedRaceCharacter" class="race-context" hidden>読込データの分類 <strong>バランス型</strong></p>
+      <div class="race-picks" id="raceCharacterPicks" role="radiogroup" aria-label="レース性格"></div>
+    </section>
+    <section class="card" aria-labelledby="paceScenarioTitle">
+      <div class="card-title-row">
+        <h2 class="card-title" id="paceScenarioTitle">展開・能力発揮条件</h2>
+        <button type="button" class="btn-secondary" data-clear-race="paceScenario">選択を解除</button>
+      </div>
+      <div class="race-form">
+        <label>逃げ・先行を想定する馬の頭数
+          <input type="number" data-race-key="frontRunners" min="0" max="28" step="1" inputmode="numeric">
+        </label>
+        <label>隊列・過去ラップから確認した材料
+          <select data-race-key="paceEvidence">
+            <option value="">未入力</option><option value="late">前半を抑えられる材料</option>
+            <option value="steady">高い巡航水準が続く材料</option><option value="early">前半から競り合う材料</option>
+          </select>
+        </label>
+        <label>根拠の補足 <input type="text" data-race-key="paceEvidenceNote" placeholder="例  ハナを主張する馬が複数"></label>
+      </div>
+      <div class="race-suggestions" id="paceSuggestions" aria-live="polite"></div>
+      <div class="race-picks" id="paceScenarioPicks" role="radiogroup" aria-label="展開3シナリオ"></div>
+    </section>
+    <section class="card" aria-labelledby="riskTitle">
+      <div class="card-title-row"><h2 class="card-title" id="riskTitle">波乱・上位総崩れリスク</h2></div>
+      <div id="riskTriggers"></div>
+      <label class="risk-memo-label">なぜ人気馬がまとめて崩れる可能性があるか
+        <textarea class="reason-input" id="riskMemo" rows="3" placeholder="根拠や反証をメモ"></textarea>
+      </label>
+      <div class="race-suggestions" id="riskReview"></div>
+      <button type="button" class="btn-primary" data-open-tab="horses">勝率・EVの調整へ <svg class="ui-icon" aria-hidden="true"><use href="#i-right"></use></svg></button>
+    </section>
+    <section class="card audit-heading" aria-labelledby="racePredictionTitle">
+      <div>
+        <h2 class="card-title" id="racePredictionTitle">レース前の予測</h2>
+        <p class="card-desc">現在の勝率・レース性格・展開を保存し、結果と比較できます。</p>
+      </div>
+      <div class="workflow-controls">
+        <button type="button" class="btn-primary" data-save-prediction="racePredictionStatus"><svg class="ui-icon" aria-hidden="true"><use href="#i-save"></use></svg> レース前の予測を保存</button>
+      </div>
+      <p id="racePredictionStatus" class="allocation-feedback" role="status"></p>
+    </section>
+  </section>
+
+  <section class="tab-panel" id="panel-audit" aria-labelledby="auditTitle">
+    <section class="card audit-heading">
+      <div>
+        <h2 class="card-title" id="auditTitle" tabindex="-1">検証ログ</h2>
+        <p class="card-desc">このブラウザに保存します。端末の移行やデータ削除に備え、JSONをバックアップできます。</p>
+      </div>
+      <div class="workflow-controls">
+        <button type="button" class="btn-secondary" id="btnAuditExport">検証ログをバックアップ</button>
+        <button type="button" class="btn-secondary" id="btnAuditImport">JSONから復元</button>
+      </div>
+      <p class="audit-message" id="auditMessage" role="status" hidden></p>
+      <button type="button" class="btn-secondary" id="btnAuditReload" hidden>ブラウザの記録を読み直す</button>
+    </section>
+    <div class="segmented" aria-label="検証ログの表示">
+      <button type="button" class="btn-secondary" data-audit-view="records" aria-pressed="true" aria-controls="auditRecords">予測と結果</button>
+      <button type="button" class="btn-secondary" data-audit-view="dashboard" aria-pressed="false" aria-controls="auditDashboard">集計を見る</button>
+    </div>
+    <div id="auditRecords" class="audit-record-layout">
+      <section class="card" aria-labelledby="auditListTitle">
+        <h3 class="card-title" id="auditListTitle">保存したレース</h3>
+        <div id="auditRaceList" class="audit-race-list"></div>
+      </section>
+      <section class="card" id="auditDetail" aria-label="予測と実績の比較"></section>
+    </div>
+    <div id="auditDashboard" hidden></div>
+  </section>
+
+  <!-- タブ5：印配分とバイアス -->
+  <section class="tab-panel" id="panel-settings">
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">マイ印配分（手動カスタム・3スロット保存）</h2>
+      </div>
+      <p class="card-desc">自分専用の印配分（％）と「使うレース条件のメモ」を最大3つまでブラウザに保存できるで。適用すると上の「印で自動配分」もその数値で動くよ。</p>
+      <div id="customPresetList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">戦術・印配分の標準プリセット</h2>
+        <button type="button" class="btn-help" id="btnHelpPreset" aria-label="性格プリセットの説明">？</button>
+      </div>
+      <p class="card-desc">印による勝率配分を反映する前に、各馬の変更値を確認できます。「詳細を見る」で配分比率と方針を開けます。</p>
+      <div id="presetList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">トラックバイアス補正 ＆ 揺り戻し基準</h2>
+        <button type="button" class="btn-help" id="btnHelpHarville" aria-label="バイアス補正とハービル法の説明">？</button>
+      </div>
+      <div id="biasList"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="画面下部のナビゲーション">
+  <button type="button" class="bottom-tab" data-open-tab="horses" aria-controls="panel-horses" aria-current="page">
+    <svg class="ui-icon" aria-hidden="true"><use href="#i-odds"></use></svg><span>勝率・印</span>
+  </button>
+  <button type="button" class="bottom-tab" data-open-tab="bets" aria-controls="panel-bets">
+    <svg class="ui-icon" aria-hidden="true"><use href="#i-ticket"></use></svg><span>連系EV</span>
+  </button>
+  <button type="button" class="bottom-tab" data-open-tab="race" aria-controls="panel-race">
+    <svg class="ui-icon" aria-hidden="true"><use href="#i-target"></use></svg><span>条件・展開</span>
+  </button>
+  <button type="button" class="bottom-tab" data-open-tab="audit" aria-controls="panel-audit">
+    <svg class="ui-icon" aria-hidden="true"><use href="#i-book"></use></svg><span>検証ログ</span>
+  </button>
+</nav>
+
+<!-- レース読込モーダル -->
+<div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="modal-title" id="importModalTitle">レース読込</h2>
+      <button type="button" class="modal-close" id="btnCloseImport" aria-label="閉じる">×</button>
+    </div>
+
+    <div class="latest-race-import">
+      <button type="button" class="btn-primary" id="btnLoadLatestRace" aria-describedby="latestRaceStatus">📥 最新レース読込 <span class="release-badge">NEW!!</span></button>
+      <p class="allocation-feedback" id="latestRaceStatus" role="status"></p>
+    </div>
+
+    <div class="subtab-bar">
+      <button type="button" class="subtab-btn active" data-subtab="paste">表を貼り付け</button>
+      <button type="button" class="subtab-btn" data-subtab="code">共有コード</button>
+      <button type="button" class="subtab-btn" data-subtab="manual">カンタン手入力</button>
+    </div>
+
+    <div id="subtab-paste">
+      <div data-data-guide></div>
+      <p class="card-desc">オッズ表は「馬番 馬名 オッズ」の順で貼り付けてください。複数時点のオッズにも対応します。AIテーブルは勝率配分テーブルの列順で9列のTSVかMarkdownを貼り付けます。</p>
+      <div class="allocation-controls import-format">
+        <label for="pasteFormat">形式</label>
+        <select class="paste-format-select" id="pasteFormat">
+          <option value="auto">自動判定</option>
+          <option value="odds">従来のオッズ表</option>
+          <option value="allocation">9列の勝率配分表</option>
+        </select>
+        <label for="pasteMode" id="pasteModeLabel" hidden>反映方法</label>
+        <select class="paste-format-select" id="pasteMode" hidden>
+          <option value="update">馬番・馬名が一致する行を更新</option>
+          <option value="replace">全頭を置き換えて読み込む</option>
+        </select>
+      </div>
+      <div class="workflow-controls import-format">
+        <button type="button" class="btn-secondary" id="btnInsertSamplePaste">オッズ表の例を入れる</button>
+        <button type="button" class="btn-secondary" id="btnClearPaste">クリア</button>
+      </div>
+      <label class="audit-input paste-race-name" for="pasteRaceName">
+        <span>レース名 <span class="required-badge">必須</span></span>
+        <input type="text" id="pasteRaceName" required maxlength="160" placeholder="例 ジャパンカップ">
+      </label>
+      <label class="paste-required-label" for="pasteInput">貼付欄 <span class="required-badge">必須</span></label>
+      <textarea class="paste-area" id="pasteInput" required aria-describedby="pastePreview" placeholder="例：&#10;1 クロワデュノール 2.8 2.8 2.8&#10;2 オンブズマン 4.5 4.3 4.2&#10;12 オンユアマークス 12.2 13.0 14.8"></textarea>
+      <div class="preview-box" id="pastePreview" aria-live="polite">貼り付けると反映内容を確認できます。</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-success" id="btnApplyPaste">全頭を置き換える</button>
+      </div>
+    </div>
+
+    <div id="subtab-code" hidden>
+      <p class="card-desc">盤面URL、従来の共有コード・URL、盤面JSONを読み込めます。</p>
+      <textarea class="paste-area" id="codeInput" aria-label="盤面URLまたは共有コード" placeholder="?state=… ／ TRICK_LOGIC_SHARE:… ／ #tl=…"></textarea>
+      <label class="audit-input board-file">盤面JSON <input type="file" id="boardJsonInput" accept=".json,application/json"></label>
+      <div class="preview-box" id="codePreview" aria-live="polite">共有コード、URL、または盤面JSONを選んでください。</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-success" id="btnApplyCode" disabled>共有データを読み込む</button>
+      </div>
+    </div>
+
+    <div id="subtab-manual" hidden>
+      <p class="card-desc">馬番・馬名・単勝オッズ <span class="required-badge">必須</span></p>
+      <div id="manualRows"></div>
+      <p class="allocation-error" id="manualErrors" role="status"></p>
+      <div class="workflow-controls manual-actions">
+        <button type="button" class="btn-secondary" id="btnAddManualRow">＋ 1頭追加</button>
+        <button type="button" class="btn-secondary" id="btnClearManualRows">🗑️ リストを空にする</button>
+        <button type="button" class="btn-success" id="btnApplyManual">手入力を反映する</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- シェアモーダル -->
+<div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="modal-title" id="shareModalTitle">TRICK LOGIC // EV Calibrator｜共有</h2>
+      <button type="button" class="modal-close" id="btnCloseShare" aria-label="閉じる">×</button>
+    </div>
+    <p class="card-desc">勝率・オッズ推移・基準オッズ・レースの条件や観測メモをまとめます。別端末でローカル版を使う場合は、共有コードを貼り付けて読み込んでください。</p>
+
+    <div class="filter-box legacy-url">
+      <div class="metric-label"><span>共有URL（そのままLINE等で送れるリンク）</span></div>
+      <textarea class="paste-area legacy-share-text" id="shareUrlBox" readonly></textarea>
+      <div class="workflow-controls legacy-share-actions">
+        <button type="button" class="btn-primary" id="btnCopyShareUrl">共有URLをコピー</button>
+        <button type="button" class="btn-success" id="btnNativeShare" hidden>スマホでLINE等に送る</button>
+      </div>
+    </div>
+
+    <div class="filter-box">
+      <div class="metric-label"><span>共有コード（予備・コピペ用）</span></div>
+      <textarea class="paste-area legacy-share-text" id="shareCodeBox" readonly></textarea>
+      <div class="workflow-controls legacy-share-actions">
+        <button type="button" class="btn-secondary" id="btnCopyShareCode">共有コードをコピー</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 解説・ガイドモーダル -->
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="modal-title" id="helpModalTitle">解説</h2>
+      <button type="button" class="modal-close" id="btnCloseHelp" aria-label="閉じる">×</button>
+    </div>
+    <p class="dialog-brand">TRICK LOGIC // EV Calibrator</p>
+    <p class="guide-version" id="helpGuideVersion" hidden>Ver.2.3（<time datetime="2026-11-26">2026/11/26</time> リリース）</p>
+    <div id="helpModalBody"></div>
+    <div class="guide-manual" id="helpGuideManual" hidden><a class="action-link btn-primary" href="./guide/" target="_blank" rel="noopener">📖 マニュアルを見る</a></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="presetPreviewModal" role="dialog" aria-modal="true" aria-labelledby="presetPreviewTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="modal-title" id="presetPreviewTitle">印配分の反映内容</h2>
+      <button type="button" class="modal-close" id="btnCancelPreset" aria-label="閉じる">×</button>
+    </div>
+    <div class="preview-box" id="presetPreview"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-success" id="btnConfirmPreset">この印配分を適用する</button>
+    </div>
+  </div>
+</div>
+
+<dialog class="app-dialog" id="auditResultDialog" aria-labelledby="auditResultTitle"></dialog>
+<dialog class="app-dialog" id="auditRestoreDialog" aria-labelledby="auditRestoreTitle">
+  <div class="dialog-header">
+    <h2 class="card-title" id="auditRestoreTitle">検証ログを復元</h2>
+    <button type="button" class="modal-close" id="btnAuditRestoreClose" aria-label="閉じる">×</button>
+  </div>
+  <label class="audit-input">バックアップJSON <input type="file" id="auditBackupFile" accept=".json,application/json"></label>
+  <div id="auditRestorePreview" class="preview-box" aria-live="polite">バックアップファイルを選択してください。</div>
+  <label class="audit-input">反映方法
+    <select id="auditRestoreMode" disabled>
+      <option value="">選択してください</option>
+      <option value="merge">既存の結果を優先して統合</option>
+      <option value="replace">バックアップで全件置き換え</option>
+    </select>
+  </label>
+  <button type="button" class="btn-primary" id="btnAuditRestoreApply" disabled>選択した方法で反映</button>
+</dialog>
+<dialog class="app-dialog sharing-dialog" id="xShareDialog" aria-labelledby="xShareTitle">
+  <div class="dialog-header">
+    <h2 class="card-title" id="xShareTitle">X投稿のプレビュー</h2>
+    <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる">×</button></form>
+  </div>
+  <p class="card-desc">現在の編集盤面から投稿文を作成します。</p>
+  <pre class="share-preview" id="xSharePreview"></pre>
+  <p class="allocation-feedback" id="xShareDetail"></p>
+  <a class="action-link btn-primary" id="openXIntent" target="_blank" rel="noopener noreferrer">
+    <svg class="ui-icon" aria-hidden="true"><use href="#i-x"></use></svg> Xの投稿画面を開く
+  </a>
+</dialog>
+<dialog class="app-dialog sharing-dialog" id="boardShareDialog" aria-labelledby="boardShareTitle">
+  <div class="dialog-header">
+    <h2 class="card-title" id="boardShareTitle">共有する盤面を確認</h2>
+    <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる">×</button></form>
+  </div>
+  <p class="card-desc">リンクを受け取った人やアクセスログから閲覧できる内容です。</p>
+  <label class="share-check"><input type="checkbox" id="boardIncludeReasons" checked> 第1層根拠を含める</label>
+  <label class="share-check" id="boardComboScope" hidden><input type="checkbox" id="boardOnlySelectedCombos"> 連系は検討中の買い目だけ含める</label>
+  <p class="card-desc">レース情報、オッズ推移、増減、連系補正・軸馬・連系実オッズ・検討買い目を共有します。リスクの自由記述・購入額・検証ログは端末に残ります。</p>
+  <div class="board-preview" id="boardPreview"></div>
+  <details class="board-json-preview">
+    <summary>共有データをすべて確認</summary>
+    <pre class="share-preview" id="boardPayloadPreview"></pre>
+  </details>
+  <p class="allocation-feedback" id="boardShareMessage" role="status"></p>
+  <label class="audit-input" id="boardUrlField" hidden>盤面URL <input id="boardUrlBox" type="text" readonly></label>
+  <div class="workflow-controls">
+    <button type="button" class="btn-primary" id="btnCopyBoard" disabled>盤面URLをコピー</button>
+    <button type="button" class="btn-secondary" id="btnSaveBoardJson" disabled>盤面JSONを保存</button>
+  </div>
+</dialog>
+<dialog class="app-dialog release-dialog" id="releaseDialog" aria-labelledby="releaseTitle">
+  <div class="dialog-header"><h2 id="releaseTitle">v2.3 リリースノート・使い方</h2>
+    <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる">×</button></form>
+  </div>
+  <p id="manualStatus" role="status" hidden></p>
+  <p class="guide-version">Ver.2.3（<time datetime="2026-11-26">2026/11/26</time> リリース）</p>
+  <div data-data-guide></div>
+  <div class="guide-manual"><a class="action-link btn-primary" href="./guide/" target="_blank" rel="noopener">📖 ビジュアル操作ガイド（画像付き）を開く</a></div>
+  <div id="manualMarkdown" hidden></div>
+  <section id="release-rates" tabindex="-1">
+    <h3>連対率・複勝率の調整</h3>
+    <p>勝率配分の「連対」「複勝」に目安を入力できます。空欄なら自動値に戻ります。</p>
+    <ul class="release-steps">
+      <li><strong>連対率（2着以内）</strong>は馬連・馬単に使用。自動値は勝率の<strong class="release-key-value">1.85倍</strong>（上限95%）。</li>
+      <li><strong>複勝率（3着以内）</strong>はワイド・3連複に使用。自動値は勝率の<strong class="release-key-value">2.65倍</strong>（上限98%）。</li>
+      <li><strong>馬単の貼り付け</strong>では、<code>馬単 1→5 14.5</code> のように着順を指定します。</li>
+    </ul>
+    <p>手動値は着順の重みを調整する目安です。買い目ごとの確率は、ほかの馬との組合せから算出します。</p>
+  </section>
+  <section id="release-snapshots" tabindex="-1">
+    <h3>時点別スナップショット</h3>
+    <ol class="release-steps">
+      <li><strong class="release-key-value">保存タイミング</strong>。勝率配分で「木曜枠後」などの時点ラベルを入力して保存します。</li>
+      <li><strong>比較元・比較先</strong>を選び、独自勝率の変化をポイント、単勝オッズの変化を割合で確認します。</li>
+    </ol>
+    <p>保存先はこのブラウザーです。</p>
+  </section>
+  <section id="release-latest" tabindex="-1"><h3>最新レース読込</h3><p>「📥 最新レース読込」を押すと、その時点で配信されているレースデータを盤面に反映します。旧盤面と比較する場合は先にスナップショットを保存します。</p></section>
+  <section id="release-romance" tabindex="-1"><h3>✨ ロマン枠</h3><p>応援や主観で加点した馬に付ける目印です。タグの切り替えは勝率配分やEVを変えず、連系EVでも対象馬に印を表示します。</p></section>
+</dialog>
+<aside id="marketExplanation" class="market-explanation" role="dialog" aria-labelledby="marketExplanationTitle" hidden>
+  <button type="button" class="market-help-close" aria-label="説明を閉じる">×</button>
+  <h3 id="marketExplanationTitle">なぜ「80÷オッズ」と「市場基準勝率」が違うのか？</h3>
+  <div data-help-content="market">
+  <p><strong>① 素点勝率</strong>は、JRAの単勝控除率20%を基準に「80÷オッズ」で逆算した値です。どの馬に票が集まったかがオッズに反映され、公表時には端数も処理されるため、全頭の素点合計はぴったり100%になるとは限りません。</p>
+  <p><strong>② 市場基準勝率</strong>は、各馬の素点を全頭の素点合計で割り、100を掛けた値です。各馬の比率を保ったまま合計を<strong>100.00%</strong>に揃え、増減調整後の勝率をハービル法の連系計算（18頭で最大4,896通り）に使います。</p>
+  <p>例えばオッズ8倍なら素点は10%。全頭合計が104%の例では、市場基準は約9.62%です。合計が96%なら約10.42%になります。</p>
+  </div>
+  <div data-help-content="rates" hidden><p>連対は2着以内、複勝は3着以内。空欄は自動推定です。実績などを根拠に手入力すると、対応する券種の着順の重みを調整します。</p></div>
+  <div data-help-content="romance" hidden><p>応援や主観で加点した馬に付ける目印です。タグを付けても勝率とEVは変わりません。</p></div>
+</aside>
+<dialog class="app-dialog input-error-dialog" id="inputErrorDialog" aria-labelledby="inputErrorTitle" aria-describedby="inputErrorMessage">
+  <div class="dialog-header">
+    <h2 id="inputErrorTitle"><svg class="ui-icon" aria-hidden="true"><use href="#i-warning"></use></svg> 入力内容を確認</h2>
+    <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる">×</button></form>
+  </div>
+  <p id="inputErrorMessage"></p>
+  <ul id="inputErrorDetails" hidden></ul>
+  <form method="dialog"><button type="submit" class="btn-primary" autofocus>OK（修正する）</button></form>
+</dialog>
+<template id="dataGuideTemplate">
+  <section class="data-guide" aria-label="自分でデータ作成">
+    <h3>自分でデータ作成</h3>
+    <div class="data-guide-actions">
+      <button type="button" class="btn-secondary" data-copy-ai>📋 AIデータ作成用プロンプトをコピー</button>
+      <button type="button" class="btn-secondary" data-download-tsv>📥 入力用ひな形（サンプルTSV）をダウンロード</button>
+      <button type="button" class="btn-secondary" data-insert-tsv>ひな形を入力欄に入れる</button>
+    </div>
+    <p class="data-guide-status" role="status" hidden></p>
+    <textarea data-ai-fallback aria-label="コピー用AIプロンプト" readonly rows="4" hidden></textarea>
+    <details class="data-guide-steps">
+      <summary>かんたん操作手順書</summary>
+      <ol>
+        <li><strong>プロンプトをコピー</strong><span>ChatGPTやGeminiに貼って、出馬表のデータを渡します。</span></li>
+        <li><strong>出力された表を貼付</strong><span>9列のTSVを貼り付け、反映前のプレビューを確認します。</span></li>
+        <li><strong>連系EVで「GO」を確認</strong><span>実オッズを入力し、「EV 1.20達成（GO）のみ」で絞り込みます。</span></li>
+      </ol>
+      <p>プロンプトの8列目は参考欄です。アプリの単勝EVは勝率配分案 × 単勝オッズで再計算します。</p>
+    </details>
+  </section>
+</template>
+<div class="toast" id="toast" role="status"></div>
+
+  <script src="./js/result-audit.js?v=2.3.9" defer></script>
+  <script src="./js/calculator.js" defer></script>
+  <script src="./js/parser.js" defer></script>
+  <script src="./js/share.js?v=2.3.9" defer></script>
+  <script src="./js/combo-ui.js?v=2.3.13" defer></script>
+  <script src="./js/result-audit-ui.js?v=2.3.10" defer></script>
+  <script src="./js/snapshots.js" defer></script>
+  <script src="./js/app.js?v=2.3.13" defer></script>
+</body>
+</html>

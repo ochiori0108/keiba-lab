@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>TYCHE // 甘デジ戦術ボード</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./css/style.css">
+<style id="tycheHelpModalFixCss">
+  #helpModal, [id*="helpModal"], [id*="HelpModal"] {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+  }
+  #helpModal > div, [id*="helpModal"] > div, [id*="HelpModal"] > div {
+    max-width: 100% !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+  }
+</style>
+</head>
+<body>
+<aside class="tyche-sidebar">
+  <div class="sb-brand">🎯 TYCHE // 戦術ボード</div>
+  <div class="sb-sub">甘デジ＆期待値複合配分</div>
+  <button id="sbNavRaces" class="sb-nav-item active" onclick="switchTab('races')">📅 ① 検討レース一覧</button>
+  <button id="sbNavBet" class="sb-nav-item" onclick="switchTab('bet')">🧮 ② 買い目・資金配分</button>
+  <button id="sbNavPnl" class="sb-nav-item" onclick="switchTab('pnl')">💰 ③ 収支・勝ち逃げ</button>
+  <div class="sb-sep"></div>
+  <button class="sb-btn" onclick="openModal('simModal')">🎯 直感体感チェック</button>
+  <div class="sb-sep"></div>
+  <button class="sb-btn" onclick="openModal('basicHelpModal')">基本の使い方</button>
+  <div class="sb-ver">Ver.1.2 2026/12/01 update</div>
+  <button class="sb-btn" onclick="openModal('guideHelpModal')"><span>📖 使い方・データ<br>作成ガイド</span><span class="new-pill">NEW!!</span></button>
+  <a class="sb-btn sb-btn-center" href="./notes.html">リリースノートはコチラ</a>
+</aside>
+<header>
+  <div class="top-row">
+    <div class="brand">TYCHE // 戦術ボード</div>
+    <div class="util-btns">
+      <button class="mini-btn" onclick="openModal('simModal')">🎯 体感チェック</button>
+    </div>
+  </div>
+  <div class="bankroll-bar">
+    <div>軍資金 <b id="hdrBankroll">20,000円</b></div>
+    <div>収支 <b id="hdrPnl" class="pnl-zero">±0円</b></div>
+    <div id="hdrLock" class="lock-pill">稼働中</div>
+  </div>
+</header>
+<div class="container">
+  <div id="tabRaces">
+    <div class="card">
+      <div class="sec-title">
+        <span>📅 本日の検討レース一覧（勝負レース選別）</span>
+      <span class="sub-txt">タップで買い目作成へ</span>
+      </div>
+      <div class="place-tabs" id="placeTabs"></div>
+      <div id="raceMatrix"></div>
+    </div>
+  </div>
+  <div id="tabBet" class="hidden">
+    <div class="card">
+      <div class="sec-title">
+        <div><b id="betRaceName">-</b> <span id="betRaceCourse" class="sub-txt"></span></div>
+        <div>予算 <input type="number" id="raceBudgetInput" value="5000" step="500" min="1000" class="num-in" onchange="renderAll()"> 円</div>
+      </div>
+      <div class="tag-row" id="betRaceTags"></div>
+      <div class="ctrl-strip">
+        <div class="toggle-group">
+          <button class="t-btn active" id="axSingle" onclick="setAxis('single')">本命1頭から</button>
+          <button class="t-btn" id="axDouble" onclick="setAxis('double')">2頭軸で流す</button>
+        </div>
+        <div class="sub-txt" style="align-self:center;">複合買い：最大3券種まで</div>
+      </div>
+      <div class="group-lbl">▼ 組み合わせる券種をタップ（最大3つまで）</div>
+      <div class="type-bar" id="betTypeBar"></div>
+      <div id="dynamicPools"></div>
+      <div id="betJudgeBanner"></div>
+      <div class="summary-3">
+        <div><span>合成オッズ</span><b id="outSynOdds">-</b></div>
+        <div><span>複合的中率</span><b id="outHitProb">-</b></div>
+        <div><span>想定回収</span><b id="outTargetRet" class="accent-txt">-</b></div>
+      </div>
+      <table>
+        <thead><tr><th>枠 / 買い目</th><th>オッズ</th><th>配分額</th><th>想定払戻</th></tr></thead>
+        <tbody id="allocTable"></tbody>
+      </table>
+      <button class="primary-btn full-btn mt-10" onclick="copyBetText()">📋 IPAT投票用メモをコピー</button>
+    </div>
+    <div class="card">
+      <div class="sec-title">
+        <span>🏆 期待値ランキング（タップで印調整）</span>
+        <div class="util-btns">
+          <button class="mini-btn" id="sortToggleBtn" onclick="toggleSort()">馬番順に切替</button>
+          <button class="mini-btn" onclick="resetCurrentMarks()">↺ 印クリア</button>
+        </div>
+      </div>
+      <div id="chaosWarn" class="banner banner-warn hidden">⚠️ 上位人気3頭をすべて消しています（タテ目保険推奨）</div>
+      <div id="horseCards"></div>
+    </div>
+  </div>
+  <div id="tabPnl" class="hidden">
+    <div class="card">
+      <div class="sec-title"><span>📊 本日の軍資金 ＆ 収支トラッカー</span></div>
+      <div class="pnl-ctrl">
+        <div>本日の総軍資金 <input type="number" id="totalBankrollInput" value="20000" step="1000" min="1000" class="num-in" onchange="updateBankroll()"> 円</div>
+        <div>勝ち逃げ目標 +<input type="number" id="winStopInput" value="5000" step="1000" min="1000" class="num-in" onchange="updateBankroll()"> 円</div>
+      </div>
+      <div id="pnlAlert"></div>
+      <div id="raceResultList"></div>
+      <button class="mini-btn full-btn mt-10" onclick="clearResults()">本日の収支履歴をリセット</button>
+    </div>
+  </div>
+</div>
+<div id="pasteModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="sec-title"><span>📋 iPhone Safari 出馬表コピペ取込</span><button class="mini-btn" onclick="closeModal('pasteModal')">✕</button></div>
+    <div class="sub-txt">netkeiba出馬表を「全選択→コピー」して貼り付けてな。</div>
+    <textarea id="pasteArea" placeholder="ここにテキストをペースト..."></textarea>
+    <button class="primary-btn full-btn" onclick="parsePaste()">解析して一覧に追加</button>
+  </div>
+</div>
+<div id="urlModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="sec-title"><span>🔗 外部配信JSON / スプレッドシート読込</span><button class="mini-btn" onclick="closeModal('urlModal')">✕</button></div>
+    <input type="text" id="urlInput" class="full-in" placeholder="https://...">
+    <button class="primary-btn full-btn" onclick="loadUrl()">読み込む</button>
+  </div>
+</div>
+<div id="simModal" class="modal hidden">
+  <div class="modal-box" style="padding:16px 16px 14px;max-width:380px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <span style="width:28px;"></span>
+      <b style="font-size:18px;color:#0f172a;letter-spacing:.02em;">体感チェック</b>
+      <button class="mini-btn" onclick="closeModal('simModal')" style="padding:4px 9px;">✕</button>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+        <span style="font-size:13px;font-weight:800;color:#1e293b;">想定的中率</span>
+        <b id="simProbVal" style="font-size:16px;color:#0f172a;">40%</b>
+      </div>
+      <input type="range" id="simProbRange" min="5" max="85" step="5" value="40" oninput="updateSim()">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <button type="button" class="mini-btn" onclick="setSimPreset('prob',20)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">20%</button>
+        <button type="button" class="mini-btn" onclick="setSimPreset('prob',30)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">30%</button>
+        <button type="button" class="mini-btn" onclick="setSimPreset('prob',40)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">40%</button>
+        <button type="button" class="mini-btn" onclick="setSimPreset('prob',50)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">50%</button>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+        <span style="font-size:13px;font-weight:800;color:#1e293b;">想定オッズ</span>
+        <b id="simOddsVal" style="font-size:16px;color:#0f172a;">4.0倍</b>
+      </div>
+      <input type="range" id="simOddsRange" min="1.2" max="20.0" step="0.1" value="4.0" oninput="updateSim()">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <button type="button" class="mini-btn" onclick="setSimPreset('odds',2.5)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">2.5倍</button>
+        <button type="button" class="mini-btn" onclick="setSimPreset('odds',4.0)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">4.0倍</button>
+        <button type="button" class="mini-btn" onclick="setSimPreset('odds',6.0)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">6.0倍</button>
+        <button type="button" class="mini-btn" onclick="setSimPreset('odds',10.0)" style="border-radius:999px;padding:6px 0;font-weight:700;background:#fff;">10倍</button>
+      </div>
+    </div>
+    <div id="simGapLine" style="text-align:center;font-size:13px;font-weight:700;color:#1e293b;margin:12px 0 8px;padding:6px 8px;background:#f8fafc;border-radius:8px;">世間の目安 20.0% 自分との差 +20.0%</div>
+    <div style="padding:20px 8px 0 42px;margin-top:4px;user-select:none;">
+      <div id="tycheFeelPlot" style="position:relative;height:122px;border-bottom:1px solid #cbd5e1;display:flex;align-items:stretch;justify-content:space-around;padding:0 14px;">
+        <div style="position:absolute;left:-42px;top:-6px;bottom:-6px;width:36px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;line-height:12px;color:#64748b;text-align:right;font-weight:600;">
+          <span>200円</span><span>150円</span><span>100円</span><span>50円</span><span>0円</span>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:50%;border-top:2px dashed #475569;pointer-events:none;"></div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:68px;z-index:1;">
+          <span id="simBarMyVal" style="font-size:11px;font-weight:800;color:#2563eb;line-height:1.2;margin-bottom:4px;white-space:nowrap;">160円</span>
+          <div id="simBarMy" style="flex:none;width:46px;height:80%;background:#2563eb;border-radius:5px 5px 0 0;transition:height .15s,background .15s;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:68px;z-index:1;">
+          <span id="simBarMktVal" style="font-size:11px;font-weight:700;color:#be123c;line-height:1.2;margin-bottom:4px;white-space:nowrap;">80円</span>
+          <div id="simBarMkt" style="flex:none;width:46px;height:40%;background:#db657b;border-radius:5px 5px 0 0;transition:height .15s,background .15s;"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-around;padding:4px 14px 0;font-size:11px;font-weight:700;color:#475569;text-align:center;">
+        <span style="width:68px;">自分の感覚</span><span style="width:68px;">世間水準</span>
+      </div>
+    </div>
+    <div id="simVerdict" style="margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;background:#eff6ff;color:#1d4ed8;">✅ 100円ライン突破（期待値 +60円 / 妙味あり）</div>
+  </div>
+</div>
+</div>
+<div class="tyche-guide-box">
+  <button class="sb-btn" onclick="openModal('basicHelpModal')">基本の使い方</button>
+  <div class="sb-ver">Ver.1.2 2026/12/01 update</div>
+  <button class="sb-btn" onclick="openModal('guideHelpModal')"><span>📖 使い方・データ作成ガイド</span><span class="new-pill">NEW!!</span></button>
+  <a class="sb-btn sb-btn-center" href="./notes.html">リリースノートはコチラ</a>
+</div>
+<div id="basicHelpModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="sec-title"><span>📘 TYCHE 基本の使い方（3ステップ）</span><button class="mini-btn" onclick="closeModal('basicHelpModal')">✕</button></div>
+    <div class="sub-txt mt-8"><b>① レース選別：</b>「お宝（穴サイン）」と「危険人気馬」を見て勝負レースをタップ。</div>
+    <div class="sub-txt mt-8"><b>② 印＆複合配分：</b>馬カードに印（◎○▲△☆）を付けると、防衛枠（元本回収）＋上振れ枠（目標回収）で100円単位に自動配分されるで。</div>
+    <div class="sub-txt mt-8"><b>③ トリガミ防止＆勝ち逃げ：</b>合成1.0倍未満や予算割れは赤字警告＋「トリガミ自動調整」で即除外。目標利益に達したら勝ち逃げロック！</div>
+  </div>
+</div>
+<div id="guideHelpModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="sec-title"><span>📖 使い方・データ作成ガイド</span><button class="mini-btn" onclick="closeModal('guideHelpModal')">✕</button></div>
+    <div class="sub-txt mt-8"><b>1. 貼付取込（テキスト）：</b>netkeibaの出馬表ページを全選択コピーして「貼付取込」へ貼るだけで馬名・単勝オッズを自動抽出。</div>
+    <div class="sub-txt mt-8"><b>2. 拡張機能JSON一括取込：</b>抽出ツール（netkeiba-extractor）で吐き出したJSON配列をそのまま「貼付取込」へ貼れば全レース一括反映。</div>
+    <div class="sub-txt mt-8"><b>3. URLパラメータ共有：</b><code>?src=JSONのURL</code> を付けて共有すれば、くがさんのiPadやスマホでも同じレースデータを即ロード可能。</div>
+    <div id="guideFallbackTools" style="margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;">
+      <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:8px;">🛠️ 手動・非常用データ取込（PC非稼働時・テスト用）</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="mini-btn" onclick="closeModal('guideHelpModal');openModal('pasteModal')">📋 貼付取込（テキスト/JSON）</button>
+        <button class="mini-btn" onclick="closeModal('guideHelpModal');openModal('urlModal')">🔗 外部JSON URL読込</button>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="bottom-nav">
+  <button class="nav-item active" id="navRaces" onclick="switchTab('races')">① レース一覧</button>
+  <button class="nav-item" id="navBet" onclick="switchTab('bet')">② 買い目作成</button>
+  <button class="nav-item" id="navPnl" onclick="switchTab('pnl')">③ 本日の収支</button>
+</nav>
+<script src="./js/engine.js"></script>
+<script src="./js/app.js"></script>
+
+<!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
+<div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+  <div class="modal-box" style="background:#ffffff;color:#0f172a;width:100%;max-width:440px;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div id="pnlModalTitle" style="font-size:19px;font-weight:900;margin-bottom:8px;">収支を入力</div>
+    <div id="pnlModalDesc" style="font-size:15px;color:#334155;margin-bottom:14px;line-height:1.5;">金額（円）を入力してください</div>
+    <input id="pnlModalInput" type="number" step="100" min="0" style="width:100%;font-size:22px;font-weight:900;padding:12px 14px;border:2px solid #0284c7;border-radius:10px;box-sizing:border-box;margin-bottom:16px;" />
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button type="button" onclick="cancelPnlModal()" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;cursor:pointer;">キャンセル</button>
+      <button type="button" onclick="submitPnlModal()" style="min-height:46px;padding:0 22px;font-size:16px;font-weight:800;border-radius:10px;border:none;background:#0284c7;color:#ffffff;cursor:pointer;">確定する</button>
+    </div>
+  </div>
+</div>
+
+<div id="raceResultModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+  <div class="modal-box" style="background:#ffffff;color:#0f172a;width:100%;max-width:460px;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div id="resModalTitle" style="font-size:19px;font-weight:900;margin-bottom:10px;">レース結果を入力</div>
+    <label style="display:block;font-size:14px;font-weight:700;color:#334155;margin-bottom:6px;">1〜3着の馬番（例：3,8,12）</label>
+    <input id="resTopInput" type="text" placeholder="例：3,8,12" style="width:100%;font-size:18px;font-weight:800;padding:10px 12px;border:2px solid #0284c7;border-radius:10px;box-sizing:border-box;margin-bottom:14px;" />
+    <label style="display:block;font-size:14px;font-weight:700;color:#334155;margin-bottom:6px;">払戻（単勝 / 馬連 / ワイド1枚目）</label>
+    <input id="resPayInput" type="text" placeholder="例：450 / 1280 / 340" style="width:100%;font-size:18px;font-weight:800;padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px;box-sizing:border-box;margin-bottom:18px;" />
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button type="button" onclick="cancelRaceResultModal()" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;cursor:pointer;">キャンセル</button>
+      <button type="button" onclick="submitRaceResultModal()" style="min-height:46px;padding:0 22px;font-size:16px;font-weight:800;border-radius:10px;border:none;background:#0284c7;color:#ffffff;cursor:pointer;">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- === 50代向け コース/騎手バッジ解説モーダル (UTF-8 No-BOM) === -->
+<div id="badgeHelpModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+  <div style="background:#ffffff;color:#0f172a;width:100%;max-width:460px;border-radius:16px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+      <div style="font-size:19px;font-weight:900;">画面の見方メモ</div>
+      <button type="button" onclick="closeBadgeHelpModal()" aria-label="閉じる" style="width:40px;height:40px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:20px;font-weight:900;cursor:pointer;line-height:1;">×</button>
+    </div>
+    <div style="font-size:15px;line-height:1.65;color:#1e293b;margin-bottom:14px;">
+      
+    </div>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.65;color:#334155;">
+      <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">今はここを中心に確認</div>
+      <div>・<b>レース一覧</b>：危険な人気馬の有無や穴サインの件数を確認</div>
+      <div>・<b>買い目作成</b>：オッズと印（◎○▲△☆消）を付けて防衛枠・上振れ枠を確認</div>
+      <div>・<b>本日の収支</b>：軍資金・収支・結果ログを記録</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" onclick="closeBadgeHelpModal()" style="min-height:44px;padding:0 22px;font-size:15px;font-weight:800;border-radius:10px;border:none;background:#0284c7;color:#ffffff;cursor:pointer;">わかった</button>
+  </div>
+</div> </div></div>
+    </div>
+    
+</body>
+</html>
