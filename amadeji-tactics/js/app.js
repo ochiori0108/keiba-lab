@@ -542,7 +542,7 @@ function renderSettlementScenarios(rows, used, horses) {
   const scenarios = [
     ["① 最小1点", single, "購入したうち1点だけが的中する着順での最小払戻"],
     ["② 1-2着系", topTwo, "3着が的中に絡まない着順で、単勝・馬連・馬単・ワイド1点を合算した最大払戻"],
-    ["③ 全券種総取り", allTypes, "3着馬が的中に絡む着順で、同時に当たる買い目を合算した最大払戻"]
+    ["③ 全券種総取り", allTypes, "3着馬が的中に絡む着順で、実際に同時成立しうる組み合わせで合算した最大払戻"]
   ];
   panel.innerHTML = `<h3>決着パターン別着地シミュレーション</h3>
     <div class="metric-grid">${scenarios.map(([title, payout, note]) => {
@@ -988,79 +988,3 @@ function closeBadgeHelpModal() {
   });
 })();
 /* === TYCHE NUM UNIT FORMATTER END === */
-
-/* === TYCHE JP VERDICT CARD START === */
-(function () {
-  function getJpVerdict(winEv, placeEv, ninki) {
-    if (winEv >= 2.0) return { label: "🔥 超お宝・期待値◎", cls: "verdict-gold", desc: "オッズに対して勝率期待値が大幅に上振れ" };
-    if (winEv >= 1.2) return { label: "✨ 妙味あり（狙い目）", cls: "verdict-good", desc: "回収期待値がプラス圏の美味しいオッズ" };
-    if (winEv >= 0.85 || placeEv >= 1.15) return { label: "⚖️ 適正・相手候補", cls: "verdict-fair", desc: "極端な割高感なし・ヒモや軸の相手向き" };
-    if (ninki && ninki <= 3) return { label: "⚠️ 危険な人気馬（妙味薄）", cls: "verdict-warn", desc: "人気先行でオッズと期待値が見合わない" };
-    return { label: "💤 妙味薄・見送り圏", cls: "verdict-low", desc: "期待値不足のため積極的には狙いづらい" };
-  }
-
-  function applyVerdictCards() {
-    // 「単勝EV」というラベルを持つ最小要素を起点に親カードを確実に取得
-    const labels = Array.from(document.querySelectorAll("*")).filter(el => el.children.length === 0 && (el.textContent || "").trim() === "単勝EV");
-    labels.forEach(lbl => {
-      // ◎ボタンを含む親（＝1頭分の馬カード全体）まで遡る
-      let card = lbl.parentElement;
-      while (card && card !== document.body && !(card.textContent || "").includes("◎")) {
-        card = card.parentElement;
-      }
-      if (!card || card === document.body || card.dataset.jpDone === "1") return;
-
-      const raw = (card.textContent || "").replace(/\s+/g, " ");
-      const mWinOdds   = raw.match(/単勝オッズ\s*([0-9.]+)\s*倍/);
-      const mWinEv     = raw.match(/単勝EV\s*([0-9.]+)/);
-      const mPlaceOdds = raw.match(/複勝オッズ\s*([0-9.]+)\s*倍/);
-      const mPlaceEv   = raw.match(/複勝EV\s*([0-9.]+)/);
-      const mNinki     = raw.match(/\((\d+)人気\)/);
-      if (!mWinEv) return;
-
-      const winEv     = parseFloat(mWinEv[1]);
-      const placeEv   = mPlaceEv ? parseFloat(mPlaceEv[1]) : 0;
-      const winOdds   = mWinOdds ? mWinOdds[1] : "-";
-      const placeOdds = mPlaceOdds ? mPlaceOdds[1] : "-";
-      const ninki     = mNinki ? parseInt(mNinki[1], 10) : 99;
-      const v         = getJpVerdict(winEv, placeEv, ninki);
-
-      // 右上の「〇位」をピンク枠「EV 〇.〇〇」へ変更
-      const rankEl = Array.from(card.querySelectorAll("*")).find(el => el.children.length === 0 && /^\d+位$/.test((el.textContent || "").trim()));
-      if (rankEl) {
-        rankEl.textContent = "EV " + winEv.toFixed(2);
-        rankEl.className = "tyche-ev-pink-pill" + (winEv < 1.0 ? " is-low" : "");
-      }
-
-      // 4マス入っている親コンテナ（単勝オッズ・単勝EV・複勝オッズ・複勝EVを全部含み、◎を含まない最外コンテナ）を置換
-      let grid = lbl.parentElement;
-      while (grid && grid.parentElement && !(grid.parentElement.textContent || "").includes("◎")) {
-        grid = grid.parentElement;
-      }
-      if (grid) {
-        grid.innerHTML =
-          '<div class="jp-verdict-box ' + v.cls + '">' +
-            '<div class="jp-verdict-main">' + v.label + '</div>' +
-            '<div class="jp-verdict-sub">' + v.desc + '</div>' +
-          '</div>' +
-          '<div class="jp-odds-strip">' +
-            '<span>単勝 <b>' + winOdds + '</b><small>倍</small></span>' +
-            '<span>複勝 <b>' + placeOdds + '</b><small>倍</small></span>' +
-          '</div>';
-      }
-
-      // 下の重複バッジ（「特注穴サイン」「危険な人気馬」）を消す
-      Array.from(card.querySelectorAll("*")).forEach(el => {
-        if (el.children.length === 0) {
-          const s = (el.textContent || "").trim();
-          if (s === "特注穴サイン" || s === "危険な人気馬") el.style.display = "none";
-        }
-      });
-
-      card.dataset.jpDone = "1";
-    });
-  }
-
-  setInterval(applyVerdictCards, 300);
-})();
-/* === TYCHE JP VERDICT CARD END === */

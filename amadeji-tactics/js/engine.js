@@ -207,3 +207,34 @@ function calculateBoardSettlements(rows, horses) {
   }
   return { single, topTwo, allTypes };
 }
+
+/* === TYCHE CO-HIT MAX PAYOUT START === */
+function calcCoHitMaxPayout(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return 0;
+  const horseSet = new Set();
+  rows.forEach(r => {
+    const nums = String(r.label || '').match(/\\d+/g) || [];
+    nums.forEach(n => horseSet.add(Number(n)));
+  });
+  const horses = Array.from(horseSet);
+  if (horses.length < 3) {
+    return rows.reduce((sum, r) => sum + (Number(r.payout) || 0), 0);
+  }
+  let maxSum = 0;
+  for (let i = 0; i < horses.length; i++) {
+    for (let j = i + 1; j < horses.length; j++) {
+      for (let k = j + 1; k < horses.length; k++) {
+        const top3 = new Set([horses[i], horses[j], horses[k]]);
+        const hitSum = rows.reduce((acc, r) => {
+          const nums = (String(r.label || '').match(/\\d+/g) || []).map(Number);
+          if (nums.length === 0) return acc;
+          const isHit = nums.every(n => top3.has(n));
+          return acc + (isHit ? (Number(r.payout) || 0) : 0);
+        }, 0);
+        if (hitSum > maxSum) maxSum = hitSum;
+      }
+    }
+  }
+  return maxSum;
+}
+/* === TYCHE CO-HIT MAX PAYOUT END === */
