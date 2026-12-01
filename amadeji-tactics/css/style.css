@@ -1,12 +1,12 @@
 :root {
-  --bg: #f4f3fa;
+  --bg: #eef6ff;
   --panel: #ffffff;
-  --board-mesh: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22360%22%20viewBox%3D%220%200%20520%20360%22%3E%3Cg%20opacity%3D%22.45%22%3E%3Cpath%20fill%3D%22%23fff%22%20fill-opacity%3D%22.24%22%20d%3D%22M0%2050%20140%200%2096%20130ZM96%20130%20214%2078%20262%20184ZM164%20285%20262%20184%20362%20258ZM390%20124%20520%2050%20472%20226Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23AFA5D1%22%20stroke-width%3D%22.8%22%20d%3D%22M0%2050%2096%20130%200%20270M0%2050%20140%200%20214%2078%20274%200M96%20130%20140%200M96%20130%20214%2078%20262%20184%2096%20130%20164%20285%200%20270M0%20270%20140%20360%20164%20285%20262%20184%20274%20360M214%2078%20390%20124%20424%2038%20274%200M424%2038%20520%2050%20390%20124%20262%20184%20362%20258%20164%20285%20274%20360%20362%20258%20472%20226%20390%20124%20362%20258%20424%20398M472%20226%20520%2050M472%20226%20520%20270%20424%20398%22%2F%3E%3Cg%20fill%3D%22%23ADA0D2%22%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22130%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%22214%22%20cy%3D%2278%22%20r%3D%221.45%22%2F%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22184%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22285%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22124%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%22424%22%20cy%3D%2238%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%22362%22%20cy%3D%22258%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22472%22%20cy%3D%22226%22%20r%3D%221.45%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --board-mesh: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22360%22%20viewBox%3D%220%200%20520%20360%22%3E%3Cg%20opacity%3D%22.32%22%3E%3Cpath%20fill%3D%22%23fff%22%20fill-opacity%3D%22.24%22%20d%3D%22M0%2050%20140%200%2096%20130ZM96%20130%20214%2078%20262%20184ZM164%20285%20262%20184%20362%20258ZM390%20124%20520%2050%20472%20226Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2399B2D4%22%20stroke-width%3D%22.8%22%20d%3D%22M0%2050%2096%20130%200%20270M0%2050%20140%200%20214%2078%20274%200M96%20130%20140%200M96%20130%20214%2078%20262%20184%2096%20130%20164%20285%200%20270M0%20270%20140%20360%20164%20285%20262%20184%20274%20360M214%2078%20390%20124%20424%2038%20274%200M424%2038%20520%2050%20390%20124%20262%20184%20362%20258%20164%20285%20274%20360%20362%20258%20472%20226%20390%20124%20362%20258%20424%20398M472%20226%20520%2050M472%20226%20520%20270%20424%20398%22%2F%3E%3Cg%20fill%3D%22%2395ACCD%22%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22130%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%22214%22%20cy%3D%2278%22%20r%3D%221.45%22%2F%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22184%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22285%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22124%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%22424%22%20cy%3D%2238%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%22362%22%20cy%3D%22258%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22472%22%20cy%3D%22226%22%20r%3D%221.45%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   --board-background:
-    radial-gradient(ellipse at 12% 10%, rgba(216, 204, 246, .55), transparent 50%),
-    radial-gradient(ellipse at 87% 28%, rgba(208, 226, 249, .62), transparent 53%),
-    radial-gradient(ellipse at 75% 90%, rgba(234, 220, 247, .42), transparent 51%),
-    linear-gradient(145deg, #f9faff 0%, #f3effb 58%, #f8faff 100%);
+    radial-gradient(ellipse at 12% 10%, rgba(255, 255, 255, .72), transparent 48%),
+    radial-gradient(ellipse at 87% 28%, rgba(194, 230, 251, .52), transparent 54%),
+    radial-gradient(ellipse at 25% 88%, rgba(229, 220, 249, .52), transparent 55%),
+    linear-gradient(145deg, #eef6ff 0%, #e0f2fe 57%, #edf2ff 100%);
   --glass-surface: rgba(255, 255, 255, 0.55);
   --glass-edge: rgba(255, 255, 255, 0.7);
   --sub: #f1ecfb;
@@ -447,7 +447,7 @@ body {
 }
 
 /* TYCHE dashboard hierarchy */
-.board-header { background: rgba(248, 247, 253, 0.84); border: 0; padding: 0; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.board-header { background: rgba(246, 250, 255, 0.84); border: 0; padding: 0; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .board-header-inner, .board-content { max-width: 1060px; margin-inline: auto; padding-inline: clamp(12px, 3vw, 24px); }
 .board-header-inner, .board-wordmark { display: flex; align-items: center; gap: 10px; }
 .board-header-inner { justify-content: space-between; min-height: 64px; }
