@@ -102,32 +102,32 @@ function buildResultPodiumHtml(r, rankedList) {
   const medals = [
     { icon: "🥇", bg: "#fff1f2", bd: "#fecdd3" },
     { icon: "🥈", bg: "#fffbeb", bd: "#fde68a" },
-    { icon: "🥉", bg: "#f0f9ff", bd: "#bae6fd" }
+    { icon: "🥉", bg: "var(--sub)", bd: "var(--accent-border)" }
   ];
   const cols = res.top3.slice(0, 3).map((uma, idx) => {
     const h = rankedList.find(x => x.umaban === uma) || { umaban: uma, name: uma + "番", pop: "-", aiRank: "-", mark: "" };
     const m = medals[idx];
     const rk = typeof h.aiRank === "number" ? h.aiRank : 99;
-    const rkBadgeStyle = rk === 1 ? "background:#e11d48;color:#fff;" : (rk <= 3 ? "background:#f97316;color:#fff;" : "background:#e2e8f0;color:#475569;");
-    const markTag = h.mark ? `<span style="margin-left:3px;font-weight:900;color:#0284c7;">(${h.mark})</span>` : "";
+    const rkBadgeStyle = rk === 1 ? "background:#e11d48;color:#fff;" : (rk <= 3 ? "background:#f97316;color:#fff;" : "background:var(--border);color:var(--text-secondary);");
+    const markTag = h.mark ? `<span style="margin-left:3px;font-weight:900;color:var(--accent);">(${h.mark})</span>` : "";
     return `<div style="background:${m.bg};border:1px solid ${m.bd};border-radius:12px;padding:10px 6px;text-align:center;min-width:0;">
       <div style="font-size:18px;line-height:1.1;margin-bottom:4px;">${m.icon}</div>
-      <div style="font-size:14px;font-weight:900;color:#0f172a;line-height:1.3;word-break:break-all;"><span style="display:inline-block;background:#0f172a;color:#fff;border-radius:999px;padding:0 6px;font-size:12px;margin-right:3px;">${h.umaban}</span>${h.name}</div>
-      <div style="font-size:12px;font-weight:700;color:#64748b;margin:3px 0 6px;">${h.pop !== "-" ? h.pop + "人気" : ""}${markTag}</div>
+      <div style="font-size:14px;font-weight:900;color:var(--text);line-height:1.3;word-break:break-all;"><span style="display:inline-block;background:var(--text);color:#fff;border-radius:999px;padding:0 6px;font-size:12px;margin-right:3px;">${h.umaban}</span>${h.name}</div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin:3px 0 6px;">${h.pop !== "-" ? h.pop + "人気" : ""}${markTag}</div>
       <span style="display:inline-block;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;${rkBadgeStyle}">予測${h.aiRank}位</span>
     </div>`;
   }).join("");
   const p = res.payouts || {};
   const payRows = [];
-  if (p.win) payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span><b style="color:#64748b;margin-right:8px;">単勝</b>${res.top3[0]}</span><b>${Number(p.win).toLocaleString()}円</b></div>`);
+  if (p.win) payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--surface-muted);"><span><b style="color:var(--muted);margin-right:8px;">単勝</b>${res.top3[0]}</span><b>${Number(p.win).toLocaleString()}円</b></div>`);
   if (Array.isArray(p.place) && p.place.length) {
-    p.place.forEach((val, k) => { if (val) payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span><b style="color:#64748b;margin-right:8px;">${k === 0 ? "複勝" : "  "}</b>${res.top3[k] || ""}</span><b>${Number(val).toLocaleString()}円</b></div>`); });
+    p.place.forEach((val, k) => { if (val) payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--surface-muted);"><span><b style="color:var(--muted);margin-right:8px;">${k === 0 ? "複勝" : "  "}</b>${res.top3[k] || ""}</span><b>${Number(val).toLocaleString()}円</b></div>`); });
   }
-  if (p.quinella) payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span><b style="color:#64748b;margin-right:8px;">馬連</b>${[res.top3[0], res.top3[1]].sort((a,b)=>a-b).join("-")}</span><b>${Number(p.quinella).toLocaleString()}円</b></div>`);
+  if (p.quinella) payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--surface-muted);"><span><b style="color:var(--muted);margin-right:8px;">馬連</b>${[res.top3[0], res.top3[1]].sort((a,b)=>a-b).join("-")}</span><b>${Number(p.quinella).toLocaleString()}円</b></div>`);
   if (Array.isArray(p.wide) && p.wide.length) {
-    p.wide.forEach((w, k) => { payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span><b style="color:#64748b;margin-right:8px;">${k === 0 ? "ワイド" : "   "}</b>${w}</span></div>`); });
+    p.wide.forEach((w, k) => { payRows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--surface-muted);"><span><b style="color:var(--muted);margin-right:8px;">${k === 0 ? "ワイド" : "   "}</b>${w}</span></div>`); });
   }
-  const payHtml = payRows.length ? `<div style="margin-top:8px;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;color:#0f172a;">${payRows.join("")}</div>` : "";
+  const payHtml = payRows.length ? `<div style="margin-top:8px;padding:6px 10px;background:#fff;border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--text);">${payRows.join("")}</div>` : "";
   return `<div style="margin-top:10px;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${cols}</div>${payHtml}</div>`;
 }
 function safeNormalize(r) {
@@ -274,10 +274,100 @@ function toggleBetType(t) {
   renderAll();
 }
 function toggleSort() {
+  const race = races[curIdx] || races[0];
+  if (!race) return;
   sortByRank = !sortByRank;
-  const b = document.getElementById("sortToggleBtn");
-  if (b) b.textContent = sortByRank ? "馬番順に切替" : "ランキング順に切替";
-  renderAll();
+  renderHorseRanking(safeEvaluate(race));
+}
+function renderHorseRanking(horses) {
+  const winEv = horse => horse.evWin ?? horse.p1 / 100 * horse.odds_win;
+  const byNumber = (a, b) => a.umaban - b.umaban;
+  const ranked = [...horses].sort((a, b) => (winEv(b) || 0) - (winEv(a) || 0) || byNumber(a, b));
+  const rankByNumber = new Map(ranked.map((horse, index) => [horse.umaban, index + 1]));
+  const shown = sortByRank ? ranked : [...horses].sort(byNumber);
+  const label = sortByRank ? "期待値順" : "馬番順";
+  const sortButton = document.getElementById("sortToggleBtn");
+  sortButton.dataset.order = sortByRank ? "ev" : "number";
+  sortButton.setAttribute("aria-label", "並び順を切り替え。現在は" + label);
+  document.getElementById("sortModeLabel").textContent = label;
+  document.getElementById("horseCards").innerHTML = shown.map(h => {
+    const rank = rankByNumber.get(h.umaban);
+    const cls = h.isTrap ? "is-trap" : (h.isGem ? "is-gem" : "");
+    const badges = [];
+    if (h.isTrap) badges.push('<span class="tag tag-danger">危険な人気馬</span>');
+    if (h.isGem) badges.push('<span class="tag tag-good">特注穴サイン</span>');
+    (h.tags || []).forEach(t => badges.push(`<span class="tag">${t}</span>`));
+    const marks = ["◎", "○", "▲", "△", "☆", "消"].map(m => `<button type="button" class="mk-btn ${h.mark === m ? "active" : ""}" aria-pressed="${h.mark === m}" onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
+    return `<article class="h-card ${cls}" data-horse-number="${h.umaban}">
+      <div class="h-main">
+        <span class="uma-no" aria-label="${h.umaban}番">${h.umaban}</span>
+        <div class="h-identity"><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""}（${h.pop}人気）</div></div>
+        <span class="rk-badge ${rank <= 3 ? "rk-" + rank : ""}">${rank}位</span>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><span>単勝オッズ</span><b>${h.odds_win.toFixed(1)}倍</b></div>
+        <div class="metric"><span>単勝EV</span><b class="metric-ev">${Number.isFinite(winEv(h)) ? winEv(h).toFixed(2) : "—"}</b></div>
+        <div class="metric"><span>複勝オッズ</span><b>${h.odds_place.toFixed(1)}倍</b></div>
+        <div class="metric"><span>複勝EV</span><b class="metric-ev">${Number.isFinite(h.evPlace) ? h.evPlace.toFixed(2) : "—"}</b></div>
+      </div>
+      ${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}
+      <div class="mark-row">${marks}</div>
+    </article>`;
+  }).join("");
+}
+function renderSettlementScenarios(rows, used, horses) {
+  const panel = document.getElementById("settlementScenarios");
+  panel.classList.toggle("hidden", !rows.length);
+  if (!rows.length) {
+    panel.innerHTML = "";
+    return;
+  }
+  const entries = rows.map(row => ({
+    ...row,
+    numbers: row.label.split(/[-→]/).map(Number),
+    payout: Math.round(row.stake * row.odds)
+  }));
+  const isTopTwoType = type => ["単勝", "馬連", "馬単"].includes(type);
+  const types = new Set(entries.map(row => row.type));
+  const numbers = horses.map(h => Number(h.umaban));
+  const placeCount = numbers.length >= 8 ? 3 : 2;
+  let topTwo = null;
+  let allTypes = null;
+  for (const first of numbers) for (const second of numbers) {
+    if (first === second) continue;
+    for (const third of numbers.length === 2 ? [null] : numbers) {
+      if (third === first || third === second) continue;
+      const finish = [first, second, third];
+      const hit = entries.filter(({type, numbers: picks}) => {
+        if (type === "単勝") return picks[0] === first;
+        if (type === "複勝") return finish.slice(0, placeCount).includes(picks[0]);
+        if (type === "馬連") return picks.includes(first) && picks.includes(second);
+        if (type === "馬単") return picks[0] === first && picks[1] === second;
+        if (type === "3連単") return picks.every((num, i) => num === finish[i]);
+        return (type === "ワイド" || type === "3連複") && picks.every(num => finish.includes(num));
+      });
+      const topPayout = hit.reduce((sum, row) => sum + (isTopTwoType(row.type) ? row.payout : 0), 0);
+      if (topPayout) topTwo = Math.max(topTwo ?? 0, topPayout);
+      if (new Set(hit.map(row => row.type)).size === types.size) {
+        allTypes = Math.max(allTypes ?? 0, hit.reduce((sum, row) => sum + row.payout, 0));
+      }
+    }
+  }
+  const scenarios = [
+    ["① 最小1点", Math.min(...entries.map(row => row.payout)), "1点的中を仮定した最低払戻"],
+    ["② 1-2着系", topTwo, "単勝・馬連・馬単の同時的中で最大"],
+    ["③ 全券種総取り", allTypes, "購入した各券種が同じ着順で的中した場合の最大"]
+  ];
+  panel.innerHTML = `<h3>決着パターン別着地シミュレーション</h3>
+    <div class="metric-grid">${scenarios.map(([title, payout, note]) => {
+      const net = payout === null ? null : payout - used;
+      return `<article class="scenario-card">
+        <div class="scenario-heading"><h4>${title}</h4><span class="tag ${net === null ? "" : net < 0 ? "tag-danger" : "tag-good"}">${net === null ? "該当なし" : net < 0 ? "元本割れ" : net === 0 ? "収支均衡" : "プラス"}</span></div>
+        <p>${note}</p>
+        <div class="metric-grid"><div class="metric"><span>想定払戻</span><b>${payout === null ? "—" : payout.toLocaleString() + "円"}</b></div>
+        <div class="metric"><span>想定収支</span><b>${net === null ? "—" : (net > 0 ? "+" : "") + net.toLocaleString() + "円"}</b></div></div>
+      </article>`;
+    }).join("")}</div>`;
 }
 function setPlace(p) { curPlace = p; renderAll(); }
 function toggleHot() { onlyHot = !onlyHot; renderAll(); }
@@ -293,6 +383,10 @@ function renderAll() {
   const lockEl = document.getElementById("hdrLock");
   lockEl.textContent = isWinStopped ? "勝ち逃げ達成" : "稼働中";
   lockEl.className = isWinStopped ? "lock-pill stopped" : "lock-pill";
+  const goalPercent = winStop > 0 ? Math.round(Math.max(0, netPnl) / winStop * 100) : null;
+  document.getElementById("goalProgress").value = Math.min(goalPercent ?? 0, 100);
+  document.getElementById("goalPercent").textContent = goalPercent === null ? "—" : goalPercent + "%";
+  document.getElementById("goalAmount").textContent = winStop > 0 ? "目標 +" + winStop.toLocaleString() + "円" : "目標未設定";
   const preferredOrder = ["中山", "阪神", "中京", "東京", "京都", "新潟", "福島", "小倉", "札幌", "函館"];
   const presentPlaces = [...new Set(races.map(r => r.place).filter(Boolean))];
   const sortedPlaces = [...preferredOrder.filter(p => presentPlaces.includes(p)), ...presentPlaces.filter(p => !preferredOrder.includes(p))];
@@ -310,72 +404,31 @@ function renderAll() {
     const gems = hs.filter(x => x.isGem).length;
     if (onlyHot && gems === 0) return "";
     const isSel = i === curIdx;
-    const bg = isSel ? "#f0f9ff" : "#ffffff";
-    const bd = isSel ? "2px solid #0284c7" : "1px solid #cbd5e1";
-    const jIcon = gems >= 2 ? "🔥" : (gems === 1 ? "✨" : "－");
-    const jTitle = gems >= 2 ? "激アツ" : (gems === 1 ? "妙味あり" : "見送り");
-    const jStyle = gems >= 2 ? "background:#ffe4e6;color:#e11d48;border:1px solid #fecdd3;" : (gems === 1 ? "background:#e0f2fe;color:#0284c7;border:1px solid #bae6fd;" : "background:#f1f5f9;color:#94a3b8;border:1px solid #e2e8f0;");
-    const trapBoxStyle = traps > 0 ? "background:#fff1f2;border:1px solid #fecdd3;color:#be123c;" : "background:#f8fafc;border:1px solid #e2e8f0;color:#475569;";
-    const gemBoxStyle = gems > 0 ? "background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;" : "background:#f8fafc;border:1px solid #e2e8f0;color:#475569;";
-    return `<div onclick="pickRace(${i})" style="background:${bg};border:${bd};border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,0.04);cursor:pointer;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:2px;">${r.time || ""} ${r.course ? "・" + r.course : ""}</div>
-          <div style="font-size:17px;font-weight:900;color:#0f172a;line-height:1.3;">${r.race_name}</div>
-        </div>
-        <div title="${jTitle}" style="width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;${jStyle}">${jIcon}</div>
-      </div>
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-          <span class="rank-sq rank-${top.course_rank}" style="flex-shrink:0;">ｺｰｽ<b>${top.course_rank}</b></span>
-          <span class="rank-sq rank-${top.jockey_rank}" style="flex-shrink:0;">騎手<b>${top.jockey_rank}</b></span>
-          <div style="min-width:0;">
-            <div style="font-size:11px;font-weight:700;color:#64748b;">AI評価 1位</div>
-            <div style="font-size:16px;font-weight:900;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${top.umaban}. ${top.name}</div>
-          </div>
-        </div>
-        <div style="text-align:right;flex-shrink:0;">
-          <div style="font-size:11px;font-weight:700;color:#64748b;">単勝目安</div>
-          <div style="font-size:16px;font-weight:900;color:#0284c7;">${top.odds_win.toFixed(1)}倍</div>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div style="border-radius:10px;padding:8px 10px;${trapBoxStyle}">
-          <div style="font-size:11px;font-weight:700;opacity:0.85;">危険な人気馬</div>
-          <div style="font-size:15px;font-weight:900;margin-top:2px;">${traps > 0 ? "⚠️ " + traps + "頭 あり" : "なし（堅調）"}</div>
-        </div>
-        <div style="border-radius:10px;padding:8px 10px;${gemBoxStyle}">
-          <div style="font-size:11px;font-weight:700;opacity:0.85;">お宝穴サイン</div>
-          <div style="font-size:15px;font-weight:900;margin-top:2px;">${gems > 0 ? "💎 " + gems + "頭 該当" : "0頭"}</div>
-        </div>
-      </div>
-    </div>`;
+    const status = gems >= 2 ? "激アツ" : (gems === 1 ? "妙味あり" : "見送り");
+    return `<button type="button" class="race-card${isSel ? " is-selected" : ""}" onclick="pickRace(${i})">
+      <span class="race-heading">
+        <span><span class="eyebrow">${r.time || ""}${r.course ? " ・ " + r.course : ""}</span><strong class="race-name">${r.race_name}</strong></span>
+        <span class="tag ${gems ? "tag-good" : "tag-neutral"}">${status}</span>
+      </span>
+      <span class="race-pick">
+        <span><span class="eyebrow">AI評価 1位</span><strong>${top.umaban}. ${top.name}</strong></span>
+        <span class="race-pick-odds"><span class="eyebrow">単勝目安</span><strong>${top.odds_win.toFixed(1)}<small>倍</small></strong></span>
+      </span>
+      <span class="race-signals">
+        <span class="tag ${traps ? "tag-danger" : "tag-neutral"}">危険な人気馬 ${traps}頭</span>
+        <span class="tag ${gems ? "tag-good" : "tag-neutral"}">お宝穴サイン ${gems}頭</span>
+      </span>
+    </button>`;
   }).join("");
   const race = races[curIdx] || races[0];
   const horses = safeEvaluate(race);
-  const rankedList = [...horses].sort((a, b) => {
-    const sa = (a.mark === "消" ? -999 : a.p2) + (a.isGem ? 12 : 0) - (a.isTrap ? 15 : 0);
-    const sb = (b.mark === "消" ? -999 : b.p2) + (b.isGem ? 12 : 0) - (b.isTrap ? 15 : 0);
-    return sb - sa;
-  });
-  rankedList.forEach((h, idx) => { h.aiRank = idx + 1; });
-  const displayHorses = sortByRank ? rankedList : [...horses].sort((a, b) => a.umaban - b.umaban);
   document.getElementById("betRaceName").textContent = race.race_name;
   document.getElementById("betRaceCourse").textContent = `${race.course || ""} (${horses.length}頭)`;
   document.getElementById("betRaceTags").innerHTML = (race.race_tags || []).map(t => `<span class="tag">${t}</span>`).join("");
   const byOdds = [...horses].sort((a, b) => a.odds_win - b.odds_win);
   const cw = document.getElementById("chaosWarn");
   if (cw) cw.classList.toggle("hidden", !(byOdds.filter(x => x.odds_win <= 5.0).length >= 3 && byOdds.slice(0, 3).every(x => x.mark === "消")));
-  document.getElementById("horseCards").innerHTML = displayHorses.map(h => {
-    const cls = h.isTrap ? "is-trap" : (h.isGem ? "is-gem" : "");
-    const rkCls = h.aiRank <= 3 ? `rk-${h.aiRank}` : "";
-    const badges = [];
-    if (h.isTrap) badges.push(`<span class="tag tag-danger">危険な人気馬</span>`);
-    if (h.isGem) badges.push(`<span class="tag tag-good">特注穴サイン</span>`);
-    (h.tags || []).forEach(t => badges.push(`<span class="tag">${t}</span>`));
-    const mks = ["◎", "○", "▲", "△", "☆", "消"].map(m => `<button class="mk-btn ${h.mark === m ? "active" : ""}" onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
-    return `<div class="h-card ${cls}"><div class="h-main"><div class="h-left"><span class="rk-badge ${rkCls}">${h.aiRank}位</span><span class="uma-no">${h.umaban}</span><span class="rank-sq rank-${h.course_rank}">ｺｰｽ<b>${h.course_rank}</b></span><span class="rank-sq rank-${h.jockey_rank}">騎手<b>${h.jockey_rank}</b></span><div><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""} (${h.pop}人気)</div></div></div><div class="h-odds">${h.odds_win.toFixed(1)}倍<small>複 ${h.odds_place.toFixed(1)}倍</small></div></div>${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}<div class="mark-row">${mks}</div></div>`;
-  }).join("");
+  renderHorseRanking(horses);
   document.getElementById("betTypeBar").innerHTML = betTypes.map(t => `<button class="type-btn ${activeTypes.includes(t) ? "active" : ""}" onclick="toggleBetType('${t}')">${t}</button>`).join("");
   const allPools = safePools(horses, axisMode);
   const orderedTypes = betTypes.filter(t => activeTypes.includes(t));
@@ -393,6 +446,7 @@ function renderAll() {
   const rBudget = Math.max(1000, parseInt((document.getElementById("raceBudgetInput") || {}).value || "5000", 10));
   if (!active.length) {
     lastAllocRows = [];
+    renderSettlementScenarios([], 0, horses);
     document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-warn">下のランキング1位・2位…に印（◎○▲）を付けると買い目と配分が出るで</div>`;
     document.getElementById("outSynOdds").textContent = "-";
     document.getElementById("outHitProb").textContent = "-";
@@ -427,6 +481,7 @@ function renderAll() {
     }
     while (used > rBudget && rows.some(r => r.stake > 100)) { rows.sort((a, b) => a.ev - b.ev); const t = rows.find(r => r.stake > 100); if (!t) break; t.stake -= 100; used -= 100; }
     lastAllocRows = rows;
+    renderSettlementScenarios(rows, used, horses);
     const hasRowTorigami = rows.some(r => Math.round(r.stake * r.odds) < used);
     const fixBtnHtml = (isSynTorigami || hasRowTorigami) ? ` <button class="mini-btn" onclick="autoFixTorigami()" style="background:#dc2626;color:#fff;border-color:#dc2626;margin-left:6px;">トリガミ自動調整</button>` : "";
     if (isSynTorigami || hasRowTorigami) {
@@ -436,73 +491,7 @@ function renderAll() {
     } else {
       document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-ok">投資OK：複合買い（${orderedTypes.join("＋")}）自動配分</div>`;
     }
-    let simPanel = document.getElementById("scenarioPayoutPanel");
-  if (!simPanel) {
-    const tblEl = document.getElementById("allocTable")?.closest("table");
-    if (tblEl) {
-      simPanel = document.createElement("div");
-      simPanel.id = "scenarioPayoutPanel";
-      simPanel.style.cssText = "margin-top:12px;margin-bottom:4px;";
-      tblEl.insertAdjacentElement("afterend", simPanel);
-    }
-  }
-  if (simPanel && used > 0 && rows.length > 0) {
-    const byType = (t) => rows.filter(x => x.type === t).map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
-    const tTan = byType("単勝"), tFuku = byType("複勝"), tWide = byType("ワイド");
-    const tUmaren = byType("馬連"), tUmatan = byType("馬単"), tSanfuku = byType("3連複"), tSantan = byType("3連単");
-
-    const minRow = [...rows].sort((a, b) => (a.stake * a.odds) - (b.stake * b.odds))[0];
-    const p1 = minRow ? Math.round(minRow.stake * minRow.odds) : 0;
-    const t1Name = minRow ? `${minRow.type} 1点だけ的中` : "最小1点的中";
-
-    const midTypes = ["単勝", "複勝", "ワイド", "馬連", "馬単"].filter(t => rows.some(r => r.type === t));
-    const p2 = (tTan[0] || 0)
-             + tFuku.slice(0, 2).reduce((s, v) => s + v, 0)
-             + (tWide[0] || 0)
-             + (tUmaren[0] || 0)
-             + (tUmatan[0] || 0);
-    const t2Name = midTypes.length ? `${midTypes.join(" ＋ ")} 的中` : "1-2着系 的中";
-
-    const allTypes = ["単勝", "複勝", "ワイド", "馬連", "馬単", "3連複", "3連単"].filter(t => rows.some(r => r.type === t));
-    const p3 = (tTan[0] || 0)
-             + tFuku.slice(0, 3).reduce((s, v) => s + v, 0)
-             + tWide.slice(0, 3).reduce((s, v) => s + v, 0)
-             + (tUmaren[0] || 0)
-             + (tUmatan[0] || 0)
-             + (tSanfuku[0] || 0)
-             + (tSantan[0] || 0);
-    const t3Name = allTypes.length ? `${allTypes.join(" ＋ ")} 総取り` : "全券種 総取り";
-
-    const card = (step, title, sub, val) => {
-      if (val <= 0) return "";
-      const pct = Math.round((val / used) * 100);
-      const isOk = pct >= 100;
-      const bg = isOk ? "#eff6ff" : "#fff1f2";
-      const bd = isOk ? "#bfdbfe" : "#fecdd3";
-      const col = isOk ? "#1d4ed8" : "#be123c";
-      const badgeBg = isOk ? "#dbeafe" : "#ffe4e6";
-      return `<div style="background:${bg};border:1.5px solid ${bd};border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div>
-          <div style="font-size:13px;font-weight:800;color:#0f172a;">${step} ${title}</div>
-          <div style="font-size:11px;color:#475569;margin-top:2px;">${sub}</div>
-        </div>
-        <div style="text-align:right;flex-shrink:0;">
-          <div style="font-size:18px;font-weight:900;color:${col};line-height:1.2;">${val.toLocaleString()}円</div>
-          <span style="display:inline-block;margin-top:3px;padding:2px 8px;border-radius:999px;background:${badgeBg};color:${col};font-size:12px;font-weight:800;">回収率 ${pct}%</span>
-        </div>
-      </div>`;
-    };
-
-    simPanel.innerHTML = `
-      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">📊 決着パターン別 着地シミュレーション（投資 ${used.toLocaleString()}円）</div>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        ${card("①", t1Name, "一番安い買い目1点だけの最低ライン", p1)}
-        ${card("②", t2Name, "1-2着決着時の本線ライン", p2)}
-        ${card("③", t3Name, "1-2-3着パーフェクト決着時", p3)}
-      </div>
-    `;
-  }
-  document.getElementById("allocTable").innerHTML = rows.map(r => {
+    document.getElementById("allocTable").innerHTML = rows.map(r => {
       const retYen = Math.round(r.stake * r.odds);
       const isLow = retYen < used;
       const retHtml = isLow ? `<td style="color:#dc2626;background:#fef2f2;"><b>${retYen.toLocaleString()}円</b></td>` : `<td class="accent-txt"><b>${retYen.toLocaleString()}円</b></td>`;
@@ -526,24 +515,30 @@ function renderAll() {
       if (res.top3.slice(0, 3).includes(top1Uma)) placeHitCnt++;
     }
     const podiumHtml = buildResultPodiumHtml(r, rkList);
-    const bg = rec ? (rec.diff >= 0 ? "#f0f9ff" : "#fff1f2") : "#ffffff";
-    const bd = rec ? (rec.diff >= 0 ? "#7dd3fc" : "#fecdd3") : "#cbd5e1";
-    const badgeStyle = rec ? (rec.diff >= 0 ? "background:#0284c7;color:#fff;" : "background:#e11d48;color:#fff;") : (podiumHtml ? "background:#0f172a;color:#fff;" : "background:#f1f5f9;color:#64748b;");
+    const bd = rec ? (rec.diff >= 0 ? "var(--accent-border)" : "#fecdd3") : "var(--border-strong)";
+    const badgeStyle = rec ? (rec.diff >= 0 ? "background:var(--accent);color:#fff;" : "background:#e11d48;color:#fff;") : (podiumHtml ? "background:var(--text);color:#fff;" : "background:var(--surface-muted);color:var(--muted);");
     const badgeTxt = rec ? `${rec.diff >= 0 ? "+" : ""}${rec.diff.toLocaleString()}円` : (podiumHtml ? "結果確定" : "未確定");
-    return `<div style="background:${bg};border:1px solid ${bd};border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+    return `<div class="result-card" style="--result-accent:${bd};box-shadow:0 2px 8px rgba(15,23,42,0.04);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <div><div style="font-size:12px;font-weight:700;color:#64748b;">${r.time || ""} ${r.course || ""}</div><div style="font-size:17px;font-weight:900;color:#0f172a;line-height:1.3;">${r.race_name}</div></div>
+        <div><div style="font-size:12px;font-weight:700;color:var(--muted);">${r.time || ""} ${r.course || ""}</div><div style="font-size:17px;font-weight:900;color:var(--text);line-height:1.3;">${r.race_name}</div></div>
         <span style="font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;${badgeStyle}">${badgeTxt}</span>
       </div>
       ${podiumHtml}
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;">
-        <button type="button" onclick="inputRaceResult('${r.race_id}','${r.race_name}')" style="font-size:14px;font-weight:800;padding:10px 4px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;">🏆 結果入力</button>
-        <button type="button" onclick="recordPnl('${r.race_id}','${r.race_name}',1)" style="font-size:14px;font-weight:800;padding:10px 4px;border-radius:10px;border:1px solid #38bdf8;background:#e0f2fe;color:#0369a1;cursor:pointer;">🎯 的中</button>
-        <button type="button" onclick="recordPnl('${r.race_id}','${r.race_name}',-1)" style="font-size:14px;font-weight:800;padding:10px 4px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;">✕ ハズレ</button>
+        <button type="button" onclick="inputRaceResult('${r.race_id}','${r.race_name}')" style="font-size:14px;font-weight:800;padding:10px 4px;border-radius:10px;border:1px solid var(--border-strong);background:#fff;color:var(--text);cursor:pointer;">🏆 結果入力</button>
+        <button type="button" onclick="recordPnl('${r.race_id}','${r.race_name}',1)" style="font-size:14px;font-weight:800;padding:10px 4px;border-radius:10px;border:1px solid var(--accent-border);background:var(--accent-bg);color:var(--accent-deep);cursor:pointer;">🎯 的中</button>
+        <button type="button" onclick="recordPnl('${r.race_id}','${r.race_name}',-1)" style="font-size:14px;font-weight:800;padding:10px 4px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-muted);color:var(--text-secondary);cursor:pointer;">✕ ハズレ</button>
       </div>
     </div>`;
   }).join("");
-  const statBarHtml = doneCnt > 0 ? `<div style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;"><div style="border-right:1px solid #e2e8f0;"><div style="font-size:12px;font-weight:700;color:#64748b;">予測1位 1着的中</div><div style="font-size:18px;font-weight:900;color:#e11d48;">${winHitCnt}/${doneCnt} <span style="font-size:13px;color:#475569;">(${Math.round(winHitCnt/doneCnt*100)}%)</span></div></div><div><div style="font-size:12px;font-weight:700;color:#64748b;">予測1位 複勝圏</div><div style="font-size:18px;font-weight:900;color:#0284c7;">${placeHitCnt}/${doneCnt} <span style="font-size:13px;color:#475569;">(${Math.round(placeHitCnt/doneCnt*100)}%)</span></div></div></div>` : "";
+  const statBarHtml = doneCnt > 0 ? `<div class="performance-grid">${[
+    ["予測1位の勝率", winHitCnt], ["予測1位の複勝率", placeHitCnt]
+  ].map(([label, hits]) => {
+    const percent = Math.round(hits / doneCnt * 100);
+    return `<div class="performance-card"><span class="eyebrow">${label}</span>
+      <div class="performance-value"><b>${percent}%</b><span>${hits} / ${doneCnt} レース</span></div>
+      <progress class="board-progress" max="100" value="${percent}" aria-label="${label}"></progress></div>`;
+  }).join("")}</div>` : "";
   document.getElementById("raceResultList").innerHTML = statBarHtml + pnlCardsHtml;
 }
 function pickRace(i) { curIdx = i; selTickets.clear(); switchTab("bet"); renderAll(); }

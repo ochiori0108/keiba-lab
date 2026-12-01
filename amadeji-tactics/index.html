@@ -6,8 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TYCHE // 甘デジ戦術ボード</title>
-<link rel="manifest" href="./manifest.webmanifest?v=20261201.4">
-<link rel="stylesheet" href="./css/style.css?v=20261201.4">
+<meta name="theme-color" content="#2e1f8f">
+<link rel="manifest" href="./manifest.webmanifest?v=20261201.5">
+<link rel="stylesheet" href="./css/style.css?v=20261201.5">
 <style id="tycheHelpModalFixCss">
   #helpModal, [id*="helpModal"], [id*="HelpModal"] {
     align-items: center !important;
@@ -37,17 +38,29 @@
   <button class="sb-btn" onclick="openModal('guideHelpModal')"><span>📖 使い方・データ<br>作成ガイド</span><span class="new-pill">NEW!!</span></button>
   <a class="sb-btn sb-btn-center" href="./notes.html">リリースノートはコチラ</a>
 </aside>
-<header>
-  <div class="top-row">
-    <div class="brand">TYCHE // 戦術ボード</div>
-  </div>
-  <div class="bankroll-bar">
-    <div>軍資金 <b id="hdrBankroll">20,000円</b></div>
-    <div>収支 <b id="hdrPnl" class="pnl-zero">±0円</b></div>
-    <div id="hdrLock" class="lock-pill">稼働中</div>
+<header class="board-header">
+  <div class="board-header-inner">
+    <div class="board-wordmark">
+      <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 6-8m-4 0h4v4M4 21h16"/></svg></span>
+      <div><span class="brand-name">TYCHE</span><span class="brand-context">戦術ボード</span></div>
+    </div>
   </div>
 </header>
-<div class="container">
+<main class="container board-content">
+  <section class="funds-hero" aria-labelledby="fundsTitle">
+    <div class="funds-overview">
+      <div><h1 id="fundsTitle">現在の軍資金</h1><b id="hdrBankroll">20,000円</b></div>
+      <span id="hdrLock" class="lock-pill">稼働中</span>
+    </div>
+    <div class="funds-details">
+      <div class="funds-glass"><span>本日の収支</span><b id="hdrPnl" class="pnl-zero">±0円</b></div>
+      <div class="funds-glass goal-detail">
+        <div class="goal-heading"><label for="goalProgress">勝ち逃げ目標まで</label><b id="goalPercent">0%</b></div>
+        <progress id="goalProgress" class="board-progress" max="100" value="0"></progress>
+        <span id="goalAmount">目標 +5,000円</span>
+      </div>
+    </div>
+  </section>
   <div id="tabRaces">
     <div class="card">
       <div class="sec-title">
@@ -59,9 +72,9 @@
     </div>
   </div>
   <div id="tabBet" class="hidden">
-    <div class="card">
-      <div class="sec-title">
-        <div><b id="betRaceName">-</b> <span id="betRaceCourse" class="sub-txt"></span></div>
+    <div class="card bet-workspace">
+      <div class="sec-title bet-heading">
+        <div><h2 id="betRaceName">-</h2><span id="betRaceCourse" class="sub-txt"></span></div>
         <div>予算 <input type="number" id="raceBudgetInput" value="5000" step="500" min="1000" class="num-in" onchange="renderAll()"> 円</div>
       </div>
       <div class="tag-row" id="betRaceTags"></div>
@@ -85,19 +98,25 @@
         <thead><tr><th>枠 / 買い目</th><th>オッズ</th><th>配分額</th><th>想定払戻</th></tr></thead>
         <tbody id="allocTable"></tbody>
       </table>
+      <section id="settlementScenarios" class="settlement-scenarios hidden" aria-label="決着パターン別着地シミュレーション"></section>
       <button class="primary-btn full-btn mt-10" onclick="copyBetText()">📋 IPAT投票用メモをコピー</button>
     </div>
-    <div class="card">
-      <div class="sec-title">
-        <span>🏆 期待値ランキング（タップで印調整）</span>
-        <div class="util-btns">
-          <button class="mini-btn" id="sortToggleBtn" onclick="toggleSort()">馬番順に切替</button>
-          <button class="mini-btn" onclick="resetCurrentMarks()">↺ 印クリア</button>
+    <section class="ranking-section" aria-label="期待値ランキング">
+      <div class="rank-toolbar">
+        <h2>🏆 期待値ランキング</h2>
+        <div class="rank-actions">
+          <button type="button" class="mini-btn rank-control" id="sortToggleBtn" onclick="toggleSort()" aria-controls="horseCards" aria-label="並び順を切り替え。現在は期待値順">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h14M3 10h10M3 15h6"/></svg>
+            <span id="sortModeLabel">期待値順</span>
+          </button>
+          <button type="button" class="mini-btn rank-control" onclick="resetCurrentMarks()" aria-label="印をクリア" title="印をクリア">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.4 9a6.7 6.7 0 1 1 1.5 5.6"/></svg>
+          </button>
         </div>
       </div>
       <div id="chaosWarn" class="banner banner-warn hidden">⚠️ 上位人気3頭をすべて消しています（タテ目保険推奨）</div>
       <div id="horseCards"></div>
-    </div>
+    </section>
   </div>
   <div id="tabPnl" class="hidden">
     <div class="card">
@@ -111,7 +130,7 @@
       <button class="mini-btn full-btn mt-10" onclick="clearResults()">本日の収支履歴をリセット</button>
     </div>
   </div>
-</div>
+</main>
 <div id="pasteModal" class="modal hidden">
   <div class="modal-box">
     <div class="sec-title"><span>📋 iPhone Safari 出馬表コピペ取込</span><button class="mini-btn" onclick="closeModal('pasteModal')">✕</button></div>
@@ -148,8 +167,8 @@
     <div class="sub-txt mt-8"><b>1. 貼付取込（テキスト）：</b>netkeibaの出馬表ページを全選択コピーして「貼付取込」へ貼るだけで馬名・単勝オッズを自動抽出。</div>
     <div class="sub-txt mt-8"><b>2. 拡張機能JSON一括取込：</b>抽出ツール（netkeiba-extractor）で吐き出したJSON配列をそのまま「貼付取込」へ貼れば全レース一括反映。</div>
     <div class="sub-txt mt-8"><b>3. URLパラメータ共有：</b><code>?src=JSONのURL</code> を付けて共有すれば、くがさんのiPadやスマホでも同じレースデータを即ロード可能。</div>
-    <div id="guideFallbackTools" style="margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;">
-      <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:8px;">🛠️ 手動・非常用データ取込（PC非稼働時・テスト用）</div>
+    <div id="guideFallbackTools" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-strong);">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;">🛠️ 手動・非常用データ取込（PC非稼働時・テスト用）</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="mini-btn" onclick="closeModal('guideHelpModal');openModal('pasteModal')">📋 貼付取込（テキスト/JSON）</button>
         <button class="mini-btn" onclick="closeModal('guideHelpModal');openModal('urlModal')">🔗 外部JSON URL読込</button>
@@ -162,54 +181,54 @@
   <button class="nav-item" id="navBet" onclick="switchTab('bet')">② 買い目作成</button>
   <button class="nav-item" id="navPnl" onclick="switchTab('pnl')">③ 本日の収支</button>
 </nav>
-<script src="./js/engine.js?v=20261201.4"></script>
-<script src="./js/app.js?v=20261201.4"></script>
+<script src="./js/engine.js?v=20261201.5"></script>
+<script src="./js/app.js?v=20261201.5"></script>
 
 <!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
 <div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
-  <div class="modal-box" style="background:#ffffff;color:#0f172a;width:100%;max-width:440px;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+  <div class="modal-box" style="background:#ffffff;color:var(--text);width:100%;max-width:440px;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
     <div id="pnlModalTitle" style="font-size:19px;font-weight:900;margin-bottom:8px;">収支を入力</div>
-    <div id="pnlModalDesc" style="font-size:15px;color:#334155;margin-bottom:14px;line-height:1.5;">金額（円）を入力してください</div>
-    <input id="pnlModalInput" type="number" step="100" min="0" style="width:100%;font-size:22px;font-weight:900;padding:12px 14px;border:2px solid #0284c7;border-radius:10px;box-sizing:border-box;margin-bottom:16px;" />
+    <div id="pnlModalDesc" style="font-size:15px;color:var(--text-secondary);margin-bottom:14px;line-height:1.5;">金額（円）を入力してください</div>
+    <input id="pnlModalInput" type="number" step="100" min="0" style="width:100%;font-size:22px;font-weight:900;padding:12px 14px;border:2px solid var(--accent);border-radius:10px;box-sizing:border-box;margin-bottom:16px;" />
     <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button type="button" onclick="cancelPnlModal()" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;cursor:pointer;">キャンセル</button>
-      <button type="button" onclick="submitPnlModal()" style="min-height:46px;padding:0 22px;font-size:16px;font-weight:800;border-radius:10px;border:none;background:#0284c7;color:#ffffff;cursor:pointer;">確定する</button>
+      <button type="button" onclick="cancelPnlModal()" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-muted);color:var(--text);cursor:pointer;">キャンセル</button>
+      <button type="button" onclick="submitPnlModal()" style="min-height:46px;padding:0 22px;font-size:16px;font-weight:800;border-radius:10px;border:none;background:var(--accent);color:#ffffff;cursor:pointer;">確定する</button>
     </div>
   </div>
 </div>
 
 <div id="raceResultModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
-  <div class="modal-box" style="background:#ffffff;color:#0f172a;width:100%;max-width:460px;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+  <div class="modal-box" style="background:#ffffff;color:var(--text);width:100%;max-width:460px;border-radius:16px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
     <div id="resModalTitle" style="font-size:19px;font-weight:900;margin-bottom:10px;">レース結果を入力</div>
-    <label style="display:block;font-size:14px;font-weight:700;color:#334155;margin-bottom:6px;">1〜3着の馬番（例：3,8,12）</label>
-    <input id="resTopInput" type="text" placeholder="例：3,8,12" style="width:100%;font-size:18px;font-weight:800;padding:10px 12px;border:2px solid #0284c7;border-radius:10px;box-sizing:border-box;margin-bottom:14px;" />
-    <label style="display:block;font-size:14px;font-weight:700;color:#334155;margin-bottom:6px;">払戻（単勝 / 馬連 / ワイド1枚目）</label>
-    <input id="resPayInput" type="text" placeholder="例：450 / 1280 / 340" style="width:100%;font-size:18px;font-weight:800;padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px;box-sizing:border-box;margin-bottom:18px;" />
+    <label style="display:block;font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">1〜3着の馬番（例：3,8,12）</label>
+    <input id="resTopInput" type="text" placeholder="例：3,8,12" style="width:100%;font-size:18px;font-weight:800;padding:10px 12px;border:2px solid var(--accent);border-radius:10px;box-sizing:border-box;margin-bottom:14px;" />
+    <label style="display:block;font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">払戻（単勝 / 馬連 / ワイド1枚目）</label>
+    <input id="resPayInput" type="text" placeholder="例：450 / 1280 / 340" style="width:100%;font-size:18px;font-weight:800;padding:10px 12px;border:2px solid var(--border-strong);border-radius:10px;box-sizing:border-box;margin-bottom:18px;" />
     <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button type="button" onclick="cancelRaceResultModal()" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;cursor:pointer;">キャンセル</button>
-      <button type="button" onclick="submitRaceResultModal()" style="min-height:46px;padding:0 22px;font-size:16px;font-weight:800;border-radius:10px;border:none;background:#0284c7;color:#ffffff;cursor:pointer;">保存する</button>
+      <button type="button" onclick="cancelRaceResultModal()" style="min-height:46px;padding:0 18px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-muted);color:var(--text);cursor:pointer;">キャンセル</button>
+      <button type="button" onclick="submitRaceResultModal()" style="min-height:46px;padding:0 22px;font-size:16px;font-weight:800;border-radius:10px;border:none;background:var(--accent);color:#ffffff;cursor:pointer;">保存する</button>
     </div>
   </div>
 </div>
 
 <!-- === 50代向け コース/騎手バッジ解説モーダル (UTF-8 No-BOM) === -->
 <div id="badgeHelpModal" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
-  <div style="background:#ffffff;color:#0f172a;width:100%;max-width:460px;border-radius:16px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
+  <div style="background:#ffffff;color:var(--text);width:100%;max-width:460px;border-radius:16px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.25);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
       <div style="font-size:19px;font-weight:900;">画面の見方メモ</div>
-      <button type="button" onclick="closeBadgeHelpModal()" aria-label="閉じる" style="width:40px;height:40px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:20px;font-weight:900;cursor:pointer;line-height:1;">×</button>
+      <button type="button" onclick="closeBadgeHelpModal()" aria-label="閉じる" style="width:40px;height:40px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-muted);color:var(--text);font-size:20px;font-weight:900;cursor:pointer;line-height:1;">×</button>
     </div>
-    <div style="font-size:15px;line-height:1.65;color:#1e293b;margin-bottom:14px;">
+    <div style="font-size:15px;line-height:1.65;color:var(--text);margin-bottom:14px;">
       
     </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.65;color:#334155;">
-      <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">今はここを中心に確認</div>
+    <div style="background:var(--surface-muted);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.65;color:var(--text-secondary);">
+      <div style="font-weight:800;color:var(--text);margin-bottom:6px;">今はここを中心に確認</div>
       <div>・<b>レース一覧</b>：危険な人気馬の有無や穴サインの件数を確認</div>
       <div>・<b>買い目作成</b>：オッズと印（◎○▲△☆消）を付けて防衛枠・上振れ枠を確認</div>
       <div>・<b>本日の収支</b>：軍資金・収支・結果ログを記録</div>
     </div>
     <div style="display:flex;justify-content:flex-end;">
-      <button type="button" onclick="closeBadgeHelpModal()" style="min-height:44px;padding:0 22px;font-size:15px;font-weight:800;border-radius:10px;border:none;background:#0284c7;color:#ffffff;cursor:pointer;">わかった</button>
+      <button type="button" onclick="closeBadgeHelpModal()" style="min-height:44px;padding:0 22px;font-size:15px;font-weight:800;border-radius:10px;border:none;background:var(--accent);color:#ffffff;cursor:pointer;">わかった</button>
   </div>
 </div> </div></div>
     </div>
