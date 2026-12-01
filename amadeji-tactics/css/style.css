@@ -1184,3 +1184,56 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   opacity: 0.85;
 }
 /* === TYCHE COMPACT METRIC NUM END === */
+/* === TYCHE JP VERDICT CSS START === */
+.tyche-ev-pink-pill {
+  background: linear-gradient(135deg, #ff3b8d 0%, #f01e76 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 3px 10px rgba(240, 30, 118, 0.30) !important;
+  font-weight: 800 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+}
+.tyche-ev-pink-pill.is-low {
+  background: #f3e8ef !important;
+  color: #9e4770 !important;
+  border: 1px solid #f2bfd7 !important;
+  box-shadow: none !important;
+}
+.jp-verdict-box {
+  grid-column: 1 / -1;
+  padding: 9px 12px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+.jp-verdict-main {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.jp-verdict-sub {
+  font-size: 0.74rem;
+  opacity: 0.82;
+  margin-top: 2px;
+}
+.jp-verdict-box.verdict-gold { background: linear-gradient(135deg, #fff0f7 0%, #f3ecff 100%); color: #8c1d58; border: 1px solid #f7c6df; }
+.jp-verdict-box.verdict-good { background: linear-gradient(135deg, #eef6ff 0%, #f2efff 100%); color: #2d387a; border: 1px solid #d5e2ff; }
+.jp-verdict-box.verdict-fair { background: #f6f7fb; color: #3d4466; border: 1px solid #e4e7f2; }
+.jp-verdict-box.verdict-warn { background: #fff3f3; color: #a82835; border: 1px solid #f7c8cd; }
+.jp-verdict-box.verdict-low  { background: #f7f7fa; color: #6e738c; border: 1px solid #e8e9f0; }
+
+.jp-odds-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: #495073;
+  padding: 2px 4px;
+}
+.jp-odds-strip b {
+  font-size: 1.08rem;
+  color: #1f2547;
+  margin-left: 3px;
+}
+/* === TYCHE JP VERDICT CSS END === */
