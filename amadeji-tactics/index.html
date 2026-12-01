@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TYCHE // 甘デジ戦術ボード</title>
 <meta name="theme-color" content="#2e1f8f">
-<link rel="manifest" href="./manifest.webmanifest?v=20261201.9">
-<link rel="stylesheet" href="./css/style.css?v=20261201.9">
+<link rel="manifest" href="./manifest.webmanifest?v=20261201.10">
+<link rel="stylesheet" href="./css/style.css?v=20261201.10">
 <style id="tycheHelpModalFixCss">
   #helpModal, [id*="helpModal"], [id*="HelpModal"] {
     align-items: center !important;
@@ -48,7 +48,7 @@
   </div>
 </header>
 <main class="container board-content">
-  <section class="funds-hero" aria-labelledby="fundsTitle">
+  <section id="fundsHero" class="funds-hero" aria-labelledby="fundsTitle">
     <div class="funds-overview">
       <div><h1 id="fundsTitle">現在の軍資金</h1><b id="hdrBankroll">20,000円</b></div>
       <span id="hdrLock" class="lock-pill">稼働中</span>
@@ -73,11 +73,18 @@
     <div id="raceMatrix"></div>
   </div>
   <div id="tabBet" class="hidden">
-    <div class="card bet-workspace">
-      <div class="sec-title bet-heading">
+    <section class="bet-sticky" aria-labelledby="betRaceName">
+      <div class="bet-heading">
         <div><h2 id="betRaceName">-</h2><span id="betRaceCourse" class="sub-txt"></span></div>
         <label class="bet-budget">予算 <input type="number" id="raceBudgetInput" value="5000" step="500" min="1000" class="num-in" onchange="renderAll()"> 円</label>
       </div>
+      <div class="bet-kpis" aria-label="買い目の指標">
+        <div><span>合成オッズ</span><b id="outSynOdds">-</b></div>
+        <div><span>複合的中率</span><b id="outHitProb">-</b></div>
+        <div><span>想定回収</span><b id="outTargetRet">-</b></div>
+      </div>
+    </section>
+    <div class="card bet-workspace">
       <div class="tag-row" id="betRaceTags"></div>
       <div class="ctrl-strip">
         <div class="toggle-group">
@@ -94,15 +101,13 @@
         <div id="dynamicPools"></div>
       </details>
       <div id="betJudgeBanner"></div>
-      <div class="summary-3">
-        <div><span>合成オッズ</span><b id="outSynOdds">-</b></div>
-        <div><span>複合的中率</span><b id="outHitProb">-</b></div>
-        <div><span>想定回収</span><b id="outTargetRet" class="accent-txt">-</b></div>
-      </div>
-      <table>
-        <thead><tr><th>枠 / 買い目</th><th>オッズ</th><th>配分額</th><th>想定払戻</th></tr></thead>
-        <tbody id="allocTable"></tbody>
-      </table>
+      <section class="allocation" aria-label="買い目配分">
+        <ul id="allocationList" class="allocation-list"></ul>
+        <footer class="allocation-total">
+          <span>合計（予算 <b id="allocationBudget">5,000円</b>）</span>
+          <span>配分合計 <b id="allocationUsed">0円</b></span>
+        </footer>
+      </section>
       <section id="settlementScenarios" class="settlement-scenarios hidden" aria-label="決着パターン別着地シミュレーション"></section>
       <button class="primary-btn full-btn mt-10" onclick="copyBetText()">📋 IPAT投票用メモをコピー</button>
     </div>
@@ -232,8 +237,8 @@
   <p id="valueCheckStatus" class="value-check-status" role="status"></p>
 </dialog>
 
-<script src="./js/engine.js?v=20261201.9"></script>
-<script src="./js/app.js?v=20261201.9"></script>
+<script src="./js/engine.js?v=20261201.10"></script>
+<script src="./js/app.js?v=20261201.10"></script>
 
 <!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
 <div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">

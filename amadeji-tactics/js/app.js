@@ -592,6 +592,28 @@ function renderSettlementScenarios(rows, used, horses) {
 }
 function setPlace(p) { curPlace = p; renderAll(); }
 function toggleHot() { onlyHot = !onlyHot; renderAll(); }
+function renderAllocationList(rows, budget, used) {
+  document.getElementById("allocationList").innerHTML = rows.map(row => {
+    const payout = Math.round(row.stake * row.odds);
+    const underTotal = payout < used;
+    return `<li class="allocation-ticket${underTotal ? " is-under-total" : ""}">
+      <div class="allocation-pick">
+        <div class="allocation-meta"><span class="tag">${row.role}</span><span>${row.odds.toFixed(1)}倍</span></div>
+        <strong>${row.type} ${row.label}</strong>
+      </div>
+      <div class="allocation-money">
+        <dl class="allocation-amounts">
+          <dt>配分額</dt><dd>${yen(row.stake)}</dd>
+          <dt>想定払戻</dt><dd class="allocation-payout">→ ${yen(payout)}</dd>
+        </dl>
+        ${underTotal ? '<div class="allocation-warning">総投資額割れ</div>' : ""}
+      </div>
+    </li>`;
+  }).join("");
+  document.getElementById("allocationBudget").textContent = yen(budget);
+  document.getElementById("allocationUsed").textContent = yen(used);
+}
+
 function renderAll() {
   if (!races.length) return;
   const betTypes = (typeof ALL_BET_TYPES !== "undefined" && Array.isArray(ALL_BET_TYPES)) ? ALL_BET_TYPES : ["ワイド", "3連複", "馬連", "単勝"];
@@ -673,10 +695,12 @@ function renderAll() {
     lastAllocRows = [];
     renderSettlementScenarios([], 0, horses);
     document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-warn">下のランキング1位・2位…に印（◎○▲）を付けると買い目と配分が出るで</div>`;
-    document.getElementById("outSynOdds").textContent = "-";
+    const synEl = document.getElementById("outSynOdds");
+    synEl.textContent = "-";
+    synEl.classList.remove("bet-kpi-warning");
     document.getElementById("outHitProb").textContent = "-";
     showBoardNumber(document.getElementById("outTargetRet"), null, yen);
-    document.getElementById("allocTable").innerHTML = "";
+    renderAllocationList([], rBudget, 0);
     copyMemo = "";
   } else {
     const syn = 1 / active.reduce((a, b) => a + (1 / b.odds), 0);
@@ -685,11 +709,8 @@ function renderAll() {
     const tgtRet = Math.round(rBudget * Math.max(1.1, avgEv));
     const isSynTorigami = syn < 1.0;
     const synEl = document.getElementById("outSynOdds");
-    if (isSynTorigami) {
-      synEl.innerHTML = `<span style="color:#dc2626;font-weight:800;">${syn.toFixed(2)}倍</span><div style="font-size:10px;color:#dc2626;font-weight:700;line-height:1.2;">トリガミ警告（合成1.0倍未満）</div>`;
-    } else {
-      synEl.textContent = syn.toFixed(2) + "倍";
-    }
+    synEl.textContent = syn.toFixed(2) + "倍";
+    synEl.classList.toggle("bet-kpi-warning", isSynTorigami);
     document.getElementById("outHitProb").textContent = Math.round(hitP * 100) + "%";
     showBoardNumber(document.getElementById("outTargetRet"), tgtRet, yen);
     const defType = orderedTypes.length >= 2 ? orderedTypes[0] : null;
@@ -716,12 +737,7 @@ function renderAll() {
     } else {
       document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-ok">投資OK：複合買い（${orderedTypes.join("＋")}）自動配分</div>`;
     }
-    document.getElementById("allocTable").innerHTML = rows.map(r => {
-      const retYen = Math.round(r.stake * r.odds);
-      const isLow = retYen < used;
-      const retHtml = isLow ? `<td style="color:#dc2626;background:#fef2f2;"><b>${retYen.toLocaleString()}円</b></td>` : `<td class="accent-txt"><b>${retYen.toLocaleString()}円</b></td>`;
-      return `<tr><td><span class="tag">${r.role}</span> ${r.type} <b>${r.label}</b></td><td>${r.odds.toFixed(1)}倍</td><td><b>${r.stake.toLocaleString()}円</b></td>${retHtml}</tr>`;
-    }).join("") + `<tr><td colspan="2"><b>合計（予算 ${rBudget.toLocaleString()}円）</b></td><td><b>${used.toLocaleString()}円</b></td><td>-</td></tr>`;
+    renderAllocationList(rows, rBudget, used);
     copyMemo = "【TYCHE】" + race.race_name + " (" + orderedTypes.join("+") + ")\n" + rows.map(r => r.type + " " + r.label + " : " + r.stake + "円").join("\n") + "\n計 " + used + "円 (合成" + syn.toFixed(2) + "倍)";
   }
   document.getElementById("pnlAlert").innerHTML = isWinStopped ? `<div class="banner banner-warn">本日の勝ち逃げライン（+${winStop.toLocaleString()}円）に到達しました。無理な追加投資はストップ推奨。</div>` : `<div class="banner banner-ok">残り軍資金：${(bankroll + netPnl).toLocaleString()}円（目標まであと ${Math.max(0, winStop - netPnl).toLocaleString()}円）</div>`;
@@ -794,6 +810,10 @@ function setAxis(m) {
 }
 function togTicket(k) { selTickets.has(k) ? selTickets.delete(k) : selTickets.add(k); renderAll(); }
 function switchTab(t) {
+  const showBet = t === "bet";
+  const enteringBet = showBet && document.getElementById("tabBet").classList.contains("hidden");
+  document.getElementById("fundsHero").classList.toggle("hidden", showBet);
+  document.body.classList.toggle("bet-view", showBet);
   ["races", "bet", "pnl"].forEach(x => {
     const tab = document.getElementById("tab" + x[0].toUpperCase() + x.slice(1));
     const nav = document.getElementById("nav" + x[0].toUpperCase() + x.slice(1));
@@ -806,6 +826,7 @@ function switchTab(t) {
     if (nav) nav.classList.toggle("active", x === t);
     if (sb) sb.classList.toggle("active", x === t);
   });
+  if (enteringBet) window.scrollTo(0, 0);
 }
 function updateBankroll() {
   bankroll = parseInt(document.getElementById("totalBankrollInput").value || "20000", 10);
