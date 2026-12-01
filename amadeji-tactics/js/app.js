@@ -351,7 +351,7 @@ function revealBoardList(list, signature) {
   if (changed) revealBoardCards(list.children);
 }
 
-const pressSelector = "button:is(.mk-btn, .primary-btn, .p-tab, .type-btn, .t-btn, .nav-item, .sb-nav-item, .rank-control)";
+const pressSelector = "button:is(.mk-btn, .primary-btn, .p-tab, .type-btn, .t-btn, .nav-item, .sb-nav-item, .mini-btn, .sb-btn, .candidate-ticket, .race-card)";
 document.addEventListener("click", event => {
   const button = event.target.closest(pressSelector);
   if (reducedMotion.matches || !button || button.disabled) return;
