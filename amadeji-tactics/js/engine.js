@@ -169,7 +169,6 @@ function calculateBoardSettlements(rows, horses) {
     picks: row.label.split(/[-→]/).map(Number),
     payout: Math.round(row.stake * row.odds)
   }));
-  const types = new Set(entries.map(row => row.type));
   const horseNumbers = [...new Set(horses.map(horse => Number(horse.umaban)))];
   const placeCount = horseNumbers.length >= 8 ? 3 : 2;
   const topTwoTypes = new Set(["単勝", "馬連", "馬単", "ワイド"]);
@@ -200,8 +199,7 @@ function calculateBoardSettlements(rows, horses) {
       if (!thirdInvolved) {
         const payout = winners.reduce((total, row) => total + (topTwoTypes.has(row.type) ? row.payout : 0), 0);
         if (payout > 0) topTwo = Math.max(topTwo ?? 0, payout);
-      } else if (new Set(winners.map(row => row.type)).size === types.size
-        && winners.some(row => row.picks.includes(first)) && winners.some(row => row.picks.includes(second))) {
+      } else if (winners.length > 0) {
         const payout = winners.reduce((total, row) => total + row.payout, 0);
         allTypes = Math.max(allTypes ?? 0, payout);
       }

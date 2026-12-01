@@ -542,7 +542,7 @@ function renderSettlementScenarios(rows, used, horses) {
   const scenarios = [
     ["① 最小1点", single, "購入したうち1点だけが的中する着順での最小払戻"],
     ["② 1-2着系", topTwo, "3着が的中に絡まない着順で、単勝・馬連・馬単・ワイド1点を合算した最大払戻"],
-    ["③ 全券種総取り", allTypes, "1〜3着すべてが的中に絡み、購入した全券種が同じ着順で当たる最大払戻"]
+    ["③ 全券種総取り", allTypes, "3着馬が的中に絡む着順で、同時に当たる買い目を合算した最大払戻"]
   ];
   panel.innerHTML = `<h3>決着パターン別着地シミュレーション</h3>
     <div class="metric-grid">${scenarios.map(([title, payout, note]) => {
