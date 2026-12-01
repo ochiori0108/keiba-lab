@@ -279,6 +279,136 @@ function toggleSort() {
   sortByRank = !sortByRank;
   renderHorseRanking(safeEvaluate(race));
 }
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const numberMotions = new Map();
+const listSignatures = new WeakMap();
+const pressAnimations = new Set();
+const wholeNumber = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 0 });
+const yen = value => wholeNumber.format(value) + "円";
+const signedYen = value => (value > 0 ? "+" : "") + yen(value);
+const pnlYen = value => (value === 0 ? "+" : "") + signedYen(value);
+
+function stopNumberMotion(el) {
+  const motion = numberMotions.get(el);
+  if (motion) cancelAnimationFrame(motion.frame);
+  numberMotions.delete(el);
+}
+
+function showBoardNumber(el, target, format, from) {
+  const motion = numberMotions.get(el);
+  if (motion?.target === target && !reducedMotion.matches) return;
+  const current = from ?? (el.dataset.displayNumber === undefined ? null : Number(el.dataset.displayNumber));
+  stopNumberMotion(el);
+  const finalText = target === null ? "—" : format(target);
+  const finish = () => {
+    el.textContent = finalText;
+    if (target === null) delete el.dataset.displayNumber;
+    else el.dataset.displayNumber = target;
+    numberMotions.delete(el);
+  };
+  if (reducedMotion.matches || target === null || current === null || current === target || !el.getClientRects().length) {
+    finish();
+    return;
+  }
+
+  const exact = document.createElement("span");
+  exact.className = "motion-exact";
+  exact.textContent = finalText;
+  const visual = document.createElement("span");
+  visual.setAttribute("aria-hidden", "true");
+  visual.textContent = format(current);
+  el.dataset.displayNumber = current;
+  el.replaceChildren(visual, exact);
+  const started = performance.now();
+  const next = { target, finish, frame: 0 };
+  function step(now) {
+    const progress = Math.min((now - started) / 300, 1);
+    if (progress === 1 || reducedMotion.matches) {
+      finish();
+      return;
+    }
+    const value = current + (target - current) * (1 - (1 - progress) ** 3);
+    el.dataset.displayNumber = value;
+    visual.textContent = format(value);
+    next.frame = requestAnimationFrame(step);
+  }
+  numberMotions.set(el, next);
+  next.frame = requestAnimationFrame(step);
+}
+
+function revealBoardCards(cards) {
+  if (reducedMotion.matches) return;
+  [...cards].filter(card => card.getClientRects().length).forEach((card, index) => {
+    if (card.classList.contains("motion-rise")) return;
+    card.style.setProperty("--rise-delay", Math.min(index * 25, 300) + "ms");
+    card.classList.add("motion-rise");
+  });
+}
+
+function revealBoardList(list, signature) {
+  const changed = listSignatures.get(list) !== signature;
+  listSignatures.set(list, signature);
+  if (changed) revealBoardCards(list.children);
+}
+
+const pressSelector = "button:is(.mk-btn, .primary-btn, .p-tab, .type-btn, .t-btn, .nav-item, .sb-nav-item, .rank-control)";
+document.addEventListener("click", event => {
+  const button = event.target.closest(pressSelector);
+  if (reducedMotion.matches || !button || button.disabled) return;
+  const { left, top, width, height } = button.getBoundingClientRect();
+  if (!width || !height) return;
+  const x = event.detail ? event.clientX - left : width / 2;
+  const y = event.detail ? event.clientY - top : height / 2;
+  const layer = document.createElement("span");
+  layer.className = "motion-ripple";
+  layer.setAttribute("aria-hidden", "true");
+  Object.assign(layer.style, {
+    left: left + "px", top: top + "px", width: width + "px", height: height + "px",
+    borderRadius: getComputedStyle(button).borderRadius
+  });
+  layer.style.setProperty("--ripple-x", x + "px");
+  layer.style.setProperty("--ripple-y", y + "px");
+  layer.style.setProperty("--ripple-size", 2 * Math.hypot(width, height) + "px");
+  document.body.append(layer);
+  layer.addEventListener("animationend", () => layer.remove());
+  window.setTimeout(() => layer.remove(), 350);
+
+  // Ranking and filter actions can replace the tapped button during the same click.
+  const action = button.getAttribute("onclick");
+  requestAnimationFrame(() => {
+    if (reducedMotion.matches) return;
+    const next = button.isConnected ? button : [...document.querySelectorAll(pressSelector)]
+      .find(el => action && el.getAttribute("onclick") === action);
+    if (!next?.animate) return;
+    const spring = next.animate([
+      { scale: .96 }, { scale: 1 }
+    ], { duration: 260, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
+    pressAnimations.add(spring);
+    const forget = () => pressAnimations.delete(spring);
+    spring.finished.then(forget, forget);
+  });
+}, { capture: true, passive: true });
+
+function clearRise(el) {
+  el.classList.remove("motion-rise");
+  el.style.removeProperty("--rise-delay");
+}
+for (const type of ["animationend", "animationcancel"]) {
+  document.addEventListener(type, event => {
+    if (event.animationName === "board-rise") clearRise(event.target);
+  });
+}
+reducedMotion.addEventListener("change", () => {
+  if (!reducedMotion.matches) return;
+  numberMotions.forEach((motion, el) => {
+    stopNumberMotion(el);
+    motion.finish();
+  });
+  pressAnimations.forEach(animation => animation.cancel());
+  document.querySelectorAll(".motion-rise").forEach(clearRise);
+  document.querySelectorAll(".motion-ripple").forEach(el => el.remove());
+});
+
 function renderHorseRanking(horses) {
   const winEv = horse => horse.evWin ?? horse.p1 / 100 * horse.odds_win;
   const byNumber = (a, b) => a.umaban - b.umaban;
@@ -290,7 +420,11 @@ function renderHorseRanking(horses) {
   sortButton.dataset.order = sortByRank ? "ev" : "number";
   sortButton.setAttribute("aria-label", "並び順を切り替え。現在は" + label);
   document.getElementById("sortModeLabel").textContent = label;
-  document.getElementById("horseCards").innerHTML = shown.map(h => {
+  const list = document.getElementById("horseCards");
+  const highEv = value => Number.isFinite(value) && value >= 1.20;
+  list.innerHTML = shown.map(h => {
+    const win = winEv(h);
+    const highlight = highEv(win) || highEv(h.evPlace);
     const rank = rankByNumber.get(h.umaban);
     const cls = h.isTrap ? "is-trap" : (h.isGem ? "is-gem" : "");
     const badges = [];
@@ -298,7 +432,7 @@ function renderHorseRanking(horses) {
     if (h.isGem) badges.push('<span class="tag tag-good">特注穴サイン</span>');
     (h.tags || []).forEach(t => badges.push(`<span class="tag">${t}</span>`));
     const marks = ["◎", "○", "▲", "△", "☆", "消"].map(m => `<button type="button" class="mk-btn ${h.mark === m ? "active" : ""}" aria-pressed="${h.mark === m}" onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
-    return `<article class="h-card ${cls}" data-horse-number="${h.umaban}">
+    return `<article class="h-card ${cls}${highlight ? " is-high-ev" : ""}" data-horse-number="${h.umaban}">
       <div class="h-main">
         <span class="uma-no" aria-label="${h.umaban}番">${h.umaban}</span>
         <div class="h-identity"><div class="h-title">${h.name}</div><div class="h-jk">${h.jockey || ""}（${h.pop}人気）</div></div>
@@ -306,17 +440,21 @@ function renderHorseRanking(horses) {
       </div>
       <div class="metric-grid">
         <div class="metric"><span>単勝オッズ</span><b>${h.odds_win.toFixed(1)}倍</b></div>
-        <div class="metric"><span>単勝EV</span><b class="metric-ev">${Number.isFinite(winEv(h)) ? winEv(h).toFixed(2) : "—"}</b></div>
+        <div class="metric"><span>単勝EV</span><b class="metric-ev${highEv(win) ? " ev-high" : ""}">${Number.isFinite(win) ? win.toFixed(2) : "—"}</b></div>
         <div class="metric"><span>複勝オッズ</span><b>${h.odds_place.toFixed(1)}倍</b></div>
-        <div class="metric"><span>複勝EV</span><b class="metric-ev">${Number.isFinite(h.evPlace) ? h.evPlace.toFixed(2) : "—"}</b></div>
+        <div class="metric"><span>複勝EV</span><b class="metric-ev${highEv(h.evPlace) ? " ev-high" : ""}">${Number.isFinite(h.evPlace) ? h.evPlace.toFixed(2) : "—"}</b></div>
       </div>
       ${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}
       <div class="mark-row">${marks}</div>
     </article>`;
   }).join("");
+  revealBoardList(list, [races[curIdx]?.race_id, ...shown.map(h => [h.umaban, highEv(winEv(h)), highEv(h.evPlace)])].join("|"));
 }
 function renderSettlementScenarios(rows, used, horses) {
   const panel = document.getElementById("settlementScenarios");
+  const previousMetrics = [...panel.querySelectorAll("[data-scenario-amount]")];
+  const previousValues = previousMetrics.map(el => el.dataset.displayNumber === undefined ? null : Number(el.dataset.displayNumber));
+  previousMetrics.forEach(stopNumberMotion);
   panel.classList.toggle("hidden", !rows.length);
   if (!rows.length) {
     panel.innerHTML = "";
@@ -364,10 +502,14 @@ function renderSettlementScenarios(rows, used, horses) {
       return `<article class="scenario-card">
         <div class="scenario-heading"><h4>${title}</h4><span class="tag ${net === null ? "" : net < 0 ? "tag-danger" : "tag-good"}">${net === null ? "該当なし" : net < 0 ? "元本割れ" : net === 0 ? "収支均衡" : "プラス"}</span></div>
         <p>${note}</p>
-        <div class="metric-grid"><div class="metric"><span>想定払戻</span><b>${payout === null ? "—" : payout.toLocaleString() + "円"}</b></div>
-        <div class="metric"><span>想定収支</span><b>${net === null ? "—" : (net > 0 ? "+" : "") + net.toLocaleString() + "円"}</b></div></div>
+        <div class="metric-grid"><div class="metric"><span>想定払戻</span><b data-scenario-amount></b></div>
+        <div class="metric"><span>想定収支</span><b data-scenario-amount></b></div></div>
       </article>`;
     }).join("")}</div>`;
+  const amounts = scenarios.flatMap(([, payout]) => [payout, payout === null ? null : payout - used]);
+  panel.querySelectorAll("[data-scenario-amount]").forEach((el, index) => {
+    showBoardNumber(el, amounts[index], index % 2 ? signedYen : yen, previousValues[index]);
+  });
 }
 function setPlace(p) { curPlace = p; renderAll(); }
 function toggleHot() { onlyHot = !onlyHot; renderAll(); }
@@ -375,9 +517,9 @@ function renderAll() {
   if (!races.length) return;
   const betTypes = (typeof ALL_BET_TYPES !== "undefined" && Array.isArray(ALL_BET_TYPES)) ? ALL_BET_TYPES : ["ワイド", "3連複", "馬連", "単勝"];
   const netPnl = pnlLogs.reduce((a, b) => a + b.diff, 0);
-  document.getElementById("hdrBankroll").textContent = (bankroll + netPnl).toLocaleString() + "円";
+  showBoardNumber(document.getElementById("hdrBankroll"), bankroll + netPnl, yen);
   const pnlEl = document.getElementById("hdrPnl");
-  pnlEl.textContent = (netPnl >= 0 ? "+" : "") + netPnl.toLocaleString() + "円";
+  showBoardNumber(pnlEl, netPnl, pnlYen);
   pnlEl.className = netPnl > 0 ? "pnl-plus" : (netPnl < 0 ? "pnl-minus" : "pnl-zero");
   const isWinStopped = netPnl >= winStop;
   const lockEl = document.getElementById("hdrLock");
@@ -385,7 +527,7 @@ function renderAll() {
   lockEl.className = isWinStopped ? "lock-pill stopped" : "lock-pill";
   const goalPercent = winStop > 0 ? Math.round(Math.max(0, netPnl) / winStop * 100) : null;
   document.getElementById("goalProgress").value = Math.min(goalPercent ?? 0, 100);
-  document.getElementById("goalPercent").textContent = goalPercent === null ? "—" : goalPercent + "%";
+  showBoardNumber(document.getElementById("goalPercent"), goalPercent, value => Math.round(value) + "%");
   document.getElementById("goalAmount").textContent = winStop > 0 ? "目標 +" + winStop.toLocaleString() + "円" : "目標未設定";
   const preferredOrder = ["中山", "阪神", "中京", "東京", "京都", "新潟", "福島", "小倉", "札幌", "函館"];
   const presentPlaces = [...new Set(races.map(r => r.place).filter(Boolean))];
@@ -395,7 +537,8 @@ function renderAll() {
   const allBtn = `<button class="p-tab ${curPlace === "ALL" ? "active" : ""}" onclick="setPlace('ALL')">全場 (${races.length})</button>`;
   const hotBtn = `<button class="p-tab ${onlyHot ? "active" : ""}" onclick="toggleHot()">勝負のみ</button>`;
   document.getElementById("placeTabs").innerHTML = placeBtns + allBtn + hotBtn;
-  document.getElementById("raceMatrix").innerHTML = races.map((r, i) => {
+  const raceList = document.getElementById("raceMatrix");
+  raceList.innerHTML = races.map((r, i) => {
     if (curPlace !== "ALL" && r.place !== curPlace) return "";
     const hs = safeEvaluate(r);
     const top = [...hs].sort((a, b) => (b.p2 * (b.isGem ? 1.2 : 1)) - (a.p2 * (a.isGem ? 1.2 : 1)))[0];
@@ -405,7 +548,7 @@ function renderAll() {
     if (onlyHot && gems === 0) return "";
     const isSel = i === curIdx;
     const status = gems >= 2 ? "激アツ" : (gems === 1 ? "妙味あり" : "見送り");
-    return `<button type="button" class="race-card${isSel ? " is-selected" : ""}" onclick="pickRace(${i})">
+    return `<button type="button" class="race-card${isSel ? " is-selected" : ""}" data-race-index="${i}" onclick="pickRace(${i})">
       <span class="race-heading">
         <span><span class="eyebrow">${r.time || ""}${r.course ? " ・ " + r.course : ""}</span><strong class="race-name">${r.race_name}</strong></span>
         <span class="tag ${gems ? "tag-good" : "tag-neutral"}">${status}</span>
@@ -420,6 +563,7 @@ function renderAll() {
       </span>
     </button>`;
   }).join("");
+  revealBoardList(raceList, [...raceList.children].map(card => races[card.dataset.raceIndex].race_id).join("|"));
   const race = races[curIdx] || races[0];
   const horses = safeEvaluate(race);
   document.getElementById("betRaceName").textContent = race.race_name;
@@ -450,7 +594,7 @@ function renderAll() {
     document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-warn">下のランキング1位・2位…に印（◎○▲）を付けると買い目と配分が出るで</div>`;
     document.getElementById("outSynOdds").textContent = "-";
     document.getElementById("outHitProb").textContent = "-";
-    document.getElementById("outTargetRet").textContent = "-";
+    showBoardNumber(document.getElementById("outTargetRet"), null, yen);
     document.getElementById("allocTable").innerHTML = "";
     copyMemo = "";
   } else {
@@ -466,7 +610,7 @@ function renderAll() {
       synEl.textContent = syn.toFixed(2) + "倍";
     }
     document.getElementById("outHitProb").textContent = Math.round(hitP * 100) + "%";
-    document.getElementById("outTargetRet").textContent = tgtRet.toLocaleString() + "円";
+    showBoardNumber(document.getElementById("outTargetRet"), tgtRet, yen);
     const defType = orderedTypes.length >= 2 ? orderedTypes[0] : null;
     const defList = defType ? active.filter(x => x.type === defType) : [];
     const upList = defType ? active.filter(x => x.type !== defType) : active;
@@ -573,7 +717,11 @@ function switchTab(t) {
     const tab = document.getElementById("tab" + x[0].toUpperCase() + x.slice(1));
     const nav = document.getElementById("nav" + x[0].toUpperCase() + x.slice(1));
     const sb = document.getElementById("sbNav" + x[0].toUpperCase() + x.slice(1));
+    const entering = tab && x === t && tab.classList.contains("hidden");
     if (tab) tab.classList.toggle("hidden", x !== t);
+    if (entering && !reducedMotion.matches) requestAnimationFrame(() => {
+      revealBoardCards(tab.querySelectorAll(".card, .race-card, .h-card, .result-card, .performance-card"));
+    });
     if (nav) nav.classList.toggle("active", x === t);
     if (sb) sb.classList.toggle("active", x === t);
   });
