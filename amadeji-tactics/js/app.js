@@ -518,7 +518,7 @@ function renderAll() {
     const bd = rec ? (rec.diff >= 0 ? "var(--accent-border)" : "#fecdd3") : "var(--border-strong)";
     const badgeStyle = rec ? (rec.diff >= 0 ? "background:var(--accent);color:#fff;" : "background:#e11d48;color:#fff;") : (podiumHtml ? "background:var(--text);color:#fff;" : "background:var(--surface-muted);color:var(--muted);");
     const badgeTxt = rec ? `${rec.diff >= 0 ? "+" : ""}${rec.diff.toLocaleString()}円` : (podiumHtml ? "結果確定" : "未確定");
-    return `<div class="result-card" style="--result-accent:${bd};box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+    return `<div class="result-card" style="--result-accent:${bd}">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
         <div><div style="font-size:12px;font-weight:700;color:var(--muted);">${r.time || ""} ${r.course || ""}</div><div style="font-size:17px;font-weight:900;color:var(--text);line-height:1.3;">${r.race_name}</div></div>
         <span style="font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;${badgeStyle}">${badgeTxt}</span>
