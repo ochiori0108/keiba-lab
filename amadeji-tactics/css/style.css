@@ -856,3 +856,29 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   font-variant-numeric: tabular-nums;
 }
 .allocation-total b { color: var(--accent-deep); }
+
+.rank-help {
+  box-sizing: border-box;
+  width: min(345px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 14px;
+  color: var(--text);
+  background: rgba(248, 247, 255, 0.96);
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow), 0 14px 38px rgba(45, 33, 100, 0.18);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.rank-help-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rank-help h3 { margin: 0; font-size: 15px; }
+.rank-help .mini-btn { width: 36px; height: 36px; flex: none; padding: 0 !important; }
+.rank-help dl { margin: 8px 0 0; }
+.rank-help dt { color: var(--accent-deep); font-size: 14px; font-weight: 800; }
+.rank-help dd { margin: 2px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.rank-help dd + dt { margin-top: 9px; }
+@media (max-width: 360px) {
+  .rank-toolbar { gap: 4px; }
+  .rank-toolbar h2 { font-size: 14px; }
+  .rank-actions { gap: 4px; }
+}

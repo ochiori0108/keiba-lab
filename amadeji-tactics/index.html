@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TYCHE // 甘デジ戦術ボード</title>
 <meta name="theme-color" content="#2e1f8f">
-<link rel="manifest" href="./manifest.webmanifest?v=20261201.12">
-<link rel="stylesheet" href="./css/style.css?v=20261201.12">
+<link rel="manifest" href="./manifest.webmanifest?v=20261201.13">
+<link rel="stylesheet" href="./css/style.css?v=20261201.13">
 <style id="tycheHelpModalFixCss">
   #helpModal, [id*="helpModal"], [id*="HelpModal"] {
     align-items: center !important;
@@ -115,6 +115,9 @@
       <div class="rank-toolbar">
         <h2>🏆 期待値ランキング</h2>
         <div class="rank-actions">
+          <button type="button" class="mini-btn rank-control" popovertarget="rankingHelp" aria-label="特注穴サインと妙味チェックの説明" title="ランキングの用語説明">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.9a2.2 2.2 0 1 1 3.2 2c-.7.4-1 .8-1 1.6m0 2h.01"/></svg>
+          </button>
           <button type="button" class="mini-btn rank-control" id="sortToggleBtn" onclick="toggleSort()" aria-controls="horseCards" aria-label="並び順を切り替え。現在は期待値順" title="並び順を切り替え。現在は期待値順">
             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h14M3 10h10M3 15h6"/></svg>
           </button>
@@ -122,6 +125,18 @@
             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.4 9a6.7 6.7 0 1 1 1.5 5.6"/></svg>
           </button>
         </div>
+      </div>
+      <div id="rankingHelp" class="rank-help" popover role="region" aria-labelledby="rankingHelpTitle">
+        <div class="rank-help-heading">
+          <h3 id="rankingHelpTitle">ランキングの用語説明</h3>
+          <button type="button" class="mini-btn" popovertarget="rankingHelp" popovertargetaction="hide" aria-label="説明を閉じる">×</button>
+        </div>
+        <dl>
+          <dt>特注穴サイン</dt>
+          <dd>二桁人気圏などの穴馬を探し、オッズの妙味や歪みを確認する目安です。点灯は単勝・複勝の期待値（EV）や適性など、アプリ内の条件で判定します。</dd>
+          <dt>妙味チェック</dt>
+          <dd>各馬カードから開く単勝EVシミュレーターです。想定的中率と想定オッズを変え、100円あたりの期待リターンと、損益分岐の100円・必要勝率を確認できます。</dd>
+        </dl>
       </div>
       <div id="chaosWarn" class="banner banner-warn hidden">⚠️ 上位人気3頭をすべて消しています（タテ目保険推奨）</div>
       <div id="horseCards"></div>
@@ -237,8 +252,8 @@
   <p id="valueCheckStatus" class="value-check-status" role="status"></p>
 </dialog>
 
-<script src="./js/engine.js?v=20261201.12"></script>
-<script src="./js/app.js?v=20261201.12"></script>
+<script src="./js/engine.js?v=20261201.13"></script>
+<script src="./js/app.js?v=20261201.13"></script>
 
 <!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
 <div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
