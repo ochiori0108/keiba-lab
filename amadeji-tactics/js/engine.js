@@ -85,7 +85,7 @@ function generateAllPools(horses, axisMode) {
       const tk = `T_${ax.umaban}_${mt.umaban}`;
       if (!res["馬単"].some(x => x.key === tk)) {
         const pt = Math.min(0.45, (ax.p1 / 100) * (mt.p2 / 100) * 1.35);
-        const ot = Math.max(3.5, Math.round((0.75 / Math.max(0.005, (ax.marketP1/100)*(mt.marketP1/100)*1.1)) * 10) / 10);
+        const ot = Math.max(3.5, Math.round((0.75 / Math.max(0.0001, (ax.marketP1/100)*(mt.marketP1/100)*1.1)) * 10) / 10);
         if (pt * ot >= 1.08) res["馬単"].push({ key: tk, type: "馬単", label: `${ax.umaban}→${mt.umaban}`, odds: ot, prob: pt, ev: pt * ot });
       }
     }));
@@ -95,7 +95,7 @@ function generateAllPools(horses, axisMode) {
     for (let i = 0; i < mates.length; i++) for (let j = i + 1; j < mates.length; j++) {
       const tri = [ax.umaban, mates[i].umaban, mates[j].umaban].sort((x, y) => x - y);
       const ps = Math.min(0.45, (ax.p3 / 100) * (mates[i].p3 / 100) * (mates[j].p3 / 100) * 2.1);
-      const os = Math.max(4.5, Math.round((0.75 / Math.max(0.005, (ax.marketP1/100)*(mates[i].marketP1/100)*(mates[j].marketP1/100)*5.5)) * 10) / 10);
+      const os = Math.max(4.5, Math.round((0.75 / Math.max(0.0001, (ax.marketP1/100)*(mates[i].marketP1/100)*(mates[j].marketP1/100)*5.5)) * 10) / 10);
       if (ps * os >= 1.10) res["3連複"].push({ key: `S3F_${tri.join("_")}`, type: "3連複", label: tri.join("-"), odds: os, prob: ps, ev: ps * os });
       [[mates[i], mates[j]], [mates[j], mates[i]]].forEach(([m2, m3]) => {
         const p3t = Math.min(0.25, (ax.p1 / 100) * (m2.p2 / 100) * (m3.p3 / 100) * 2.4);
