@@ -733,10 +733,14 @@ function openHorseSim(uma) {
   const odds = parseFloat(h.odds_win) || 4.0;
   const titleEl = document.getElementById("simModalTitle");
   if (titleEl) titleEl.textContent = h.umaban + ". " + h.name + "（単勝 " + odds.toFixed(1) + "倍）";
-  const oddsInput = document.getElementById("simOdds");
-  if (oddsInput) {
-    oddsInput.value = Math.min(Math.max(odds, parseFloat(oddsInput.min) || 1.1), parseFloat(oddsInput.max) || 50);
-    if (typeof updateSim === "function") updateSim();
+  const modal = document.getElementById("simModal");
+  if (modal) {
+    const ranges = modal.querySelectorAll('input[type="range"]');
+    if (ranges.length >= 2) {
+      const oddsInput = ranges[1];
+      oddsInput.value = Math.min(Math.max(odds, parseFloat(oddsInput.min) || 1.1), parseFloat(oddsInput.max) || 50);
+      oddsInput.dispatchEvent(new Event("input"));
+    }
   }
   openModal("simModal");
 }
