@@ -42,9 +42,6 @@
 <header>
   <div class="top-row">
     <div class="brand">TYCHE // 戦術ボード</div>
-    <div class="util-btns">
-      <button class="mini-btn" onclick="openModal('simModal')">🎯 体感チェック</button>
-    </div>
   </div>
   <div class="bankroll-bar">
     <div>軍資金 <b id="hdrBankroll">20,000円</b></div>
@@ -136,7 +133,7 @@
   <div class="modal-box" style="padding:16px 16px 14px;max-width:380px;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <span style="width:28px;"></span>
-      <b style="font-size:18px;color:#0f172a;letter-spacing:.02em;">体感チェック</b>
+      <b id="simModalTitle" style="font-size:17px;color:#0f172a;letter-spacing:.02em;">体感チェック</b>
       <button class="mini-btn" onclick="closeModal('simModal')" style="padding:4px 9px;">✕</button>
     </div>
     <div>

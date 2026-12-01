@@ -724,3 +724,19 @@ function closeBadgeHelpModal() {
 
 
 
+
+function openHorseSim(uma) {
+  const r = races[curIdx];
+  if (!r) return;
+  const h = r.horses.find(x => x.umaban === uma);
+  if (!h) return;
+  const odds = parseFloat(h.odds_win) || 4.0;
+  const titleEl = document.getElementById("simModalTitle");
+  if (titleEl) titleEl.textContent = h.umaban + ". " + h.name + "（単勝 " + odds.toFixed(1) + "倍）";
+  const oddsInput = document.getElementById("simOdds");
+  if (oddsInput) {
+    oddsInput.value = Math.min(Math.max(odds, parseFloat(oddsInput.min) || 1.1), parseFloat(oddsInput.max) || 50);
+    if (typeof updateSim === "function") updateSim();
+  }
+  openModal("simModal");
+}
