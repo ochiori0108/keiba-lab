@@ -1250,29 +1250,43 @@ html, body {
   transform: none !important;
 }
 /* === TYCHE ANTI-SHAKE MARK BTN END === */
-/* === TYCHE SHORT VERDICT CSS START === */
+
+/* === TYCHE CLEAN CARD FIX START === */
 .tyche-short-verdict {
   grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 10px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(244, 246, 255, 0.85);
   margin: 4px 0;
 }
-.tyche-short-tag {
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: #2b325c;
+.tyche-short-verdict.is-good {
+  background: #e6f0ff;
+  border: 1px solid #b8d3ff;
+  color: #1f3c88;
 }
-.tyche-short-odds {
-  font-size: 0.80rem;
-  color: #555c80;
+.tyche-short-verdict.is-warn {
+  background: #ffe8ee;
+  border: 1px solid #f7b8c8;
+  color: #8f1d3b;
 }
-.tyche-short-odds b {
-  font-size: 0.98rem;
-  color: #1c2242;
+.tyche-short-verdict.is-muted {
+  background: #eceef4;
+  border: 1px solid #d4d8e5;
+  color: #555b73;
 }
-/* === TYCHE SHORT VERDICT CSS END === */
+.tyche-short-verdict.is-hot {
+  background: #ffe6f4;
+  border: 1px solid #f5b3d8;
+  color: #8a1556;
+}
+.mark-btn, .mark-group button, [class*='mark'] button, .horse-card button {
+  flex: 1 1 0;
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 1rem;
+}
+/* === TYCHE CLEAN CARD FIX END === */
