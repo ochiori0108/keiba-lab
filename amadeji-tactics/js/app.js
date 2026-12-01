@@ -489,7 +489,37 @@ function renderAll() {
     } else {
       document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-ok">投資OK：複合買い（${orderedTypes.join("＋")}）自動配分</div>`;
     }
-    document.getElementById("allocTable").innerHTML = rows.map(r => {
+    let simPanel = document.getElementById("scenarioPayoutPanel");
+  if (!simPanel) {
+    const tblEl = document.getElementById("allocTable")?.closest("table");
+    if (tblEl) {
+      simPanel = document.createElement("div");
+      simPanel.id = "scenarioPayoutPanel";
+      simPanel.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px;line-height:1.6;color:#1e293b;";
+      tblEl.insertAdjacentElement("afterend", simPanel);
+    }
+  }
+  if (simPanel && used > 0) {
+    const wRets = rows.filter(x => x.type === "ワイド").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
+    const uRets = rows.filter(x => x.type === "馬連").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
+    const tRets = rows.filter(x => x.type === "3連複").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
+    const fmt = (val) => {
+      if (val <= 0) return '<span style="color:#94a3b8;">対象なし</span>';
+      const pct = Math.round((val / used) * 100);
+      const col = pct >= 100 ? "#1d4ed8" : "#be123c";
+      return `<b style="color:${col};">${val.toLocaleString()}円</b> <span style="font-size:11px;color:${col};">(回収率 ${pct}%)</span>`;
+    };
+    const p1 = wRets.length ? wRets[0] : 0;
+    const p2 = (uRets.length && wRets.length) ? (uRets[0] + wRets[0]) : (uRets.length ? uRets[0] : 0);
+    const p3 = (tRets.length ? tRets[0] : 0) + (uRets.length ? uRets[0] : 0) + wRets.slice(0, 3).reduce((s, v) => s + v, 0);
+    simPanel.innerHTML = `
+      <div style="font-weight:800;color:#0f172a;margin-bottom:4px;font-size:12px;">📊 決着パターン別 着地シミュレーション（投資 ${used.toLocaleString()}円）</div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #e2e8f0;padding:3px 0;"><span>① ワイドのみ的中時（下限目安）</span><span>${fmt(p1)}</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #e2e8f0;padding:3px 0;"><span>② 馬連＋ワイド的中時（1-2着決着）</span><span>${fmt(p2)}</span></div>
+      <div style="display:flex;justify-content:space-between;padding-top:3px;"><span>③ 3連複まで総取り時（1-2-3着）</span><span>${fmt(p3)}</span></div>
+    `;
+  }
+  document.getElementById("allocTable").innerHTML = rows.map(r => {
       const retYen = Math.round(r.stake * r.odds);
       const isLow = retYen < used;
       const retHtml = isLow ? `<td style="color:#dc2626;background:#fef2f2;"><b>${retYen.toLocaleString()}円</b></td>` : `<td class="accent-txt"><b>${retYen.toLocaleString()}円</b></td>`;
