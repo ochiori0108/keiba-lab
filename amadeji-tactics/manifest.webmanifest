@@ -7,10 +7,10 @@
     "theme_color":  "#2e1f8f",
     "icons":  [
                   {
-                      "src":  "./assets/tyche-logo.png",
+                      "src":  "./assets/apple-touch-icon.png?v=20261201.34",
                       "sizes":  "512x512",
                       "type":  "image/png",
-                      "purpose":  "any maskable"
+                      "purpose":  "any"
                   }
               ]
 }
