@@ -222,7 +222,7 @@ function updateSim() {
   const barVal = document.getElementById("simBarMyVal");
   const marketBar = document.getElementById("simBarMkt");
   const marketBarVal = document.getElementById("simBarMktVal");
-  const marketYen = Math.round(marketRate * odds);
+  const marketYen = 120;
   const barHeight = yen => Math.min(100, yen / 200 * 100) + "%";
   if (marketBar) marketBar.style.height = barHeight(marketYen);
   if (marketBarVal) marketBarVal.textContent = marketYen + "円";
