@@ -495,7 +495,7 @@ function renderAll() {
     if (tblEl) {
       simPanel = document.createElement("div");
       simPanel.id = "scenarioPayoutPanel";
-      simPanel.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px;line-height:1.6;color:#1e293b;";
+      simPanel.style.cssText = "margin-top:12px;margin-bottom:4px;";
       tblEl.insertAdjacentElement("afterend", simPanel);
     }
   }
@@ -503,20 +503,40 @@ function renderAll() {
     const wRets = rows.filter(x => x.type === "ワイド").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
     const uRets = rows.filter(x => x.type === "馬連").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
     const tRets = rows.filter(x => x.type === "3連複").map(x => Math.round(x.stake * x.odds)).sort((a, b) => a - b);
-    const fmt = (val) => {
-      if (val <= 0) return '<span style="color:#94a3b8;">対象なし</span>';
+    const card = (step, title, sub, val) => {
+      if (val <= 0) {
+        return `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:13px;font-weight:800;color:#64748b;">${step} ${title}</div><div style="font-size:11px;color:#94a3b8;">${sub}</div></div>
+          <div style="font-size:14px;font-weight:700;color:#94a3b8;">対象なし</div>
+        </div>`;
+      }
       const pct = Math.round((val / used) * 100);
-      const col = pct >= 100 ? "#1d4ed8" : "#be123c";
-      return `<b style="color:${col};">${val.toLocaleString()}円</b> <span style="font-size:11px;color:${col};">(回収率 ${pct}%)</span>`;
+      const isOk = pct >= 100;
+      const bg = isOk ? "#eff6ff" : "#fff1f2";
+      const bd = isOk ? "#bfdbfe" : "#fecdd3";
+      const col = isOk ? "#1d4ed8" : "#be123c";
+      const badgeBg = isOk ? "#dbeafe" : "#ffe4e6";
+      return `<div style="background:${bg};border:1.5px solid ${bd};border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#0f172a;">${step} ${title}</div>
+          <div style="font-size:11px;color:#475569;margin-top:2px;">${sub}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:18px;font-weight:900;color:${col};line-height:1.2;">${val.toLocaleString()}円</div>
+          <span style="display:inline-block;margin-top:3px;padding:2px 8px;border-radius:999px;background:${badgeBg};color:${col};font-size:12px;font-weight:800;">回収率 ${pct}%</span>
+        </div>
+      </div>`;
     };
     const p1 = wRets.length ? wRets[0] : 0;
     const p2 = (uRets.length && wRets.length) ? (uRets[0] + wRets[0]) : (uRets.length ? uRets[0] : 0);
     const p3 = (tRets.length ? tRets[0] : 0) + (uRets.length ? uRets[0] : 0) + wRets.slice(0, 3).reduce((s, v) => s + v, 0);
     simPanel.innerHTML = `
-      <div style="font-weight:800;color:#0f172a;margin-bottom:4px;font-size:12px;">📊 決着パターン別 着地シミュレーション（投資 ${used.toLocaleString()}円）</div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #e2e8f0;padding:3px 0;"><span>① ワイドのみ的中時（下限目安）</span><span>${fmt(p1)}</span></div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #e2e8f0;padding:3px 0;"><span>② 馬連＋ワイド的中時（1-2着決着）</span><span>${fmt(p2)}</span></div>
-      <div style="display:flex;justify-content:space-between;padding-top:3px;"><span>③ 3連複まで総取り時（1-2-3着）</span><span>${fmt(p3)}</span></div>
+      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">📊 決着パターン別 着地シミュレーション（投資 ${used.toLocaleString()}円）</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${card("①", "ワイドのみ的中", "下限目安（クッション枠）", p1)}
+        ${card("②", "馬連＋ワイド的中", "1-2着決着（防衛ライン）", p2)}
+        ${card("③", "3連複まで総取り", "1-2-3着完全決着（上振れ）", p3)}
+      </div>
     `;
   }
   document.getElementById("allocTable").innerHTML = rows.map(r => {
