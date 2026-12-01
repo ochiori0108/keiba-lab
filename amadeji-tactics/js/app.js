@@ -443,10 +443,7 @@ function renderHorseRanking(horses) {
       </div>
       <div class="metric-grid">
         <div class="metric"><span>単勝オッズ</span><b>${h.odds_win.toFixed(1)}倍</b></div>
-        <div class="metric"><span>単勝EV</span><b class="metric-ev${highEv(win) ? " ev-high" : ""}">${Number.isFinite(win) ? win.toFixed(2) : "—"}</b></div>
-        <div class="metric"><span>複勝オッズ</span><b>${h.odds_place.toFixed(1)}倍</b></div>
-        <div class="metric"><span>複勝EV</span><b class="metric-ev${highEv(h.evPlace) ? " ev-high" : ""}">${Number.isFinite(h.evPlace) ? h.evPlace.toFixed(2) : "—"}</b></div>
-      </div>
+        <div class="tyche-short-verdict"><span class="tyche-short-tag">${win >= 2.0 ? "🔥 激アツ" : win >= 1.2 ? "👍 狙い目" : (win >= 0.85 || h.evPlace >= 1.15) ? "✦ 相手候補" : (h.ninki <= 3 ? "💀 危険" : "・ 見送り")}</span><span class="tyche-short-odds">単 <b>${Number(h.odds_win || 0).toFixed(1)}</b>倍 ／ 複 <b>${Number(h.odds_place || 0).toFixed(1)}</b>倍</span></div>
       ${badges.length ? `<div class="tag-row mt-8">${badges.join("")}</div>` : ""}
       <div class="mark-row">${marks}</div>
     </article>`;

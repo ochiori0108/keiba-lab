@@ -1250,3 +1250,29 @@ html, body {
   transform: none !important;
 }
 /* === TYCHE ANTI-SHAKE MARK BTN END === */
+/* === TYCHE SHORT VERDICT CSS START === */
+.tyche-short-verdict {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(244, 246, 255, 0.85);
+  margin: 4px 0;
+}
+.tyche-short-tag {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #2b325c;
+}
+.tyche-short-odds {
+  font-size: 0.80rem;
+  color: #555c80;
+}
+.tyche-short-odds b {
+  font-size: 0.98rem;
+  color: #1c2242;
+}
+/* === TYCHE SHORT VERDICT CSS END === */
