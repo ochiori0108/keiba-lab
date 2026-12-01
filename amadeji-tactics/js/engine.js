@@ -107,3 +107,105 @@ function generateAllPools(horses, axisMode) {
   Object.keys(res).forEach(k => res[k].sort((a, b) => b.ev - a.ev));
   return res;
 }
+
+function allocateBoardTickets(tickets, budget, defenseType) {
+  const unit = 100;
+  let available = Math.floor(budget / unit);
+  const defense = [];
+  const upside = [];
+  for (const ticket of tickets) {
+    if (ticket.type === defenseType) {
+      const needed = Math.max(1, Math.ceil(budget / (ticket.odds * unit)));
+      defense.push({ ticket, needed, units: 0 });
+    } else {
+      upside.push(ticket);
+    }
+  }
+
+  // Protect the greatest number of defensive tickets within the budget.
+  const byCost = [...defense].sort((a, b) => a.needed - b.needed);
+  for (const row of byCost) {
+    if (row.needed > available) break;
+    row.units = row.needed;
+    available -= row.units;
+  }
+  for (const row of byCost) {
+    if (available === 0) break;
+    if (row.units === 0) {
+      row.units = 1;
+      available--;
+    }
+  }
+  const rows = defense.filter(row => row.units > 0)
+    .map(({ ticket, units }) => ({ ...ticket, role: "防衛", stake: units * unit }));
+
+  // Keep every eligible upside ticket at one unit, then distribute the rest
+  // in proportion to inverse odds, assigning leftover units by largest remainder.
+  const fundedUpside = upside.slice(0, available);
+  if (fundedUpside.length) {
+    const extra = available - fundedUpside.length;
+    const inverseOdds = fundedUpside.reduce((total, ticket) => total + 1 / ticket.odds, 0);
+    const shares = fundedUpside.map(ticket => {
+      const quota = extra / ticket.odds / inverseOdds;
+      const whole = Math.floor(quota);
+      return { ticket, units: 1 + whole, remainder: quota - whole };
+    });
+    const leftover = available - shares.reduce((total, share) => total + share.units, 0);
+    [...shares].sort((a, b) => b.remainder - a.remainder).slice(0, leftover).forEach(share => share.units++);
+    rows.push(...shares.map(({ ticket, units }) => ({ ...ticket, role: "上振れ", stake: units * unit })));
+  }
+
+  return {
+    rows,
+    used: rows.reduce((total, row) => total + row.stake, 0),
+    uncovered: defense.filter(row => row.units < row.needed).length,
+    unfunded: tickets.length - rows.length
+  };
+}
+
+function calculateBoardSettlements(rows, horses) {
+  const entries = rows.filter(row => row.stake > 0).map(row => ({
+    type: row.type,
+    picks: row.label.split(/[-→]/).map(Number),
+    payout: Math.round(row.stake * row.odds)
+  }));
+  const types = new Set(entries.map(row => row.type));
+  const horseNumbers = [...new Set(horses.map(horse => Number(horse.umaban)))];
+  const placeCount = horseNumbers.length >= 8 ? 3 : 2;
+  const topTwoTypes = new Set(["単勝", "馬連", "馬単", "ワイド"]);
+  let single = null;
+  let topTwo = null;
+  let allTypes = null;
+
+  for (const first of horseNumbers) for (const second of horseNumbers.length < 2 ? [null] : horseNumbers) {
+    if (first === second) continue;
+    for (const third of horseNumbers.length < 3 ? [null] : horseNumbers) {
+      if (third !== null && (third === first || third === second)) continue;
+      const finish = [first, second, third];
+      const winners = entries.filter(({ type, picks }) => {
+        switch (type) {
+          case "単勝": return picks[0] === first;
+          case "複勝": return finish.slice(0, placeCount).includes(picks[0]);
+          case "馬連": return picks.includes(first) && picks.includes(second);
+          case "馬単": return picks[0] === first && picks[1] === second;
+          case "ワイド": return picks.every(number => finish.includes(number));
+          case "3連複": return third !== null && picks.every(number => finish.includes(number));
+          case "3連単": return third !== null && picks.every((number, index) => number === finish[index]);
+          default: return false;
+        }
+      });
+      if (winners.length === 1) single = Math.min(single ?? Infinity, winners[0].payout);
+
+      const thirdInvolved = third !== null && winners.some(row => row.picks.includes(third));
+      if (!thirdInvolved) {
+        const payout = winners.reduce((total, row) => total + (topTwoTypes.has(row.type) ? row.payout : 0), 0);
+        if (payout > 0) topTwo = Math.max(topTwo ?? 0, payout);
+      } else if (new Set(winners.map(row => row.type)).size === types.size
+        && winners.some(row => row.picks.includes(first)) && winners.some(row => row.picks.includes(second))) {
+        const payout = winners.reduce((total, row) => total + row.payout, 0);
+        allTypes = Math.max(allTypes ?? 0, payout);
+      }
+    }
+  }
+  return { single, topTwo, allTypes };
+}

@@ -538,41 +538,11 @@ function renderSettlementScenarios(rows, used, horses) {
     panel.innerHTML = "";
     return;
   }
-  const entries = rows.map(row => ({
-    ...row,
-    numbers: row.label.split(/[-→]/).map(Number),
-    payout: Math.round(row.stake * row.odds)
-  }));
-  const isTopTwoType = type => ["単勝", "馬連", "馬単"].includes(type);
-  const types = new Set(entries.map(row => row.type));
-  const numbers = horses.map(h => Number(h.umaban));
-  const placeCount = numbers.length >= 8 ? 3 : 2;
-  let topTwo = null;
-  let allTypes = null;
-  for (const first of numbers) for (const second of numbers) {
-    if (first === second) continue;
-    for (const third of numbers.length === 2 ? [null] : numbers) {
-      if (third === first || third === second) continue;
-      const finish = [first, second, third];
-      const hit = entries.filter(({type, numbers: picks}) => {
-        if (type === "単勝") return picks[0] === first;
-        if (type === "複勝") return finish.slice(0, placeCount).includes(picks[0]);
-        if (type === "馬連") return picks.includes(first) && picks.includes(second);
-        if (type === "馬単") return picks[0] === first && picks[1] === second;
-        if (type === "3連単") return picks.every((num, i) => num === finish[i]);
-        return (type === "ワイド" || type === "3連複") && picks.every(num => finish.includes(num));
-      });
-      const topPayout = hit.reduce((sum, row) => sum + (isTopTwoType(row.type) ? row.payout : 0), 0);
-      if (topPayout) topTwo = Math.max(topTwo ?? 0, topPayout);
-      if (new Set(hit.map(row => row.type)).size === types.size) {
-        allTypes = Math.max(allTypes ?? 0, hit.reduce((sum, row) => sum + row.payout, 0));
-      }
-    }
-  }
+  const { single, topTwo, allTypes } = calculateBoardSettlements(rows, horses);
   const scenarios = [
-    ["① 最小1点", Math.min(...entries.map(row => row.payout)), "1点的中を仮定した最低払戻"],
-    ["② 1-2着系", topTwo, "単勝・馬連・馬単の同時的中で最大"],
-    ["③ 全券種総取り", allTypes, "購入した各券種が同じ着順で的中した場合の最大"]
+    ["① 最小1点", single, "購入したうち1点だけが的中する着順での最小払戻"],
+    ["② 1-2着系", topTwo, "3着が的中に絡まない着順で、単勝・馬連・馬単・ワイド1点を合算した最大払戻"],
+    ["③ 全券種総取り", allTypes, "1〜3着すべてが的中に絡み、購入した全券種が同じ着順で当たる最大払戻"]
   ];
   panel.innerHTML = `<h3>決着パターン別着地シミュレーション</h3>
     <div class="metric-grid">${scenarios.map(([title, payout, note]) => {
@@ -703,8 +673,10 @@ function renderAll() {
     renderAllocationList([], rBudget, 0);
     copyMemo = "";
   } else {
-    const syn = 1 / active.reduce((a, b) => a + (1 / b.odds), 0);
-    const hitP = Math.min(0.88, active.reduce((a, b) => a + b.prob, 0));
+    const defType = orderedTypes.length >= 2 ? orderedTypes[0] : null;
+    const { rows, used, uncovered, unfunded } = allocateBoardTickets(active, rBudget, defType);
+    const syn = 1 / rows.reduce((a, b) => a + (1 / b.odds), 0);
+    const hitP = Math.min(0.88, rows.reduce((a, b) => a + b.prob, 0));
     const avgEv = syn * hitP;
     const tgtRet = Math.round(rBudget * Math.max(1.1, avgEv));
     const isSynTorigami = syn < 1.0;
@@ -713,19 +685,6 @@ function renderAll() {
     synEl.classList.toggle("bet-kpi-warning", isSynTorigami);
     document.getElementById("outHitProb").textContent = Math.round(hitP * 100) + "%";
     showBoardNumber(document.getElementById("outTargetRet"), tgtRet, yen);
-    const defType = orderedTypes.length >= 2 ? orderedTypes[0] : null;
-    const defList = defType ? active.filter(x => x.type === defType) : [];
-    const upList = defType ? active.filter(x => x.type !== defType) : active;
-    const defLine = Math.round(rBudget * 1.02);
-    let used = 0;
-    const rows = [];
-    defList.forEach(w => { const st = Math.max(100, Math.round((defLine / w.odds) / 100) * 100); used += st; rows.push({ ...w, role: "防衛", stake: st }); });
-    const rem = Math.max(0, rBudget - used);
-    if (upList.length) {
-      const sInv = upList.reduce((a, b) => a + (1 / b.odds), 0);
-      upList.forEach(s => { const st = rem >= upList.length * 100 ? Math.max(100, Math.round((rem * ((1 / s.odds) / sInv)) / 100) * 100) : 100; used += st; rows.push({ ...s, role: "上振れ", stake: st }); });
-    }
-    while (used > rBudget && rows.some(r => r.stake > 100)) { rows.sort((a, b) => a.ev - b.ev); const t = rows.find(r => r.stake > 100); if (!t) break; t.stake -= 100; used -= 100; }
     lastAllocRows = rows;
     renderSettlementScenarios(rows, used, horses);
     const hasRowTorigami = rows.some(r => Math.round(r.stake * r.odds) < used);
@@ -736,6 +695,15 @@ function renderAll() {
       document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-danger">この組み合わせは期待値割れです（買わない・見送り）</div>`;
     } else {
       document.getElementById("betJudgeBanner").innerHTML = `<div class="banner banner-ok">投資OK：複合買い（${orderedTypes.join("＋")}）自動配分</div>`;
+    }
+    if (uncovered || unfunded) {
+      const warnings = [];
+      if (uncovered) warnings.push("予算回収ライン未達の防衛枠 " + uncovered + "点");
+      if (unfunded) warnings.push("予算内に収まらない未配分 " + unfunded + "点");
+      const warning = document.createElement("p");
+      warning.className = "banner banner-warn";
+      warning.textContent = warnings.join("／");
+      document.getElementById("betJudgeBanner").append(warning);
     }
     renderAllocationList(rows, rBudget, used);
     copyMemo = "【TYCHE】" + race.race_name + " (" + orderedTypes.join("+") + ")\n" + rows.map(r => r.type + " " + r.label + " : " + r.stake + "円").join("\n") + "\n計 " + used + "円 (合成" + syn.toFixed(2) + "倍)";
