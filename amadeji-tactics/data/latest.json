@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-02T15:09:49+09:00",
+  "updatedAt": "2026-12-02T15:24:48+09:00",
   "source": "TRICK_LOGIC_SHEET",
   "races": [
     {
-      "raceId": "20261205_中山08",
-      "date": "Sat Dec 05 2026 00:00:00 GMT+0900 (GMT+09:00)",
-      "venue": "中山",
-      "raceNumber": "8",
-      "raceName": "イルミネーションJS",
-      "surface": "障害",
-      "distance": 3570,
-      "turn": "13",
+      "raceId": "20261206_中京11_チャンピオンズC",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中京",
+      "raceNumber": "11",
+      "raceName": "チャンピオンズC",
+      "surface": "ダ",
+      "distance": 1800,
+      "turn": "18",
       "trackCondition": "良",
       "cushionValue": null,
       "moistureRate": null,
@@ -1171,6 +1171,76 @@
           "placeOdds": 66.5
         }
       ]
+    },
+    {
+      "raceId": "20261206_中山11_ラピスラズリS",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中山",
+      "raceNumber": "11",
+      "raceName": "ラピスラズリS",
+      "surface": "芝",
+      "distance": 1200,
+      "turn": "18",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": []
+    },
+    {
+      "raceId": "20261206_阪神11_りんくうS",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "阪神",
+      "raceNumber": "11",
+      "raceName": "りんくうS",
+      "surface": "ダ",
+      "distance": 1200,
+      "turn": "18",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": []
+    },
+    {
+      "raceId": "20261206_中京09_こうやまき賞",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中京",
+      "raceNumber": "9",
+      "raceName": "こうやまき賞",
+      "surface": "芝",
+      "distance": 1600,
+      "turn": "18",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": []
+    },
+    {
+      "raceId": "20261206_中京10_栄特別",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中京",
+      "raceNumber": "10",
+      "raceName": "栄特別",
+      "surface": "芝",
+      "distance": 2000,
+      "turn": "15",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": []
+    },
+    {
+      "raceId": "20261206_中京12_鳴海特別",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中京",
+      "raceNumber": "12",
+      "raceName": "鳴海特別",
+      "surface": "ダ",
+      "distance": 1400,
+      "turn": "18",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": []
     }
   ]
 }
