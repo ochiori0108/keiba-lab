@@ -290,6 +290,10 @@ function normalizeRaceFeed(raw) {
         horse.marketP1 = horse.rawM / marketTotal * 100;
       });
     }
+    const totalScore = normalized.horses.reduce((s, h) => s + (Number(h.score) > 0 ? Number(h.score) : 0), 0);
+    if (totalScore > 0) { normalized.horses.forEach(h => { const sc = Number(h.score) > 0 ? Number(h.score) : 0; const wo = Number(h.odds_win) > 0 ? Number(h.odds_win) : 0; const cp = sc / totalScore; if (!(Number(h.modelProb) > 0)) h.modelProb = Number((cp * 100).toFixed(2)); if (!(Number(h.ev) > 0)) h.ev = wo > 0 ? Number((cp * wo).toFixed(2)) : 0; }); }
+    normalized.maxEv = normalized.horses.reduce((m, h) => Math.max(m, Number(h.ev) || 0), 0);
+    normalized.highEvCount = normalized.horses.filter(h => (Number(h.ev) || 0) >= 1.20).length;
     return normalized;
   });
   if (new Set(next.map(race => race.race_id)).size !== next.length) throw new Error("レースIDが重複しています。");
