@@ -199,7 +199,7 @@ async function init() {
   await refreshRaceFeed();
 }
 
-const PRIMARY_FEED_URL = "https://ev-calibrator.vercel.app/races/latest.json";
+const PRIMARY_FEED_URL = "https://raw.githubusercontent.com/ochiori0108/keiba-lab/tyche-modern/amadeji-tactics/data/latest.json";
 const LOCAL_FEED_URL = "./data/latest.json";
 const latestFeedOverride = new URLSearchParams(location.search).get("src")?.trim();
 let verificationMode = false;
