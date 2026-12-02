@@ -8,7 +8,7 @@
 <title>TYCHE // 甘デジ戦術ボード</title>
 <meta name="theme-color" content="#2e1f8f">
 <link rel="manifest" href="./manifest.webmanifest?v=20261201.17">
-<link rel="stylesheet" href="./css/style.css?v=20261201.52">
+<link rel="stylesheet" href="./css/style.css?v=20261202.2">
 <style id="tycheHelpModalFixCss">
   #helpModal, [id*="helpModal"], [id*="HelpModal"] {
     align-items: center !important;
@@ -68,7 +68,13 @@
     <div class="card">
       <div class="sec-title">
         <span>📅 本日の検討レース一覧（勝負レース選別）</span>
-      <span class="sub-txt">タップで買い目作成へ</span>
+        <button type="button" class="mini-btn" id="refreshLatestRace" aria-describedby="latestRaceFeedStatus">最新データ更新</button>
+      </div>
+      <p class="sub-txt race-feed-status" id="latestRaceFeedStatus" role="status"></p>
+      <div class="ev-gate-controls" aria-label="EV filter and verification mode">
+        <label class="ev-filter-toggle"><input type="checkbox" id="evHighOnlyToggle"> EV 1.20未満をグレーアウト／非表示にする</label>
+        <button type="button" class="mini-btn ev-unlock-btn" id="evUnlockToggle" aria-pressed="false">ロック一時解除（検証モード）</button>
+        <span class="sub-txt" id="evUnlockStatus">強制ロックON</span>
       </div>
       <div class="place-tabs" id="placeTabs"></div>
     </div>
@@ -254,8 +260,8 @@
   <p id="valueCheckStatus" class="value-check-status" role="status"></p>
 </dialog>
 
-<script src="./js/engine.js?v=20261201.44"></script>
-<script src="./js/app.js?v=20261201.52"></script>
+<script src="./js/engine.js?v=20261202.2"></script>
+<script src="./js/app.js?v=20261202.2"></script>
 
 <!-- === 50代向け 収支・着順入力モーダル (UTF-8 No-BOM) === -->
 <div id="pnlInputModal" class="modal-backdrop hidden" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
