@@ -1,0 +1,219 @@
+{
+  "updatedAt": "2026-12-02T11:23:56+09:00",
+  "source": "TRICK_LOGIC_SHEET",
+  "races": [
+    {
+      "raceId": "20261205_中山08",
+      "date": "Sat Dec 05 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中山",
+      "raceNumber": "8",
+      "raceName": "イルミネーションJS",
+      "surface": "障害",
+      "distance": 3570,
+      "turn": "13",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": [
+        {
+          "number": 1,
+          "name": "ヘデントール",
+          "jockey": "T.マーカンド",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 50.9,
+          "placeOdds": null
+        },
+        {
+          "number": 2,
+          "name": "コスモキュランダ",
+          "jockey": "丹内祐次",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 8.2,
+          "placeOdds": null
+        },
+        {
+          "number": 3,
+          "name": "メイショウタバル",
+          "jockey": "武豊",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 79.6,
+          "placeOdds": null
+        },
+        {
+          "number": 4,
+          "name": "クロワデュノール",
+          "jockey": "C.デムーロ",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 1,
+          "winOdds": 11.1,
+          "placeOdds": null
+        },
+        {
+          "number": 5,
+          "name": "シェイクユアハート",
+          "jockey": "古川吉洋",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 49.1,
+          "placeOdds": null
+        },
+        {
+          "number": 6,
+          "name": "マスカレードボール",
+          "jockey": "C.ルメール",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0.5,
+          "winOdds": 50.9,
+          "placeOdds": null
+        },
+        {
+          "number": 7,
+          "name": "ファイアンクランツ",
+          "jockey": "J.モレイラ",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0.5,
+          "winOdds": 8.2,
+          "placeOdds": null
+        },
+        {
+          "number": 8,
+          "name": "オンブズマン",
+          "jockey": "W.ビュイック",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 79.6,
+          "placeOdds": null
+        },
+        {
+          "number": 9,
+          "name": "カランダガン",
+          "jockey": "M.バルザローナ",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 11.1,
+          "placeOdds": null
+        },
+        {
+          "number": 10,
+          "name": "ミニーホーク",
+          "jockey": "R.ムーア",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 49.1,
+          "placeOdds": null
+        },
+        {
+          "number": 11,
+          "name": "ヴェルテンベルク",
+          "jockey": "横山典弘",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 1,
+          "winOdds": 50.9,
+          "placeOdds": null
+        },
+        {
+          "number": 12,
+          "name": "テアオ",
+          "jockey": "L.トーレス",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 8.2,
+          "placeOdds": null
+        },
+        {
+          "number": 13,
+          "name": "アーバンシック",
+          "jockey": "A.プーシャン",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 79.6,
+          "placeOdds": null
+        },
+        {
+          "number": 14,
+          "name": "タガノデュード",
+          "jockey": "M.デムーロ",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0.5,
+          "winOdds": 11.1,
+          "placeOdds": null
+        },
+        {
+          "number": 15,
+          "name": "エキサイトバイオ",
+          "jockey": "荻野極",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0.5,
+          "winOdds": 49.1,
+          "placeOdds": null
+        },
+        {
+          "number": 16,
+          "name": "ダノンデサイル",
+          "jockey": "戸崎圭太",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 8.2,
+          "placeOdds": null
+        },
+        {
+          "number": 17,
+          "name": "ゴリアット",
+          "jockey": "C.スミヨン",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 79.6,
+          "placeOdds": null
+        },
+        {
+          "number": 18,
+          "name": "エシカルダイヤモンド",
+          "jockey": "坂井瑠星",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 79.6,
+          "placeOdds": null
+        }
+      ]
+    }
+  ]
+}
