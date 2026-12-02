@@ -91,8 +91,8 @@
       <button type="button" class="btn-secondary" id="btnOpenShare"><svg class="ui-icon" aria-hidden="true"><use href="#i-share"></use></svg> 共有コード（従来）</button>
       <button type="button" class="btn-secondary" id="btnGuide">基本の使い方</button>
       <div class="sidebar-release">
-        <p class="guide-version">Ver.2.3 <time datetime="2026-11-26">2026/11/26</time> update</p>
-        <button type="button" class="btn-secondary neumorphism" data-release aria-haspopup="dialog" aria-controls="releaseDialog">📖 使い方・データ作成ガイド <span class="release-badge">NEW!!</span></button>
+        <p class="guide-version">v2.4 <time datetime="2026-11-26">2026/11/26</time> update</p>
+        <button type="button" class="btn-secondary neumorphism" data-release aria-haspopup="dialog" aria-controls="releaseDialog">📖 使い方・データ作成ガイド <span class="release-badge"> </span></button>
         <a class="action-link btn-secondary neumorphism" href="./notes.html">リリースノートはコチラ</a>
       </div>
     </div>
@@ -114,6 +114,7 @@
     </div>
   </header>
   <p class="board-status" id="sharedBoardStatus" role="status" hidden></p>
+  <p class="board-status" id="liveFeedNotice" role="status" hidden></p>
 
   <section class="tab-panel active" id="panel-horses" aria-label="勝率配分と単勝期待値">
     <section class="kpi-grid" aria-label="レースのサマリー">
@@ -146,7 +147,7 @@
         <button type="button" class="btn-help" id="btnHelpTotal" aria-label="合計100%の説明">？</button>
       </div>
       <div class="workflow-controls analysis-actions">
-        <p class="combo-cta-hint" id="comboCtaHint"><span class="combo-cta-new">New!</span> 馬連・ワイド・3連複はこちら</p>
+        <p class="combo-cta-hint" id="comboCtaHint"><span class="combo-cta-new"> </span> 馬連・ワイド・3連複はこちら</p>
         <button type="button" id="btnOpenComboAnalysis" class="btn-primary" data-open-tab="bets" data-open-combo aria-describedby="comboCtaHint">連系EVを見る</button>
         <button type="button" class="btn-secondary" id="btnSavePrediction" data-save-prediction="predictionStatus"><svg class="ui-icon" aria-hidden="true"><use href="#i-save"></use></svg> レース前の予測を保存</button>
       </div>
@@ -184,9 +185,9 @@
               <th scope="col">増減調整</th>
               <th scope="col" class="numeric">勝率配分案</th>
               <th scope="col" class="numeric">単勝EV</th>
-              <th scope="col">連対率（2着内） <button type="button" class="release-badge" data-release="rates" aria-label="新機能の使い方">NEW!!</button> <button type="button" class="market-help-button" data-help="rates" aria-expanded="false" aria-controls="marketExplanation" aria-haspopup="dialog" aria-label="補足説明">?</button></th>
+              <th scope="col">連対率（2着内） <button type="button" class="release-badge" data-release="rates" aria-label="新機能の使い方"> </button> <button type="button" class="market-help-button" data-help="rates" aria-expanded="false" aria-controls="marketExplanation" aria-haspopup="dialog" aria-label="補足説明">?</button></th>
               <th scope="col">複勝率（3着内）</th>
-              <th scope="col">ロマン枠 <button type="button" class="release-badge" data-release="romance" aria-label="新機能の使い方">NEW!!</button> <button type="button" class="market-help-button" data-help="romance" aria-expanded="false" aria-controls="marketExplanation" aria-haspopup="dialog" aria-label="補足説明">?</button></th>
+              <th scope="col">ロマン枠 <button type="button" class="release-badge" data-release="romance" aria-label="新機能の使い方"> </button> <button type="button" class="market-help-button" data-help="romance" aria-expanded="false" aria-controls="marketExplanation" aria-haspopup="dialog" aria-label="補足説明">?</button></th>
               <th scope="col">第1層根拠（削る・足す理由）</th>
             </tr>
           </thead>
@@ -212,7 +213,7 @@
       <p class="allocation-feedback allocation-error" id="allocationError" role="status"></p>
     </section>
     <section class="card" id="snapshotSection" aria-labelledby="snapshotHeading">
-      <h2 id="snapshotHeading">時点別スナップショット <button type="button" class="release-badge" data-release="snapshots" aria-label="新機能の使い方">NEW!!</button></h2>
+      <h2 id="snapshotHeading">時点別スナップショット <button type="button" class="release-badge" data-release="snapshots" aria-label="新機能の使い方"> </button></h2>
       <form id="snapshotForm" class="snapshot-controls">
         <label>時点ラベル <input id="snapshotLabel" required maxlength="60" placeholder="例 木曜枠後"></label>
         <button type="submit" class="btn-primary">スナップショット保存</button>
@@ -634,7 +635,12 @@
     </div>
 
     <div class="latest-race-import">
-      <button type="button" class="btn-primary" id="btnLoadLatestRace" aria-describedby="latestRaceStatus">📥 最新レース読込 <span class="release-badge">NEW!!</span></button>
+      <button type="button" class="btn-primary" id="btnLoadLatestRace" aria-describedby="latestRaceStatus">最新配信データを取得</button>
+      <div class="allocation-controls" id="liveRaceChoices" hidden>
+        <label for="liveRaceSelect">配信データ（LIVE）</label>
+        <select class="paste-format-select" id="liveRaceSelect"></select>
+        <button type="button" class="btn-secondary" id="btnApplyLiveRace">盤面に反映</button>
+      </div>
       <p class="allocation-feedback" id="latestRaceStatus" role="status"></p>
     </div>
 
@@ -735,7 +741,7 @@
       <button type="button" class="modal-close" id="btnCloseHelp" aria-label="閉じる">×</button>
     </div>
     <p class="dialog-brand">TRICK LOGIC // EV Calibrator</p>
-    <p class="guide-version" id="helpGuideVersion" hidden>Ver.2.3（<time datetime="2026-11-26">2026/11/26</time> リリース）</p>
+    <p class="guide-version" id="helpGuideVersion" hidden>v2.4（<time datetime="2026-11-26">2026/11/26</time> リリース）</p>
     <div id="helpModalBody"></div>
     <div class="guide-manual" id="helpGuideManual" hidden><a class="action-link btn-primary" href="./guide/" target="_blank" rel="noopener">📖 マニュアルを見る</a></div>
   </div>
@@ -805,11 +811,11 @@
   </div>
 </dialog>
 <dialog class="app-dialog release-dialog" id="releaseDialog" aria-labelledby="releaseTitle">
-  <div class="dialog-header"><h2 id="releaseTitle">v2.3 リリースノート・使い方</h2>
+  <div class="dialog-header"><h2 id="releaseTitle">v2.4 リリースノート・使い方</h2>
     <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる">×</button></form>
   </div>
   <p id="manualStatus" role="status" hidden></p>
-  <p class="guide-version">Ver.2.3（<time datetime="2026-11-26">2026/11/26</time> リリース）</p>
+  <p class="guide-version">v2.4（<time datetime="2026-11-26">2026/11/26</time> リリース）</p>
   <div data-data-guide></div>
   <div class="guide-manual"><a class="action-link btn-primary" href="./guide/" target="_blank" rel="noopener">📖 ビジュアル操作ガイド（画像付き）を開く</a></div>
   <div id="manualMarkdown" hidden></div>
@@ -831,7 +837,7 @@
     </ol>
     <p>保存先はこのブラウザーです。</p>
   </section>
-  <section id="release-latest" tabindex="-1"><h3>最新レース読込</h3><p>「📥 最新レース読込」を押すと、その時点で配信されているレースデータを盤面に反映します。旧盤面と比較する場合は先にスナップショットを保存します。</p></section>
+  <section id="release-latest" tabindex="-1"><h3>最新レース読込</h3><p>起動時に配信データを取得します。「レース読込」の「最新配信データを取得」で更新し、配信レースを選べます。編集済みの盤面を切り替える前に、スナップショットを保存できます。</p></section>
   <section id="release-romance" tabindex="-1"><h3>✨ ロマン枠</h3><p>応援や主観で加点した馬に付ける目印です。タグの切り替えは勝率配分やEVを変えず、連系EVでも対象馬に印を表示します。</p></section>
 </dialog>
 <aside id="marketExplanation" class="market-explanation" role="dialog" aria-labelledby="marketExplanationTitle" hidden>
@@ -879,11 +885,11 @@
 
   <script src="./js/result-audit.js?v=2.3.9" defer></script>
   <script src="./js/calculator.js" defer></script>
-  <script src="./js/parser.js" defer></script>
-  <script src="./js/share.js?v=2.3.9" defer></script>
+  <script src="./js/parser.js?v=live-feed" defer></script>
+  <script src="./js/share.js?v=live-feed" defer></script>
   <script src="./js/combo-ui.js?v=2.3.13" defer></script>
   <script src="./js/result-audit-ui.js?v=2.3.10" defer></script>
   <script src="./js/snapshots.js" defer></script>
-  <script src="./js/app.js?v=2.3.13" defer></script>
+  <script src="./js/app.js?v=live-feed" defer></script>
 </body>
 </html>

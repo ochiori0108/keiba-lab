@@ -73,6 +73,12 @@
 3. **盤面キャリブレーション**: 本ツールの「AIテーブル一括貼付」からインポートし、勝率配分とEVを最終調整。
 4. **時系列監視・公開**: 直前オッズの歪み（`REBOUND_OK`）を確認し、盤面URLをX（`@tricklogic_lab`）へ共有。
 
+### GAS配信の読込
+
+- ローカルではリポジトリのルートから `python -m http.server 8000 --bind 127.0.0.1` を実行し、`http://127.0.0.1:8000/apps/ev-calibrator/` を開くと、GASが更新する `app/races/latest.json` を読み込めます。
+- Vercel の Root Directory は `apps/ev-calibrator` です。ビルド時にリポジトリ内の `app/races/latest.json` を `races/gas-latest.json` にコピーするため、プロジェクト設定で **Include source files outside of the Root Directory in the Build Step** を有効にします。GASの更新は `main` へのコミットがデプロイされた時点から取得できます。
+- アプリはGAS配信を優先します。従来の単一レースJSONは `apps/ev-calibrator/races/latest.json` から読み込めます。選んだ配信レースが0頭のときは待機表示を出し、開いている盤面を保持します。
+
 ---
 
 © 2026 **TRICK LOGIC // 歪み標本室** (`@tricklogic_lab`)

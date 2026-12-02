@@ -10,6 +10,7 @@
     TYPES, ticketKey, ticketSizes: size, MARKS, MAX_HORSES, EPS,
     readDecimal, readOdds, readDelta, getDriftStats, computeWinAllocation, shownEffective
   } = calc;
+  const DEFAULT_GAS_WIN_ODDS = 10.0;
 
   function readHorseNum(value) {
     const stripped = String(value ?? "").normalize("NFKC").replace(/[【\[\(】\]\)]/g, "").trim();
@@ -221,6 +222,52 @@
     return { title: data.raceName.trim(), raceCharacter, updatedAt, horses };
   }
 
+  function readRaceFeed(data, raceTypes, raceTypeAliases) {
+    const isGas = Array.isArray(data?.races);
+    const races = isGas ? data.races : [data];
+    return {
+      isGas,
+      races: races.map(race => {
+        const title = (typeof race?.raceName === "string" && race.raceName.trim()) || "名称未設定のレース";
+        const id = String(race?.raceId ?? [race?.date, race?.venue, race?.raceNumber, title].join("|"));
+        const entry = { id, title, label: [race?.venue, race?.raceNumber && `${race.raceNumber}R`, title].filter(Boolean).join(" ") };
+        if (Array.isArray(race?.horses) && race.horses.length === 0) return { ...entry, waiting: true };
+        try {
+          const raceType = raceTypeAliases.get(race?.raceType) ?? race?.raceType;
+          const stamp = race?.updatedAt ?? (isGas ? data.updatedAt : null);
+          const updatedAt = typeof stamp === "string" ? stamp.trim().replace(/\s+最終更新(?:（[^）]*）)?$/, "") : stamp;
+          const latest = readLatestRace({
+            ...race, raceType, updatedAt,
+            horses: isGas && Array.isArray(race.horses) ? race.horses.map(row => ({
+              ...row, num: readHorseNum(row?.number ?? row?.num),
+              odds: readOdds(row?.winOdds ?? row?.odds ?? DEFAULT_GAS_WIN_ODDS)
+            })) : race?.horses
+          }, raceTypes);
+          const conditions = { ...race };
+          if (isGas) {
+            // Spreadsheet dates can include a time and UTC offset. Use the JST calendar date.
+            const date = typeof race.date === "string" ? race.date.trim() : "";
+            if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+              const instant = Date.parse(date);
+              conditions.date = Number.isFinite(instant) ? new Date(instant + 9 * 3600000).toISOString().slice(0, 10) : "";
+            }
+            latest.horses.forEach((horse, index) => {
+              const row = race.horses[index];
+              horse.feedDetails = Object.entries({ 騎手: row.jockey, 父: row.sire, 母父: row.bms,
+                素点: row.baseScore, 馬場補正: row.trackBonus, 複勝オッズ: row.placeOdds,
+                仮単勝オッズ: row.winOdds == null && row.odds == null ? horse.odds.toFixed(1) : null })
+                .filter(([, value]) => typeof value === "number" || (typeof value === "string" && value.trim()))
+                .map(([label, value]) => `${label} ${String(value).trim().slice(0, 80)}`).join(" ／ ");
+            });
+          }
+          return { ...entry, latest, conditions };
+        } catch (error) {
+          return { ...entry, error: error.message };
+        }
+      })
+    };
+  }
+
   function planPasteImport(raw, format, mode, { horses, floorLockEnabled }) {
     const lines = raw.split(/\r?\n/).map((text, i) => ({ text, line: i + 1 })).filter(({ text }) => text.trim());
     const ai = format === "allocation" || (format === "auto" && looksLikeAllocation(lines));
@@ -386,5 +433,5 @@
     return { entries, errors };
   }
 
-  return { planPasteImport, readLatestRace, parseBatch, readHorseNum, readCombinationOdds, readCombinationQuote, readStake, newRaceHorse, updateCurrentOdds };
+  return { planPasteImport, readLatestRace, readRaceFeed, parseBatch, readHorseNum, readCombinationOdds, readCombinationQuote, readStake, newRaceHorse, updateCurrentOdds };
 });

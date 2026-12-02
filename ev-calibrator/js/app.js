@@ -11,7 +11,7 @@
   } = ComboEngine;
   const { planPasteImport, readHorseNum, newRaceHorse, updateCurrentOdds } = window.EVParser;
   const share = window.EVShare;
-  const LATEST_RACE_URL = new URL("../races/latest.json", document.currentScript.src);
+  const LATEST_RACE_PATHS = ["./races/latest.json", "../../app/races/latest.json", "./races/gas-latest.json"];
   const LATEST_RACE_TYPE_ALIASES = new Map([
     ["chaos", "highVariance"], ["speed", "ability"], ["tough", "endurance"], ["stamina", "endurance"]
   ]);
@@ -729,6 +729,7 @@
               <span data-value="ev" data-format="pill"></span>
             </div>
           </div>
+          ${h.feedDetails ? `<p class="card-desc">${escapeHtml(h.feedDetails)}</p>` : ""}
           <div class="mark-row horse-marks" role="group" aria-label="${escapeHtml(h.name)}の印">${markButtons}</div>
           <div class="horse-grid">
             <div class="metric-box">
@@ -1425,6 +1426,7 @@
     comboAnalysis?.reset();
     auditSessionId = ResultAudit.newId();
     state.raceTitle = title;
+    delete state.live;
     state.raceCharacter = null;
     state.paceScenario = null;
     state.raceConditions = {};
@@ -1566,7 +1568,8 @@
     document.getElementById("allocationRaceContext").hidden = !context.length;
     document.getElementById("raceContextValues").innerHTML = context.map(([label, value]) =>
       `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join("");
-    document.getElementById("raceMetaLabel").textContent = state.raceTitle || "レース観測データ";
+    document.getElementById("raceMetaLabel").textContent = (state.live ? "配信データ（LIVE） ／ " : "")
+      + (state.raceTitle || "レース観測データ");
     renderKenStatus();
   }
 
@@ -2842,6 +2845,7 @@
     window.installRaceSnapshots(() => ({ state, allocation: computeWinAllocation(state.horses, state.floorLockEnabled), combo: comboAnalysis.snapshot() }));
     renderAll();
     document.documentElement.dataset.appReady = "true";
+    refreshLatestRaces(true);
   }
 
   const releaseDialog = document.getElementById("releaseDialog");
@@ -2985,39 +2989,106 @@
 
   const latestButton = document.getElementById("btnLoadLatestRace");
   const latestRaceStatus = document.getElementById("latestRaceStatus");
-  latestButton.addEventListener("click", async () => {
-    const session = auditSessionId;
+  const liveFeedNotice = document.getElementById("liveFeedNotice");
+  const liveRaceChoices = document.getElementById("liveRaceChoices");
+  const liveRaceSelect = document.getElementById("liveRaceSelect");
+  const applyLiveButton = document.getElementById("btnApplyLiveRace");
+  let liveRaces = [];
+  let activeLiveRaceId;
+  let autoApplyBoard;
+
+  async function fetchLatestRaces() {
+    let legacy;
+    let problem;
+    for (const path of LATEST_RACE_PATHS) {
+      try {
+        const source = await fetchText(path, AbortSignal.timeout(7000));
+        const data = JSON.parse(source.replace(/^\uFEFF/, ""));
+        if (!Array.isArray(data?.races) && !Array.isArray(data?.horses)) throw new Error("配信JSONの形式を確認してください。");
+        const feed = window.EVParser.readRaceFeed(data, RACE_CHARACTERS, LATEST_RACE_TYPE_ALIASES);
+        // The app's local latest.json can still contain the legacy distribution.
+        if (feed.isGas) return feed.races;
+        if (feed.races[0]?.error) throw new Error(feed.races[0].error);
+        legacy ??= feed.races;
+      } catch (error) {
+        if (!problem || problem.message === "HTTP 404") problem = error;
+      }
+    }
+    if (legacy) return legacy;
+    throw problem;
+  }
+
+  function setLiveNotice(message) {
+    liveFeedNotice.textContent = message;
+    liveFeedNotice.hidden = !message;
+  }
+
+  function describeLiveSelection() {
+    const entry = liveRaces[liveRaceSelect.value];
+    applyLiveButton.disabled = latestButton.disabled || !entry?.latest;
+    const message = !entry || entry.waiting ? "配信データ待機中（出走馬0頭）"
+      : entry.error ? "配信レースを読み込めません。 " + entry.error : "";
+    setLiveNotice(message);
+    latestRaceStatus.textContent = message || `${entry.latest.horses.length}頭を取得しました。`;
+    return entry;
+  }
+
+  function applyLiveRace(entry, automatic = false) {
+    const { latest, conditions, id } = entry;
+    resetRaceContext(latest.title);
+    state.live = true;
+    state.horses = cloneState(latest.horses);
+    const changed = applyImportedRaceConditions(conditions, latest.title, latest.horses.length, latest.raceCharacter);
+    state.updatedAt = latest.updatedAt;
+    state.floorLockEnabled = false;
+    state.timestamps = [];
+    state.selectedRadarNum = state.selectedDriftNum = latest.horses[0].num;
+    renderImportedRace(changed);
+    activeLiveRaceId = id;
+    autoApplyBoard = auditSessionId + JSON.stringify(state);
+    if (!automatic && importModal.classList.contains("open")) {
+      importModal.classList.remove("open");
+      openAppTab("horses", true);
+    }
+    if (!automatic) showToast("「" + latest.title + "」を読み込みました。");
+  }
+
+  async function refreshLatestRaces(automatic = false) {
+    if (latestButton.disabled) return;
+    if (automatic && !new URL(location.href).searchParams.has("state") && !location.hash.startsWith("#tl=")) {
+      autoApplyBoard = auditSessionId + JSON.stringify(state);
+    }
     latestButton.disabled = true;
+    applyLiveButton.disabled = true;
+    liveRaceSelect.disabled = true;
     latestRaceStatus.textContent = "最新レースを読み込んでいます…";
     try {
-      const source = await fetchText(LATEST_RACE_URL, AbortSignal.timeout(7000));
-      const data = JSON.parse(source.replace(/^\uFEFF/, ""));
-      const raceType = LATEST_RACE_TYPE_ALIASES.get(data?.raceType) ?? data?.raceType;
-      const updatedAt = typeof data?.updatedAt === "string"
-        ? data.updatedAt.trim().replace(/\s+最終更新(?:（[^）]*）)?$/, "") : data?.updatedAt;
-      const latest = window.EVParser.readLatestRace({ ...data, raceType, updatedAt }, RACE_CHARACTERS);
-      if (session !== auditSessionId) throw new Error("読込中に別のレースへ切り替わりました。");
-      resetRaceContext(latest.title);
-      state.horses = latest.horses;
-      const changed = applyImportedRaceConditions(data, latest.title, latest.horses.length, latest.raceCharacter);
-      state.updatedAt = latest.updatedAt;
-      state.floorLockEnabled = false;
-      state.timestamps = [];
-      state.selectedRadarNum = state.selectedDriftNum = latest.horses[0].num;
-      renderImportedRace(changed);
-      importModal.classList.remove("open");
-      latestRaceStatus.textContent = "";
-      openAppTab("horses", true);
-      showToast("「" + latest.title + "」を読み込みました。");
+      const selectedId = liveRaces[liveRaceSelect.value]?.id ?? activeLiveRaceId;
+      liveRaces = await fetchLatestRaces();
+      liveRaceChoices.hidden = !liveRaces.length;
+      liveRaceSelect.replaceChildren(...liveRaces.map((race, index) =>
+        new Option(race.label + (race.waiting ? "（出走馬0頭）" : ""), String(index))));
+      liveRaceSelect.selectedIndex = liveRaces.length ? Math.max(0, liveRaces.findIndex(race => race.id === selectedId)) : -1;
+      const entry = describeLiveSelection();
+      if (entry?.latest && autoApplyBoard === auditSessionId + JSON.stringify(state)) applyLiveRace(entry, automatic);
     } catch (error) {
       const message = error.message === "HTTP 404"
         ? "最新レースはまだ配信されていません。表の貼り付けや手入力で読み込めます。"
         : "最新レースを読み込めません。 " + error.message;
       latestRaceStatus.textContent = message;
-      if (!importModal.classList.contains("open")) showToast(message);
+      setLiveNotice(message);
     } finally {
       latestButton.disabled = false;
+      liveRaceSelect.disabled = false;
+      applyLiveButton.disabled = !liveRaces[liveRaceSelect.value]?.latest;
     }
+  }
+
+  latestButton.addEventListener("click", () => refreshLatestRaces());
+  liveRaceSelect.addEventListener("change", describeLiveSelection);
+  applyLiveButton.addEventListener("click", () => {
+    const entry = liveRaces[liveRaceSelect.value];
+    if (entry?.latest) applyLiveRace(entry);
   });
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-release]");

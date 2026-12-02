@@ -102,6 +102,7 @@
       num, name, odds,
       adjustDelta: number(horse.adjustDelta, -100, 100, num + "番の増減（−100〜100ポイント）"),
       reason: text(horse.reason ?? "", 1024, num + "番の第1層根拠"),
+      ...(horse.feedDetails ? { feedDetails: text(horse.feedDetails, 600, num + "番の配信情報") } : {}),
       initialOdds: horse.initialOdds === null ? null : number(horse.initialOdds, MIN_ODDS, MAX_ODDS, num + "番の基準オッズ"),
       initialOddsTime: text(horse.initialOddsTime ?? "", 60, num + "番の基準時点"),
       oddsHistory: list(horse.oddsHistory, MAX_HISTORY, num + "番のオッズ推移")
@@ -165,6 +166,7 @@
     return {
       format: FORMAT, version: VERSION,
       raceTitle: text(board.raceTitle, 160, "レース名"),
+      ...(board.live === true ? { live: true } : {}),
       ...(board.updatedAt == null ? {} : { updatedAt: validateUpdatedAt(board.updatedAt) }),
       raceConditions: validateConditions(board.raceConditions),
       raceCharacter: choice(board.raceCharacter, [null, ...CHARACTER_TYPES], "レース性格"),
@@ -187,6 +189,7 @@
     return validateBoard({
       format: FORMAT, version: VERSION,
       raceTitle: state.raceTitle,
+      live: state.live,
       updatedAt: state.updatedAt,
       raceConditions: state.raceConditions,
       raceCharacter: state.raceCharacter,
@@ -204,6 +207,7 @@
       horses: state.horses.map(horse => ({
         num: horse.num, name: horse.name, odds: horse.odds, adjustDelta: horse.adjustDelta,
         reason: includeReasons ? horse.reason : "",
+        feedDetails: horse.feedDetails,
         initialOdds: horse.initialOdds ?? null,
         initialOddsTime: horse.initialOddsTime,
         oddsHistory: horse.oddsHistory ?? [horse.odds],

@@ -1,8 +1,9 @@
 {
+  "buildCommand": "node -e \"require('node:fs').copyFileSync('../../app/races/latest.json', 'races/gas-latest.json')\"",
   "outputDirectory": ".",
   "headers": [
     {
-      "source": "/races/latest.json",
+      "source": "/races/:feed(latest|gas-latest).json",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     }
   ],
