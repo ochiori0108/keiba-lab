@@ -47,6 +47,10 @@ let curPlace = "中山";
 let onlyPlay = false;
 const raceDecisionLabels = { play: "やる", skip: "やらない", watch: "様子見" };
 const raceDecisions = new Map();
+const raceMarkOrder = typeof MARK_ORDER === "undefined" ? ["◎", "○", "▲", "△", "☆", "消"] : MARK_ORDER;
+const raceMarkRank = new Map(raceMarkOrder.map((mark, index) => [mark, index]));
+const raceMarkPriority = mark => raceMarkRank.get(mark) ?? raceMarkRank.size;
+const compareRaceMarks = (a, b) => raceMarkPriority(a.mark) - raceMarkPriority(b.mark);
 try {
   Object.entries(JSON.parse(localStorage.getItem("tyche_race_decisions") || "{}")).forEach(([id, value]) => {
     if (Object.hasOwn(raceDecisionLabels, value)) raceDecisions.set(id, value);
@@ -158,7 +162,7 @@ function setRaceFeed(next) {
     const marks = savedMarks(race);
     race.horses.forEach(horse => {
       const mark = marks[horse.umaban];
-      if (mark === "" || MARK_RANK.has(mark)) horse.mark = mark;
+      if (mark === "" || raceMarkRank.has(mark)) horse.mark = mark;
     });
   });
   const matched = previous ? next.findIndex(race => race.race_id === previous.race_id) : -1;
@@ -201,6 +205,97 @@ const latestFeedOverride = new URLSearchParams(location.search).get("src")?.trim
 let verificationMode = false;
 let hideBelowHighEv = false;
 let raceFeedRequest = 0;
+function normalizeRaceFeed(raw) {
+  const source = Array.isArray(raw) ? raw : Array.isArray(raw?.races) ? raw.races : [raw];
+  if (!source.length) throw new Error("配信にレースがありません。");
+
+  const text = value => typeof value === "string" ? value.trim() : "";
+  const number = value => {
+    const input = typeof value === "string" ? value.normalize("NFKC").trim() : value;
+    if (typeof input !== "number" && (typeof input !== "string" || !/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(input))) return null;
+    const parsed = Number(input);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+  const odds = (value, range = false) => {
+    const input = typeof value === "string" ? value.normalize("NFKC").trim().replace(/倍$/, "") : value;
+    const quotes = range && typeof input === "string" ? input.split(/[-~〜～−–]/).map(number) : [number(input)];
+    if (quotes.length > 2 || quotes.some(quote => quote === null || quote < 1 || quote > 1000000) || quotes[0] > quotes.at(-1)) return null;
+    return quotes[0];
+  };
+
+  const next = source.map((race, index) => {
+    if (!Array.isArray(race?.horses) || !race.horses.length || race.horses.length > 18) {
+      throw new Error("出走馬は1〜18頭必要です。");
+    }
+    const name = text(race.race_name ?? race.raceName) || "名称未設定";
+    const place = text(race.place ?? race.venue) || name.match(/^(札幌|函館|福島|新潟|東京|中山|中京|京都|阪神|小倉)/)?.[1] || "中央";
+    const time = text(race.time ?? race.postTime) || "15:30";
+    const id = race.race_id ?? race.raceId ?? race.id;
+    const raceId = (typeof id === "number" ? String(id) : text(id))
+      || JSON.stringify([race.date ?? "", place, race.raceNumber ?? index + 1, name, time]);
+
+    const horseNumbers = race.horses.map(horse => number(horse?.umaban ?? horse?.number ?? horse?.num));
+    const validNumber = value => Number.isInteger(value) && value >= 1 && value <= 18;
+    const available = Array.from({ length: 18 }, (_, i) => i + 1).filter(value => !horseNumbers.includes(value));
+    const seen = new Set();
+    const entries = race.horses.map((horse, i) => {
+      const value = horse ?? {};
+      const recordedNumber = horseNumbers[i];
+      const umaban = validNumber(recordedNumber) && !seen.has(recordedNumber) ? recordedNumber : available.shift();
+      seen.add(umaban);
+      const win = odds(value.odds_win ?? value.winOdds ?? value.odds);
+      const place = odds(value.odds_place ?? value.placeOdds, true);
+      const score = number(value.baseScore ?? value.score);
+      const bonus = number(value.trackBonus ?? value.trackAdj);
+      return {
+        win, place,
+        horse: {
+          umaban, name: text(value.name) || `${umaban}番（馬名未確認）`, jockey: text(value.jockey) || "未確認",
+          // エンジンへの入力だけ仮の単勝を渡し、欠損値は計算後に 0 へ戻す。
+          odds_win: win ?? 1.1, odds_place: place,
+          baseScore: score !== null && score >= 0 && score <= 1000000 ? score : null,
+          trackBonus: bonus !== null && Math.abs(bonus) <= 1000000 ? bonus : 0,
+          mark: raceMarkRank.has(value.mark) ? value.mark : "",
+          tags: Array.isArray(value.tags) ? value.tags.filter(tag => typeof tag === "string") : [],
+          course_rank: text(value.course_rank), jockey_rank: text(value.jockey_rank),
+        },
+        marketProb: number(value.marketProb), modelProb: number(value.modelProb), ev: number(value.ev),
+      };
+    });
+
+    const normalized = normalizeRace({
+      race_id: raceId, place, race_name: name, time,
+      course: text(race.course) || [place, text(race.surface), race.distance ? `${race.distance}m` : ""].filter(Boolean).join(" "),
+      race_tags: Array.isArray(race.race_tags) ? race.race_tags.filter(tag => typeof tag === "string") : [],
+      horses: entries.map(entry => entry.horse),
+    });
+    normalized.result = race.result;
+
+    // 配信元の確率・EVは保持し、盤面の評価は従来どおりエンジンで計算する。
+    normalized.horses.forEach((horse, i) => {
+      const { win, place, marketProb, modelProb, ev } = entries[i];
+      Object.assign(horse, { marketProb, modelProb, ev, estimatedPlaceOdds: place === null && win !== null });
+      if (win !== null) return;
+      horse.odds_win = 0;
+      horse.rawM = 0;
+      horse.pop = "—";
+      if (place === null) Object.assign(horse, { odds_place: 0, baseP3: 0, baseP2: 0 });
+    });
+    if (entries.some(entry => entry.win === null)) {
+      const quoted = normalized.horses.filter(horse => horse.odds_win > 0).sort((a, b) => a.pop - b.pop);
+      const marketTotal = quoted.reduce((total, horse) => total + horse.rawM, 0);
+      normalized.horses.filter(horse => !horse.odds_win).forEach(horse => { horse.marketP1 = 0; });
+      quoted.forEach((horse, i) => {
+        horse.pop = i + 1;
+        horse.marketP1 = horse.rawM / marketTotal * 100;
+      });
+    }
+    return normalized;
+  });
+  if (new Set(next.map(race => race.race_id)).size !== next.length) throw new Error("レースIDが重複しています。");
+  return next;
+}
+
 async function refreshRaceFeed(source = latestFeedOverride || PRIMARY_FEED_URL) {
   const request = ++raceFeedRequest;
   const status = document.getElementById("latestRaceFeedStatus");
@@ -440,9 +535,9 @@ reducedMotion.addEventListener("change", () => {
 function renderHorseRanking(horses, animate = true) {
   const winEv = horse => horse.evWin ?? horse.p1 / 100 * horse.odds_win;
   const byNumber = (a, b) => a.umaban - b.umaban;
-  const ranked = [...horses].sort((a, b) => (winEv(b) || 0) - (winEv(a) || 0) || compareMarks(a, b) || byNumber(a, b));
+  const ranked = [...horses].sort((a, b) => (winEv(b) || 0) - (winEv(a) || 0) || compareRaceMarks(a, b) || byNumber(a, b));
   const visibleHorses = hideBelowHighEv ? horses.filter(h => (winEv(h) || 0) >= 1.20) : horses;
-  const shown = sortByRank ? [...visibleHorses].sort((a, b) => (winEv(b) || 0) - (winEv(a) || 0) || compareMarks(a, b) || byNumber(a, b)) : [...visibleHorses].sort(byNumber);
+  const shown = sortByRank ? [...visibleHorses].sort((a, b) => (winEv(b) || 0) - (winEv(a) || 0) || compareRaceMarks(a, b) || byNumber(a, b)) : [...visibleHorses].sort(byNumber);
   const label = sortByRank ? "期待値順" : "馬番順";
   const sortButton = document.getElementById("sortToggleBtn");
   sortButton.dataset.order = sortByRank ? "ev" : "number";
@@ -467,7 +562,7 @@ function renderHorseRanking(horses, animate = true) {
     const lowEv = !Number.isFinite(win) || win < 1.00;
     const evBand = lowEv ? "ev-low" : (win < 1.20 ? "ev-amber" : "ev-high-band");
     const evBadge = lowEv ? "⛔ 買うなアラート（EV 1.00未満）" : (win < 1.20 ? "薄利圏（防衛枠のみ推奨）" : "期待値優位圏");
-    const marks = MARK_ORDER.map(m => `<button type="button" class="mk-btn ${h.mark === m ? "active" : ""}" aria-pressed="${h.mark === m}"${lowEv && !verificationMode ? " disabled" : ""} onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
+    const marks = raceMarkOrder.map(m => `<button type="button" class="mk-btn ${h.mark === m ? "active" : ""}" aria-pressed="${h.mark === m}"${lowEv && !verificationMode ? " disabled" : ""} onclick="tapMark(${h.umaban},'${m}')">${m}</button>`).join("");
     return `<article class="h-card ${cls}${highlight ? " is-high-ev" : ""} ${evBand}" data-horse-number="${h.umaban}">
       <div class="h-main">
         <span class="uma-no" aria-label="${h.umaban}番">${h.umaban}</span>
@@ -706,7 +801,7 @@ function renderAll(animateRanking = true) {
     const raceLocked = !hs.some(h => (h.evWin ?? 0) >= 1.00) && !verificationMode;
     const decision = raceLocked ? "skip" : (raceDecisions.get(r.race_id) || "watch");
     if (onlyPlay && decision !== "play") return "";
-    const top = [...hs].sort((a, b) => (b.p2 * (b.isGem ? 1.2 : 1)) - (a.p2 * (a.isGem ? 1.2 : 1)) || compareMarks(a, b) || a.umaban - b.umaban)[0];
+    const top = [...hs].sort((a, b) => (b.p2 * (b.isGem ? 1.2 : 1)) - (a.p2 * (a.isGem ? 1.2 : 1)) || compareRaceMarks(a, b) || a.umaban - b.umaban)[0];
     if (!top) return "";
     const isSel = i === curIdx;
     const options = Object.entries(raceDecisionLabels).map(([value, label]) =>
@@ -744,12 +839,12 @@ function renderAll(animateRanking = true) {
   document.getElementById("betRaceName").textContent = race.race_name;
   document.getElementById("betRaceCourse").textContent = `${race.course || ""} (${horses.length}頭)`;
   document.getElementById("betRaceTags").innerHTML = (race.race_tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-  const byOdds = [...horses].sort((a, b) => a.odds_win - b.odds_win);
+  const byOdds = horses.filter(horse => horse.odds_win > 0).sort((a, b) => a.odds_win - b.odds_win);
   const cw = document.getElementById("chaosWarn");
   if (cw) cw.classList.toggle("hidden", !(byOdds.filter(x => x.odds_win <= 5.0).length >= 3 && byOdds.slice(0, 3).every(x => x.mark === "消")));
   renderHorseRanking(horses, animateRanking);
   document.getElementById("betTypeBar").innerHTML = betTypes.map(t => `<button class="type-btn ${activeTypes.includes(t) ? "active" : ""}" onclick="toggleBetType('${t}')">${t}</button>`).join("");
-  const allPools = generateAllPools(horses, axisMode);
+  const allPools = generateAllPools(horses.filter(horse => horse.odds_win > 0), axisMode);
   if (!verificationMode) {
     Object.keys(allPools).forEach(type => {
       allPools[type] = allPools[type].filter(ticket => {
@@ -835,12 +930,12 @@ function renderAll(animateRanking = true) {
       document.getElementById("betJudgeBanner").append(warning);
     }
     renderAllocationList(rows, rBudget, used);
-    const marks = [...horses].filter(horse => MARK_RANK.has(horse.mark))
-      .sort((a, b) => compareMarks(a, b) || a.umaban - b.umaban);
+    const marks = [...horses].filter(horse => raceMarkRank.has(horse.mark))
+      .sort((a, b) => compareRaceMarks(a, b) || a.umaban - b.umaban);
     const markLine = marks.map(horse => horse.mark + horse.umaban + " " + horse.name).join(" ／ ");
     const horseByNumber = new Map(horses.map(horse => [horse.umaban, horse]));
     const ticketRank = row => row.label.split(/[-→]/).map(Number)
-      .map(number => markPriority(horseByNumber.get(number)?.mark)).sort((a, b) => a - b);
+      .map(number => raceMarkPriority(horseByNumber.get(number)?.mark)).sort((a, b) => a - b);
     const memoRows = [...rows].sort((a, b) => {
       const typeOrder = orderedTypes.indexOf(a.type) - orderedTypes.indexOf(b.type);
       if (typeOrder) return typeOrder;
@@ -858,7 +953,7 @@ function renderAll(animateRanking = true) {
   const pnlCardsHtml = pnlRaces.map(r => {
     const rec = pnlLogs.find(x => x.id === r.race_id);
     const hsEval = evaluateRace(r);
-    const rkList = [...hsEval].sort((a, b) => ((b.mark === "消" ? -999 : b.p2) + (b.isGem ? 12 : 0) - (b.isTrap ? 15 : 0)) - ((a.mark === "消" ? -999 : a.p2) + (a.isGem ? 12 : 0) - (a.isTrap ? 15 : 0)) || compareMarks(a, b) || a.umaban - b.umaban);
+    const rkList = [...hsEval].sort((a, b) => ((b.mark === "消" ? -999 : b.p2) + (b.isGem ? 12 : 0) - (b.isTrap ? 15 : 0)) - ((a.mark === "消" ? -999 : a.p2) + (a.isGem ? 12 : 0) - (a.isTrap ? 15 : 0)) || compareRaceMarks(a, b) || a.umaban - b.umaban);
     rkList.forEach((h, idx) => { h.aiRank = idx + 1; });
     const res = getRaceResult(r);
     if (res && Array.isArray(res.top3) && res.top3.length >= 3) {
@@ -899,7 +994,7 @@ function pickRace(i) { curIdx = i; selTickets.clear(); switchTab("bet"); renderA
 function tapMark(uma, mk) {
   const r = races[curIdx];
   const h = r.horses.find(x => x.umaban === uma);
-  if (!h || !MARK_RANK.has(mk)) return;
+  if (!h || !raceMarkRank.has(mk)) return;
   const evaluated = evaluateRace(r).find(item => item.umaban === uma);
   if (!verificationMode && (evaluated?.evWin ?? 0) < 1.00) return;
   const getMarkButton = () => [...document.querySelectorAll(`[data-horse-number="${uma}"] .mk-btn`)]
