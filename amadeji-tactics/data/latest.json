@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T16:51:30+09:00",
+  "updatedAt": "2026-12-02T16:54:49+09:00",
   "source": "TRICK_LOGIC_SHEET",
   "races": [
     {
@@ -212,6 +212,432 @@
           "trackBonus": 0,
           "winOdds": 21,
           "placeOdds": 5.8
+        }
+      ]
+    },
+    {
+      "raceId": "20261206_中山11_ラピスラズリS",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "中山",
+      "raceNumber": "11",
+      "raceName": "ラピスラズリS",
+      "surface": "芝",
+      "distance": 1200,
+      "turn": "18",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": [
+        {
+          "number": 1,
+          "name": "イツモニコニコ",
+          "jockey": "石橋脩",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 54.2,
+          "placeOdds": 13.8
+        },
+        {
+          "number": 2,
+          "name": "ウインモナーク",
+          "jockey": "松岡",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 40.6,
+          "placeOdds": 10.5
+        },
+        {
+          "number": 3,
+          "name": "エコロレジーナ",
+          "jockey": "菊沢",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 27.9,
+          "placeOdds": 7.5
+        },
+        {
+          "number": 4,
+          "name": "カウスリップ",
+          "jockey": "津村",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 16.1,
+          "placeOdds": 4.6
+        },
+        {
+          "number": 5,
+          "name": "カルプスペルシュ",
+          "jockey": "小林美",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 20.1,
+          "placeOdds": 5.6
+        },
+        {
+          "number": 6,
+          "name": "カンシン",
+          "jockey": "菅原明",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 19.2,
+          "placeOdds": 5.4
+        },
+        {
+          "number": 7,
+          "name": "サウザンサニー",
+          "jockey": "大野",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 71.6,
+          "placeOdds": 17.9
+        },
+        {
+          "number": 8,
+          "name": "ショウナンアビアス",
+          "jockey": "北村友",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 20.2,
+          "placeOdds": 5.6
+        },
+        {
+          "number": 9,
+          "name": "タマモイカロス",
+          "jockey": "内田博",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 28.4,
+          "placeOdds": 7.6
+        },
+        {
+          "number": 10,
+          "name": "ヒシアイラ",
+          "jockey": "プーシャン",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 5.2,
+          "placeOdds": 2
+        },
+        {
+          "number": 11,
+          "name": "ブラックチャリス",
+          "jockey": "横山武",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 8.1,
+          "placeOdds": 2.7
+        },
+        {
+          "number": 12,
+          "name": "マイネルレノン",
+          "jockey": "○○",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 71.3,
+          "placeOdds": 17.9
+        },
+        {
+          "number": 13,
+          "name": "マサノカナリア",
+          "jockey": "佐々木",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 36.3,
+          "placeOdds": 9.5
+        },
+        {
+          "number": 14,
+          "name": "メイショウヨゾラ",
+          "jockey": "田辺",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 21.6,
+          "placeOdds": 5.9
+        },
+        {
+          "number": 15,
+          "name": "レッドアヴァンティ",
+          "jockey": "○○",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 80.8,
+          "placeOdds": 20.2
+        },
+        {
+          "number": 16,
+          "name": "レッドエヴァンス",
+          "jockey": "ムーア",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 6.7,
+          "placeOdds": 2.4
+        },
+        {
+          "number": 17,
+          "name": "レディントン",
+          "jockey": "○○",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 91.1,
+          "placeOdds": 22.6
+        },
+        {
+          "number": 18,
+          "name": "ロジケープ",
+          "jockey": "丹内",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 4.3,
+          "placeOdds": 1.8
+        }
+      ]
+    },
+    {
+      "raceId": "20261206_阪神11_りんくうS",
+      "date": "Sun Dec 06 2026 00:00:00 GMT+0900 (GMT+09:00)",
+      "venue": "阪神",
+      "raceNumber": "11",
+      "raceName": "りんくうS",
+      "surface": "ダ",
+      "distance": 1200,
+      "turn": "18",
+      "trackCondition": "良",
+      "cushionValue": null,
+      "moistureRate": null,
+      "horses": [
+        {
+          "number": 1,
+          "name": "アイムインディ",
+          "jockey": "丹内",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 37.5,
+          "placeOdds": 9.8
+        },
+        {
+          "number": 2,
+          "name": "イノキ",
+          "jockey": "丸山",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 168.9,
+          "placeOdds": 41.3
+        },
+        {
+          "number": 3,
+          "name": "ウィップスティッチ",
+          "jockey": "団野",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 22.2,
+          "placeOdds": 6.1
+        },
+        {
+          "number": 4,
+          "name": "エーリアル",
+          "jockey": "プーシャン",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 15.4,
+          "placeOdds": 4.5
+        },
+        {
+          "number": 5,
+          "name": "クラシオン",
+          "jockey": "菊沢",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 48.1,
+          "placeOdds": 12.3
+        },
+        {
+          "number": 6,
+          "name": "グラスブランシュ",
+          "jockey": "木幡巧",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 59.1,
+          "placeOdds": 14.9
+        },
+        {
+          "number": 7,
+          "name": "サンコンクエスト",
+          "jockey": "○○",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 5.8,
+          "placeOdds": 2.2
+        },
+        {
+          "number": 8,
+          "name": "ジャスティンルマン",
+          "jockey": "荻野極",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 34.2,
+          "placeOdds": 9
+        },
+        {
+          "number": 9,
+          "name": "ジャックナダル",
+          "jockey": "川田",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 12.4,
+          "placeOdds": 3.7
+        },
+        {
+          "number": 10,
+          "name": "シュレン",
+          "jockey": "○○",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 17.7,
+          "placeOdds": 5
+        },
+        {
+          "number": 11,
+          "name": "ショウナンラリー",
+          "jockey": "鮫島駿",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 42.9,
+          "placeOdds": 11.1
+        },
+        {
+          "number": 12,
+          "name": "ショコラキュイ",
+          "jockey": "戸崎圭",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 8.8,
+          "placeOdds": 2.9
+        },
+        {
+          "number": 13,
+          "name": "シルフズミスチーフ",
+          "jockey": "Ｃデムーロ",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 38.4,
+          "placeOdds": 10
+        },
+        {
+          "number": 14,
+          "name": "スーパージョック",
+          "jockey": "田山",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 9.1,
+          "placeOdds": 2.9
+        },
+        {
+          "number": 15,
+          "name": "セントラルヴァレー",
+          "jockey": "坂井",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 12.8,
+          "placeOdds": 3.8
+        },
+        {
+          "number": 16,
+          "name": "ソリスクラヴィス",
+          "jockey": "亀田",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 10.8,
+          "placeOdds": 3.4
+        },
+        {
+          "number": 17,
+          "name": "タイキブリッツェン",
+          "jockey": "三浦",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 10.8,
+          "placeOdds": 3.4
+        },
+        {
+          "number": 18,
+          "name": "タマモジャスミン",
+          "jockey": "田口",
+          "sire": "",
+          "bms": "",
+          "baseScore": 0,
+          "trackBonus": 0,
+          "winOdds": 28.1,
+          "placeOdds": 7.5
         }
       ]
     }
