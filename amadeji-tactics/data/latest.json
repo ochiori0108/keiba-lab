@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T14:54:49+09:00",
+  "updatedAt": "2026-12-02T15:09:49+09:00",
   "source": "TRICK_LOGIC_SHEET",
   "races": [
     {
@@ -18,7 +18,7 @@
         {
           "number": 1,
           "name": "ヴァルツァーシャル",
-          "jockey": "斎藤",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -29,7 +29,7 @@
         {
           "number": 2,
           "name": "ウィルソンテソーロ",
-          "jockey": "川田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -40,7 +40,7 @@
         {
           "number": 3,
           "name": "カズタンジャー",
-          "jockey": "田山",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -51,7 +51,7 @@
         {
           "number": 4,
           "name": "シルバーレシオ",
-          "jockey": "Ｃデムーロ",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -62,7 +62,7 @@
         {
           "number": 5,
           "name": "ダノンフィーゴ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -73,7 +73,7 @@
         {
           "number": 6,
           "name": "ダブルハートボンド",
-          "jockey": "坂井",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -84,7 +84,7 @@
         {
           "number": 7,
           "name": "テンカジョウ",
-          "jockey": "池添",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -95,7 +95,7 @@
         {
           "number": 8,
           "name": "ドンインザムード",
-          "jockey": "荻野極",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -106,7 +106,7 @@
         {
           "number": 9,
           "name": "パイロマンサー",
-          "jockey": "ルメール",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -117,7 +117,7 @@
         {
           "number": 10,
           "name": "バトルクライ",
-          "jockey": "原",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -128,7 +128,7 @@
         {
           "number": 11,
           "name": "ハピ",
-          "jockey": "岩田望",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -139,7 +139,7 @@
         {
           "number": 12,
           "name": "ヘニーガイスト",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -150,7 +150,7 @@
         {
           "number": 13,
           "name": "ペリエール",
-          "jockey": "武豊",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -161,7 +161,7 @@
         {
           "number": 14,
           "name": "ミッキーファイト",
-          "jockey": "戸崎圭",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -172,7 +172,7 @@
         {
           "number": 15,
           "name": "ムルソー",
-          "jockey": "松山",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -183,7 +183,7 @@
         {
           "number": 16,
           "name": "ラムジェット",
-          "jockey": "三浦",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -194,7 +194,7 @@
         {
           "number": 17,
           "name": "リビアングラス",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -205,7 +205,7 @@
         {
           "number": 18,
           "name": "ルヴァレドクール",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -216,7 +216,7 @@
         {
           "number": 19,
           "name": "イツモニコニコ",
-          "jockey": "石橋脩",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -227,7 +227,7 @@
         {
           "number": 20,
           "name": "ウインモナーク",
-          "jockey": "松岡",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -238,7 +238,7 @@
         {
           "number": 21,
           "name": "エコロレジーナ",
-          "jockey": "菊沢",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -249,7 +249,7 @@
         {
           "number": 22,
           "name": "カウスリップ",
-          "jockey": "津村",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -260,7 +260,7 @@
         {
           "number": 23,
           "name": "カルプスペルシュ",
-          "jockey": "小林美",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -271,7 +271,7 @@
         {
           "number": 24,
           "name": "カンシン",
-          "jockey": "菅原明",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -282,7 +282,7 @@
         {
           "number": 25,
           "name": "サウザンサニー",
-          "jockey": "大野",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -293,7 +293,7 @@
         {
           "number": 26,
           "name": "ショウナンアビアス",
-          "jockey": "北村友",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -304,7 +304,7 @@
         {
           "number": 27,
           "name": "タマモイカロス",
-          "jockey": "内田博",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -315,7 +315,7 @@
         {
           "number": 28,
           "name": "ヒシアイラ",
-          "jockey": "プーシャン",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -326,7 +326,7 @@
         {
           "number": 29,
           "name": "ブラックチャリス",
-          "jockey": "横山武",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -337,7 +337,7 @@
         {
           "number": 30,
           "name": "マイネルレノン",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -348,7 +348,7 @@
         {
           "number": 31,
           "name": "マサノカナリア",
-          "jockey": "佐々木",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -359,7 +359,7 @@
         {
           "number": 32,
           "name": "メイショウヨゾラ",
-          "jockey": "田辺",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -370,7 +370,7 @@
         {
           "number": 33,
           "name": "レッドアヴァンティ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -381,7 +381,7 @@
         {
           "number": 34,
           "name": "レッドエヴァンス",
-          "jockey": "ムーア",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -392,7 +392,7 @@
         {
           "number": 35,
           "name": "レディントン",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -403,7 +403,7 @@
         {
           "number": 36,
           "name": "ロジケープ",
-          "jockey": "丹内",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -414,7 +414,7 @@
         {
           "number": 37,
           "name": "エコロエイト",
-          "jockey": "江田照",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -425,7 +425,7 @@
         {
           "number": 38,
           "name": "エティエンヌ",
-          "jockey": "高杉",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -436,7 +436,7 @@
         {
           "number": 39,
           "name": "エンヤラヴフェイス",
-          "jockey": "川須",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -447,7 +447,7 @@
         {
           "number": 40,
           "name": "カルプスペルシュ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -458,7 +458,7 @@
         {
           "number": 41,
           "name": "グッジョブ",
-          "jockey": "Ｍデムーロ",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -469,7 +469,7 @@
         {
           "number": 42,
           "name": "グランフォーブル",
-          "jockey": "酒井",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -480,7 +480,7 @@
         {
           "number": 43,
           "name": "ゲイルライダー",
-          "jockey": "菱田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -491,7 +491,7 @@
         {
           "number": 44,
           "name": "ゲッティヴィラ",
-          "jockey": "幸",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -502,7 +502,7 @@
         {
           "number": 45,
           "name": "ショウナンアビアス",
-          "jockey": "北村友",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -513,7 +513,7 @@
         {
           "number": 46,
           "name": "ジョーメッドヴィン",
-          "jockey": "吉村",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -524,7 +524,7 @@
         {
           "number": 47,
           "name": "ドンレパルス",
-          "jockey": "小崎",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -535,7 +535,7 @@
         {
           "number": 48,
           "name": "ファムエレガンテ",
-          "jockey": "鮫島駿",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -546,7 +546,7 @@
         {
           "number": 49,
           "name": "プレゼンティーア",
-          "jockey": "松本",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -557,7 +557,7 @@
         {
           "number": 50,
           "name": "ブレーザー",
-          "jockey": "横山武",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -568,7 +568,7 @@
         {
           "number": 51,
           "name": "ポールセン",
-          "jockey": "田口",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -579,7 +579,7 @@
         {
           "number": 52,
           "name": "マニバドラ",
-          "jockey": "松若",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -590,7 +590,7 @@
         {
           "number": 53,
           "name": "マーゴットゲイン",
-          "jockey": "荻野極",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -601,7 +601,7 @@
         {
           "number": 54,
           "name": "ムーヴ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -612,7 +612,7 @@
         {
           "number": 55,
           "name": "アージュドール",
-          "jockey": "森田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -623,7 +623,7 @@
         {
           "number": 56,
           "name": "イエローブリック",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -634,7 +634,7 @@
         {
           "number": 57,
           "name": "インテンスゲイズ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -645,7 +645,7 @@
         {
           "number": 58,
           "name": "インドミタビリティ",
-          "jockey": "亀田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -656,7 +656,7 @@
         {
           "number": 59,
           "name": "ウアーシュプルング",
-          "jockey": "丹内",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -667,7 +667,7 @@
         {
           "number": 60,
           "name": "ウィスピア",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -678,7 +678,7 @@
         {
           "number": 61,
           "name": "ウインキングリー",
-          "jockey": "横山琉",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -689,7 +689,7 @@
         {
           "number": 62,
           "name": "エイシンイグニース",
-          "jockey": "富田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -700,7 +700,7 @@
         {
           "number": 63,
           "name": "エバーシャンティ",
-          "jockey": "戸崎圭",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -711,7 +711,7 @@
         {
           "number": 64,
           "name": "オプレントジュエル",
-          "jockey": "三浦",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -722,7 +722,7 @@
         {
           "number": 65,
           "name": "オープンザパンドラ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -733,7 +733,7 @@
         {
           "number": 66,
           "name": "ギオンバヤシ",
-          "jockey": "武豊",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -744,7 +744,7 @@
         {
           "number": 67,
           "name": "ケイアイカラキア",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -755,7 +755,7 @@
         {
           "number": 68,
           "name": "ケナゲ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -766,7 +766,7 @@
         {
           "number": 69,
           "name": "ゴールドアクセス",
-          "jockey": "今村",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -777,7 +777,7 @@
         {
           "number": 70,
           "name": "サイモンノーブル",
-          "jockey": "柴田裕",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -788,7 +788,7 @@
         {
           "number": 71,
           "name": "サヴマ",
-          "jockey": "菊沢",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -799,7 +799,7 @@
         {
           "number": 72,
           "name": "ゼータレティクル",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -810,7 +810,7 @@
         {
           "number": 73,
           "name": "アンダーザライト",
-          "jockey": "ルメール",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -821,7 +821,7 @@
         {
           "number": 74,
           "name": "イージーライダー",
-          "jockey": "武豊",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -832,7 +832,7 @@
         {
           "number": 75,
           "name": "オーシャントライブ",
-          "jockey": "Ｃデムーロ",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -843,7 +843,7 @@
         {
           "number": 76,
           "name": "キスアンドクライ",
-          "jockey": "松山",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -854,7 +854,7 @@
         {
           "number": 77,
           "name": "クールデイトナ",
-          "jockey": "三浦",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -865,7 +865,7 @@
         {
           "number": 78,
           "name": "ジャルディニエ",
-          "jockey": "原",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -876,7 +876,7 @@
         {
           "number": 79,
           "name": "ストップザタイム",
-          "jockey": "岩田望",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -887,7 +887,7 @@
         {
           "number": 80,
           "name": "スナークピカソ",
-          "jockey": "吉村",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -898,7 +898,7 @@
         {
           "number": 81,
           "name": "タマモジャスミン",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -909,7 +909,7 @@
         {
           "number": 82,
           "name": "ツーネサーン",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -920,7 +920,7 @@
         {
           "number": 83,
           "name": "デイジー",
-          "jockey": "戸崎圭",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -931,7 +931,7 @@
         {
           "number": 84,
           "name": "ネッタイヤライ",
-          "jockey": "坂井",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -942,7 +942,7 @@
         {
           "number": 85,
           "name": "フミサウンド",
-          "jockey": "荻野極",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -953,7 +953,7 @@
         {
           "number": 86,
           "name": "ミッキースターダム",
-          "jockey": "坂井",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -964,7 +964,7 @@
         {
           "number": 87,
           "name": "ランドプリメーロ",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -975,7 +975,7 @@
         {
           "number": 88,
           "name": "アイムインディ",
-          "jockey": "丹内",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -986,7 +986,7 @@
         {
           "number": 89,
           "name": "イノキ",
-          "jockey": "丸山",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -997,7 +997,7 @@
         {
           "number": 90,
           "name": "ウィップスティッチ",
-          "jockey": "団野",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1008,7 +1008,7 @@
         {
           "number": 91,
           "name": "エーリアル",
-          "jockey": "プーシャン",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1019,7 +1019,7 @@
         {
           "number": 92,
           "name": "クラシオン",
-          "jockey": "菊沢",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1030,7 +1030,7 @@
         {
           "number": 93,
           "name": "グラスブランシュ",
-          "jockey": "木幡巧",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1041,7 +1041,7 @@
         {
           "number": 94,
           "name": "サンコンクエスト",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1052,7 +1052,7 @@
         {
           "number": 95,
           "name": "ジャスティンルマン",
-          "jockey": "荻野極",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1063,7 +1063,7 @@
         {
           "number": 96,
           "name": "ジャックナダル",
-          "jockey": "川田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1074,7 +1074,7 @@
         {
           "number": 97,
           "name": "シュレン",
-          "jockey": "○○",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1085,7 +1085,7 @@
         {
           "number": 98,
           "name": "ショウナンラリー",
-          "jockey": "鮫島駿",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1096,7 +1096,7 @@
         {
           "number": 99,
           "name": "ショコラキュイ",
-          "jockey": "戸崎圭",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1107,7 +1107,7 @@
         {
           "number": 100,
           "name": "シルフズミスチーフ",
-          "jockey": "Ｃデムーロ",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1118,7 +1118,7 @@
         {
           "number": 101,
           "name": "スーパージョック",
-          "jockey": "田山",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1129,7 +1129,7 @@
         {
           "number": 102,
           "name": "セントラルヴァレー",
-          "jockey": "坂井",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1140,7 +1140,7 @@
         {
           "number": 103,
           "name": "ソリスクラヴィス",
-          "jockey": "亀田",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1151,7 +1151,7 @@
         {
           "number": 104,
           "name": "タイキブリッツェン",
-          "jockey": "三浦",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
@@ -1162,7 +1162,7 @@
         {
           "number": 105,
           "name": "タマモジャスミン",
-          "jockey": "田口",
+          "jockey": "",
           "sire": "",
           "bms": "",
           "baseScore": 0,
